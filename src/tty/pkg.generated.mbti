@@ -1,0 +1,36 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsurf/tty"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonsurf/spec",
+}
+
+// Values
+pub fn diff_ansi(@spec.CellGrid?, @spec.CellGrid, cfg? : TtyConfig) -> String
+
+pub fn parse_ansi_events(Bytes) -> Array[@spec.Event]
+
+// Errors
+
+// Types and methods
+pub struct TtyBackend {
+  vp : @spec.Viewport
+  cfg : TtyConfig
+  mut prev : @spec.CellGrid?
+  mut last_ansi : String
+}
+pub fn TtyBackend::last_output(Self) -> String
+pub fn TtyBackend::new(@spec.Viewport, cfg? : TtyConfig) -> Self
+pub impl @spec.Backend for TtyBackend
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TtyConfig {
+  truecolor : Bool
+  sync_output : Bool
+}
+pub fn TtyConfig::default() -> Self
+
+// Type aliases
+
+// Traits

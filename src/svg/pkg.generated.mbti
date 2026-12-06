@@ -1,0 +1,24 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsurf/svg"
+
+import {
+  "moonbitstack/moonsurf/spec",
+}
+
+// Values
+pub fn render(@spec.Frame) -> String
+
+// Errors
+
+// Types and methods
+pub struct SvgBackend {
+  vp : @spec.Viewport
+  mut last_svg : String
+}
+pub fn SvgBackend::new(@spec.Viewport) -> Self
+pub fn SvgBackend::output(Self) -> String
+pub impl @spec.Backend for SvgBackend
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,27 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsurf/record"
+
+import {
+  "moonbitstack/moonsurf/spec",
+}
+
+// Values
+pub fn diff(String, String) -> Array[String]
+
+pub fn snapshot(@spec.Frame) -> String
+
+// Errors
+
+// Types and methods
+pub struct RecordBackend {
+  vp : @spec.Viewport
+  snapshots : Array[String]
+}
+pub fn RecordBackend::all(Self) -> Array[String]
+pub fn RecordBackend::last(Self) -> String?
+pub fn RecordBackend::new(@spec.Viewport) -> Self
+pub impl @spec.Backend for RecordBackend
+
+// Type aliases
+
+// Traits

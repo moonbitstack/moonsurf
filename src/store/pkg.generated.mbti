@@ -1,0 +1,39 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsurf/store"
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct MemStorage {
+  entries : Map[String, String]
+}
+pub fn MemStorage::new() -> Self
+pub impl Storage for MemStorage
+
+pub struct Store[S, A] {
+  mut state : S
+  reducer : (S, A) -> S
+  history : Array[S]
+  mut cursor : Int32
+  max_history : Int32
+  listeners : Array[(S) -> Unit]
+  storage : (&Storage, String, (S) -> String)?
+}
+pub fn[S, A] Store::dispatch(Self[S, A], A) -> Unit
+pub fn[S, A] Store::get(Self[S, A]) -> S
+pub fn[S, A] Store::history_len(Self[S, A]) -> Int32
+pub fn[S, A] Store::jump(Self[S, A], Int32) -> Bool
+pub fn[S, A] Store::new(S, (S, A) -> S, max_history? : Int32, storage? : (&Storage, String, (S) -> String)?) -> Self[S, A]
+pub fn[S, A] Store::redo(Self[S, A]) -> Bool
+pub fn[S, A] Store::subscribe(Self[S, A], (S) -> Unit) -> Unit
+pub fn[S, A] Store::undo(Self[S, A]) -> Bool
+
+// Type aliases
+
+// Traits
+pub(open) trait Storage {
+  fn load(Self, String) -> String?
+  fn save(Self, String, String) -> Unit
+}

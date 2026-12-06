@@ -1,13 +1,88 @@
 // Generated using `moon info`, DON'T EDIT IT
-package "moonbitstack/CHANGE-ME"
+package "moonbitstack/moonsurf"
+
+import {
+  "moonbitstack/moonsurf/record",
+  "moonbitstack/moonsurf/spec",
+  "moonbitstack/moonsurf/store",
+  "moonbitstack/moonsurf/svg",
+  "moonbitstack/moonsurf/tty",
+}
 
 // Values
-pub fn greet(StringView) -> String
+pub fn[A : @spec.App, B : @spec.Backend] run_once(A, B, events? : Array[@spec.Event], now? : Double, dt? : Double) -> @spec.Frame raise @spec.Refused
 
 // Errors
 
 // Types and methods
 
 // Type aliases
+pub using @spec {type Align}
+
+pub using @spec {type Cell}
+
+pub using @spec {type CellGrid}
+
+pub using @spec {type CellStyle}
+
+pub using @spec {type ColorStop}
+
+pub using @spec {type Cursor}
+
+pub using @spec {type DrawCmd}
+
+pub using @spec {type Event}
+
+pub using @spec {type Fill}
+
+pub using @spec {type Frame}
+
+pub using @spec {type Key}
+
+pub using @store {type MemStorage}
+
+pub using @spec {type Modifiers}
+
+pub using @spec {type Pass3D}
+
+pub using @spec {type PathOp}
+
+pub using @spec {type PointerButton}
+
+pub using @spec {type PointerKind}
+
+pub using @spec {type RawInput}
+
+pub using @record {type RecordBackend}
+
+pub using @spec {type Refused}
+
+pub using @spec {type Role}
+
+pub using @spec {type SemStyle}
+
+pub using @spec {type SemanticNode}
+
+pub using @store {type Store}
+
+pub using @spec {type Stroke}
+
+pub using @svg {type SvgBackend}
+
+pub using @spec {type ThemeMode}
+
+pub using @tty {type TtyBackend}
+
+pub using @tty {type TtyConfig}
+
+pub using @spec {type Vertex2D}
+
+pub using @spec {type Viewport}
+
+pub using @spec {trait App}
+
+pub using @spec {trait Backend}
+
+pub using @store {trait Storage}
 
 // Traits

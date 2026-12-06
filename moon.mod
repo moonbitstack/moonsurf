@@ -1,15 +1,34 @@
-name = "moonbitstack/CHANGE-ME"
+name = "moonbitstack/moonsurf"
 
 version = "0.1.0"
 
 readme = "README.md"
 
-repository = "https://github.com/moonbitstack/CHANGE-ME"
+repository = "https://github.com/moonbitstack/moonsurf"
 
 license = "Apache-2.0"
 
-keywords = [ "moonbit", "CHANGE-ME" ]
+keywords = [
+  "ui",
+  "tui",
+  "gui",
+  "surface",
+  "display",
+  "frame",
+  "svg",
+  "tty",
+  "ansi",
+  "canvas",
+  "event",
+  "store",
+  "moonbit",
+]
 
-description = "One sentence saying what this is and what it is not."
+description = "Unified input events, three-tier display frames, and zero-I/O backend contracts for MoonBit UI, TUI, plots, and 2D/3D scenes."
 
 source = "src"
+
+import {
+  "moonbitstack/moonrgba@0.2.2",
+  "moonbitstack/moonmath@0.3.0",
+}

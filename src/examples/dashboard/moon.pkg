@@ -1,0 +1,11 @@
+import {
+  "moonbitstack/moonsurf",
+  "moonbitstack/moonsurf/spec",
+  "moonbitstack/moonsurf/svg",
+  "moonbitstack/moonsurf/tty",
+  "moonbitstack/moonsurf/record",
+  "moonbitstack/moonmath",
+  "moonbitstack/moonrgba",
+}
+
+pkgtype(kind: "executable")

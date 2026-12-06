@@ -1,0 +1,24 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsurf/lower"
+
+import {
+  "moonbitstack/moonmath",
+  "moonbitstack/moonsurf/spec",
+}
+
+// Values
+pub fn cells_to_draw(@spec.CellGrid, origin? : @moonmath.Vec2, cell_w? : Double, cell_h? : Double) -> Array[@spec.DrawCmd]
+
+pub fn draw_to_cells(@spec.Frame, cols? : Int32, rows? : Int32) -> @spec.CellGrid
+
+pub fn flatten(@spec.Frame, cell_w? : Double, cell_h? : Double) -> Array[@spec.DrawCmd]
+
+pub fn semantic_to_draw(Array[@spec.SemanticNode]) -> Array[@spec.DrawCmd]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

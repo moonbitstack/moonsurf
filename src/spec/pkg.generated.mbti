@@ -1,0 +1,305 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsurf/spec"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonmath",
+  "moonbitstack/moonrgba",
+}
+
+// Values
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Refused {
+  Unsupported(String)
+  InvalidFrame(String)
+  BackendFailure(String)
+}
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum Align {
+  Start
+  Center
+  End
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Cell {
+  glyph : String
+  style : CellStyle
+  width : Int32
+}
+pub fn Cell::blank(style? : CellStyle) -> Self
+
+#derive(Eq, @debug.Debug)
+pub struct CellGrid {
+  cols : Int32
+  rows : Int32
+  cells : Array[Cell]
+}
+pub fn CellGrid::clear(Self, style? : CellStyle) -> Unit
+pub fn CellGrid::diff(Self, Self) -> Array[(Int32, Int32, Cell)]
+pub fn CellGrid::fill_rect(Self, Int32, Int32, Int32, Int32, glyph? : String, style? : CellStyle) -> Unit
+pub fn CellGrid::get(Self, Int32, Int32) -> Cell?
+pub fn CellGrid::new(Int32, Int32, style? : CellStyle) -> Self
+pub fn CellGrid::put_str(Self, Int32, Int32, String, style? : CellStyle) -> Unit
+pub fn CellGrid::set(Self, Int32, Int32, Cell) -> Unit
+
+#derive(@debug.Debug)
+pub(all) struct CellStyle {
+  fg : @moonrgba.Color?
+  bg : @moonrgba.Color?
+  bold : Bool
+  dim : Bool
+  italic : Bool
+  underline : Bool
+  inverse : Bool
+}
+pub fn CellStyle::default() -> Self
+pub fn CellStyle::new(fg? : @moonrgba.Color?, bg? : @moonrgba.Color?, bold? : Bool, dim? : Bool, italic? : Bool, underline? : Bool, inverse? : Bool) -> Self
+pub impl Eq for CellStyle
+
+#derive(@debug.Debug)
+pub(all) struct ColorStop {
+  offset : Double
+  color : @moonrgba.Color
+}
+pub impl Eq for ColorStop
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Cursor {
+  Default
+  Pointer
+  Text
+  Crosshair
+  Move
+  Grab
+  ResizeH
+  ResizeV
+  NotAllowed
+  Hidden
+}
+
+#derive(@debug.Debug)
+pub(all) enum DrawCmd {
+  Rect(rect~ : @moonmath.Rect, radius~ : Double, fill~ : Fill?, stroke~ : Stroke?)
+  Circle(cx~ : Double, cy~ : Double, r~ : Double, fill~ : Fill?, stroke~ : Stroke?)
+  Path(ops~ : Array[PathOp], fill~ : Fill?, stroke~ : Stroke?)
+  TextRun(x~ : Double, y~ : Double, text~ : String, size~ : Double, font~ : String, color~ : @moonrgba.Color, align~ : Align)
+  Image(id~ : String, dst~ : @moonmath.Rect, opacity~ : Double)
+  Mesh2D(vertices~ : Array[Vertex2D], indices~ : Array[Int32])
+  Cells(grid~ : CellGrid, origin~ : @moonmath.Vec2, cell_w~ : Double, cell_h~ : Double)
+  PushClip(@moonmath.Rect)
+  PopClip
+  PushTransform(@moonmath.Affine2)
+  PopTransform
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Event {
+  KeyDown(key~ : Key, mods~ : Modifiers, repeat~ : Bool)
+  KeyUp(key~ : Key, mods~ : Modifiers)
+  Text(String)
+  Pointer(kind~ : PointerKind, x~ : Double, y~ : Double, button~ : PointerButton?, mods~ : Modifiers)
+  Wheel(dx~ : Double, dy~ : Double, x~ : Double, y~ : Double, mods~ : Modifiers)
+  Resize(Viewport)
+  Focus(Bool)
+  ThemeChanged(ThemeMode)
+  Paste(String)
+  CloseRequested
+  Tick(dt~ : Double)
+}
+
+#derive(@debug.Debug)
+pub(all) enum Fill {
+  Solid(@moonrgba.Color)
+  LinearGradient(x0~ : Double, y0~ : Double, x1~ : Double, y1~ : Double, stops~ : Array[ColorStop])
+}
+pub impl Eq for Fill
+
+#derive(@debug.Debug)
+pub(all) struct Frame {
+  viewport : Viewport
+  background : @moonrgba.Color
+  cursor : Cursor
+  title : String?
+  semantic : Array[SemanticNode]
+  draw : Array[DrawCmd]
+  cells : CellGrid?
+  passes_3d : Array[Pass3D]
+}
+pub fn Frame::new(Viewport, background? : @moonrgba.Color, cursor? : Cursor, title? : String?, semantic? : Array[SemanticNode], draw? : Array[DrawCmd], cells? : CellGrid?, passes_3d? : Array[Pass3D]) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Key {
+  Char(Char)
+  Enter
+  Escape
+  Tab
+  Backspace
+  Delete
+  Insert
+  Home
+  End
+  PageUp
+  PageDown
+  Up
+  Down
+  Left
+  Right
+  F(Int32)
+  Space
+  Unknown(String)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Modifiers {
+  shift : Bool
+  ctrl : Bool
+  alt : Bool
+  meta : Bool
+}
+pub fn Modifiers::new(shift? : Bool, ctrl? : Bool, alt? : Bool, meta? : Bool) -> Self
+pub fn Modifiers::none() -> Self
+
+#derive(@debug.Debug)
+pub(all) struct Pass3D {
+  id : String
+  viewport : @moonmath.Rect
+  clear_color : @moonrgba.Color
+  view : @moonmath.Mat4
+  proj : @moonmath.Mat4
+  scene_tag : String
+}
+pub fn Pass3D::new(String, @moonmath.Rect, clear_color? : @moonrgba.Color, view? : @moonmath.Mat4, proj? : @moonmath.Mat4, scene_tag? : String) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PathOp {
+  MoveTo(Double, Double)
+  LineTo(Double, Double)
+  QuadTo(Double, Double, Double, Double)
+  CubicTo(Double, Double, Double, Double, Double, Double)
+  Close
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PointerButton {
+  Primary
+  Secondary
+  Middle
+  Aux(Int32)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PointerKind {
+  Down
+  Up
+  Move
+  Cancel
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct RawInput {
+  viewport : Viewport
+  now : Double
+  dt : Double
+  events : Array[Event]
+}
+pub fn RawInput::new(Viewport, now? : Double, dt? : Double, events? : Array[Event]) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Role {
+  Container
+  Heading(Int32)
+  Text
+  Button
+  TextInput
+  Checkbox
+  Slider
+  List
+  ListItem
+  Table
+  CanvasSlot
+  Custom(String)
+}
+
+#derive(@debug.Debug)
+pub(all) struct SemStyle {
+  bg : @moonrgba.Color?
+  fg : @moonrgba.Color?
+  border : @moonrgba.Color?
+  border_width : Double
+  radius : Double
+  padding : Double
+  font_size : Double
+}
+pub fn SemStyle::default() -> Self
+pub fn SemStyle::new(bg? : @moonrgba.Color?, fg? : @moonrgba.Color?, border? : @moonrgba.Color?, border_width? : Double, radius? : Double, padding? : Double, font_size? : Double) -> Self
+pub impl Eq for SemStyle
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SemanticNode {
+  id : String
+  role : Role
+  bounds : @moonmath.Rect
+  label : String
+  value : String
+  checked : Bool
+  disabled : Bool
+  focused : Bool
+  style : SemStyle
+  children : Array[SemanticNode]
+}
+pub fn SemanticNode::new(String, Role, @moonmath.Rect, label? : String, value? : String, checked? : Bool, disabled? : Bool, focused? : Bool, style? : SemStyle, children? : Array[Self]) -> Self
+
+#derive(@debug.Debug)
+pub(all) struct Stroke {
+  color : @moonrgba.Color
+  width : Double
+  cap : String
+  join : String
+}
+pub fn Stroke::new(@moonrgba.Color, width? : Double, cap? : String, join? : String) -> Self
+pub impl Eq for Stroke
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ThemeMode {
+  Light
+  Dark
+  HighContrast
+}
+
+#derive(@debug.Debug)
+pub(all) struct Vertex2D {
+  pos : @moonmath.Vec2
+  uv : @moonmath.Vec2
+  color : @moonrgba.Color
+}
+pub impl Eq for Vertex2D
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Viewport {
+  width : Double
+  height : Double
+  dpr : Double
+  cols : Int32
+  rows : Int32
+  theme : ThemeMode
+  focused : Bool
+}
+pub fn Viewport::new(Double, Double, dpr? : Double, cols? : Int32, rows? : Int32, theme? : ThemeMode, focused? : Bool) -> Self
+
+// Type aliases
+
+// Traits
+pub(open) trait App {
+  fn step(Self, RawInput) -> Frame
+}
+
+pub(open) trait Backend {
+  fn name(Self) -> String
+  fn viewport(Self) -> Viewport
+  fn present(Self, Frame) -> Unit raise Refused
+}
