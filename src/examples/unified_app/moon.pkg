@@ -1,0 +1,9 @@
+pkgtype(kind: "executable")
+
+import {
+  "moonbitstack/moonsurf",
+  "moonbitstack/moonsurf/spec",
+  "moonbitstack/moonsurf/ui",
+  "moonbitstack/moonsurf/svg",
+  "moonbitstack/moonsurf/tty",
+}

@@ -1,0 +1,11 @@
+import {
+  "moonbitstack/moonsurf/spec",
+  "moonbitstack/moonsurf/lower",
+  "moonbitstack/moonrgba",
+  "moonbitstack/moonmath",
+}
+
+import {
+  "moonbitstack/moonsurf/svg",
+  "moonbitstack/moonsurf/tty",
+} for "test"

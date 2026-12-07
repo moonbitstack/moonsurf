@@ -7,6 +7,7 @@ import {
   "moonbitstack/moonsurf/store",
   "moonbitstack/moonsurf/svg",
   "moonbitstack/moonsurf/tty",
+  "moonbitstack/moonsurf/ui",
 }
 
 // Values
@@ -19,7 +20,11 @@ pub fn[A : @spec.App, B : @spec.Backend] run_once(A, B, events? : Array[@spec.Ev
 // Type aliases
 pub using @spec {type Align}
 
+pub using @ui {type BorderStyle}
+
 pub using @spec {type Cell}
+
+pub using @ui {type CellEngine}
 
 pub using @spec {type CellGrid}
 
@@ -31,21 +36,43 @@ pub using @spec {type Cursor}
 
 pub using @spec {type DrawCmd}
 
+pub using @ui {type EdgeInsets}
+
 pub using @spec {type Event}
+
+pub using @ui {type EventCtx}
+
+pub using @ui {type EventKind}
 
 pub using @spec {type Fill}
 
+pub using @ui {type FocusRing}
+
 pub using @spec {type Frame}
 
+pub using @ui {type HitBox}
+
 pub using @spec {type Key}
+
+pub using @ui {type KeyMap}
 
 pub using @store {type MemStorage}
 
 pub using @spec {type Modifiers}
 
+pub using @ui {type Node}
+
+pub using @ui {type NodeId}
+
+pub using @ui {type Palette}
+
 pub using @spec {type Pass3D}
 
 pub using @spec {type PathOp}
+
+pub using @ui {type Phase}
+
+pub using @ui {type PixelEngine}
 
 pub using @spec {type PointerButton}
 
@@ -57,17 +84,27 @@ pub using @record {type RecordBackend}
 
 pub using @spec {type Refused}
 
+pub using @ui {type RenderNode}
+
 pub using @spec {type Role}
+
+pub using @ui {type Runtime}
 
 pub using @spec {type SemStyle}
 
 pub using @spec {type SemanticNode}
 
+pub using @ui {type Shortcut}
+
 pub using @store {type Store}
 
 pub using @spec {type Stroke}
 
+pub using @ui {type Style}
+
 pub using @svg {type SvgBackend}
+
+pub using @ui {type Theme}
 
 pub using @spec {type ThemeMode}
 
@@ -75,13 +112,21 @@ pub using @tty {type TtyBackend}
 
 pub using @tty {type TtyConfig}
 
+pub using @ui {type Ui}
+
+pub using @ui {type UiEvent}
+
 pub using @spec {type Vertex2D}
 
 pub using @spec {type Viewport}
 
+pub using @ui {type WidgetKind}
+
 pub using @spec {trait App}
 
 pub using @spec {trait Backend}
+
+pub using @ui {trait LayoutEngine}
 
 pub using @store {trait Storage}
 

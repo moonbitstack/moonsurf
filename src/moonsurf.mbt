@@ -47,6 +47,33 @@ pub using @record {type RecordBackend}
 pub using @store {type Store, type MemStorage, trait Storage}
 
 ///|
+/// Re-export unified GUI/TUI interaction, theme, layout, and program contracts.
+pub using @ui {
+  type NodeId,
+  type FocusRing,
+  type Palette,
+  type Theme,
+  type EdgeInsets,
+  type BorderStyle,
+  type Style,
+  type Phase,
+  type EventKind,
+  type EventCtx,
+  type UiEvent,
+  type Shortcut,
+  type KeyMap,
+  type WidgetKind,
+  type RenderNode,
+  type Node,
+  type HitBox,
+  type Runtime,
+  type PixelEngine,
+  type CellEngine,
+  type Ui,
+  trait LayoutEngine,
+}
+
+///|
 /// Drive one synchronous frame from `app` onto `backend`.
 pub fn[A : @spec.App, B : @spec.Backend] run_once(
   app : A,

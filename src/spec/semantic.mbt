@@ -3,15 +3,34 @@
 #derive(Eq, Debug)
 pub(all) enum Role {
   Container
+  Row
+  Column
+  Grid
+  Panel
+  Scroll
+  Tabs
+  Modal
+  Split
   Heading(Int32)
   Text
   Button
   TextInput
+  TextArea
   Checkbox
+  Radio
+  Switch
   Slider
+  Select
   List
   ListItem
   Table
+  Progress
+  Spinner
+  Badge
+  Separator
+  Link
+  Image
+  ColorPicker
   CanvasSlot
   Custom(String)
 }

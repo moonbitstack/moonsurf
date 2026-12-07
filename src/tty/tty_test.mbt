@@ -6,15 +6,18 @@ test "tty diff_ansi emits DEC 2026 and minimal second-frame diff" {
   g1.put_str(0, 0, "abc")
   try! @spec.Backend::present(tty, @spec.Frame::new(vp, cells=Some(g1)))
   let first = tty.last_output()
-  assert_true(first.has_prefix("\u001b[?2026h"))
+  assert_true(first.has_prefix("\u001b[?2026h\u001b[?25l"))
   assert_true(first.contains("abc"))
-  assert_true(first.has_suffix("\u001b[?2026l"))
+  assert_true(first.has_suffix("\u001b[?25h\u001b[?2026l"))
   let g2 = @spec.CellGrid::new(10, 2)
   g2.put_str(0, 0, "abZ")
   try! @spec.Backend::present(tty, @spec.Frame::new(vp, cells=Some(g2)))
   let second = tty.last_output()
   assert_true(second.contains("Z"))
   assert_false(second.contains("abc"))
+  // Identical frame emits empty string (zero flicker).
+  try! @spec.Backend::present(tty, @spec.Frame::new(vp, cells=Some(g2)))
+  assert_eq(tty.last_output(), "")
 }
 
 ///|

@@ -212,15 +212,34 @@ pub fn RawInput::new(Viewport, now? : Double, dt? : Double, events? : Array[Even
 #derive(Eq, @debug.Debug)
 pub(all) enum Role {
   Container
+  Row
+  Column
+  Grid
+  Panel
+  Scroll
+  Tabs
+  Modal
+  Split
   Heading(Int32)
   Text
   Button
   TextInput
+  TextArea
   Checkbox
+  Radio
+  Switch
   Slider
+  Select
   List
   ListItem
   Table
+  Progress
+  Spinner
+  Badge
+  Separator
+  Link
+  Image
+  ColorPicker
   CanvasSlot
   Custom(String)
 }
@@ -266,10 +285,13 @@ pub impl Eq for Stroke
 
 #derive(Eq, @debug.Debug)
 pub(all) enum ThemeMode {
+  System
   Light
   Dark
+  Scheduled(light_hour~ : Int32, dark_hour~ : Int32)
   HighContrast
 }
+pub fn ThemeMode::is_dark(Self, system_dark? : Bool, hour? : Int32) -> Bool
 
 #derive(@debug.Debug)
 pub(all) struct Vertex2D {

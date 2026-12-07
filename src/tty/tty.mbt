@@ -14,23 +14,25 @@ pub fn TtyConfig::default() -> TtyConfig {
 
 ///|
 /// Emit minimal ANSI escape sequences transforming `prev` into `next`.
+/// Returns `""` when no cells changed to prevent idle-frame flicker.
 pub fn diff_ansi(
   prev : @spec.CellGrid?,
   next : @spec.CellGrid,
   cfg~ : TtyConfig = TtyConfig::default(),
 ) -> String {
-  let buf = StringBuilder()
-  if cfg.sync_output {
-    buf.write_string("\u001b[?2026h")
-  }
+  let body = StringBuilder()
   let mut cur_style : @spec.CellStyle? = None
   let mut last_row = -1
   let mut last_col = -1
+  let mut has_diff = false
   for r in 0..<next.rows {
     for c in 0..<next.cols {
       let cell = match next.get(c, r) {
         Some(v) => v
         None => continue
+      }
+      if cell.width == 0 {
+        continue
       }
       let changed = match prev {
         None => true
@@ -43,8 +45,9 @@ pub fn diff_ansi(
       if !changed {
         continue
       }
+      has_diff = true
       if r != last_row || c != last_col + 1 {
-        buf.write_string(
+        body.write_string(
           "\u001b[" + (r + 1).to_string() + ";" + (c + 1).to_string() + "H",
         )
       }
@@ -53,20 +56,27 @@ pub fn diff_ansi(
         Some(s) => s != cell.style
       }
       if need_sgr {
-        write_sgr(buf, cell.style, cfg.truecolor)
+        write_sgr(body, cell.style, cfg.truecolor)
         cur_style = Some(cell.style)
       }
-      buf.write_string(cell.glyph)
+      body.write_string(cell.glyph)
       last_row = r
       last_col = c
     }
   }
+  if !has_diff {
+    return ""
+  }
   if cur_style is Some(_) {
-    buf.write_string("\u001b[0m")
+    body.write_string("\u001b[0m")
   }
-  if cfg.sync_output {
-    buf.write_string("\u001b[?2026l")
+  if !cfg.sync_output {
+    return body.to_string()
   }
+  let buf = StringBuilder()
+  buf.write_string("\u001b[?2026h\u001b[?25l")
+  buf.write_string(body.to_string())
+  buf.write_string("\u001b[?25h\u001b[?2026l")
   buf.to_string()
 }
 

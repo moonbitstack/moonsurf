@@ -1,0 +1,391 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonsurf/ui"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonmath",
+  "moonbitstack/moonrgba",
+  "moonbitstack/moonsurf/spec",
+}
+
+// Values
+pub fn[Msg] badge(String, String, style? : Style) -> Node[Msg]
+
+pub fn[Msg] button(String, String, style? : Style) -> Node[Msg]
+
+pub fn[Msg] canvas(String, String, style? : Style) -> Node[Msg]
+
+pub fn[Msg] checkbox(String, String, checked? : Bool, style? : Style) -> Node[Msg]
+
+pub fn[Msg] col(String, Array[Node[Msg]], style? : Style) -> Node[Msg]
+
+pub fn[Msg] color_picker(String, String, style? : Style) -> Node[Msg]
+
+pub fn[Msg] dispatch_path(Array[(NodeId, Array[Listener[Msg]])], UiEvent) -> DispatchResult[Msg]
+
+pub fn[Msg] empty(String) -> Node[Msg]
+
+pub fn[Msg] grid(String, Int32, Array[Node[Msg]], style? : Style) -> Node[Msg]
+
+pub fn[Msg] heading(String, String, level? : Int32, style? : Style) -> Node[Msg]
+
+pub fn[Msg] image(String, String, style? : Style) -> Node[Msg]
+
+pub fn[Msg] input(String, String, placeholder? : String, style? : Style) -> Node[Msg]
+
+pub fn[Msg] link(String, String, href? : String, style? : Style) -> Node[Msg]
+
+pub fn[Msg] list_(String, Array[String], selected? : Int32, style? : Style) -> Node[Msg]
+
+pub fn[Msg] modal(String, String, open? : Bool, children? : Array[Node[Msg]], style? : Style) -> Node[Msg]
+
+pub fn[Msg] panel(String, String, Array[Node[Msg]], style? : Style) -> Node[Msg]
+
+pub fn[Msg] progress(String, Double, label? : String, style? : Style) -> Node[Msg]
+
+pub fn[Msg] radio(String, String, selected? : Bool, style? : Style) -> Node[Msg]
+
+pub fn[Msg] row(String, Array[Node[Msg]], style? : Style) -> Node[Msg]
+
+pub fn[Msg] scroll(String, Array[Node[Msg]], style? : Style) -> Node[Msg]
+
+pub fn[Msg] select_(String, Array[String], selected? : Int32, style? : Style) -> Node[Msg]
+
+pub fn[Msg] separator(String) -> Node[Msg]
+
+pub fn[Msg] slider(String, Double, low? : Double, high? : Double, style? : Style) -> Node[Msg]
+
+pub fn[Msg] slot3d(String, scene_tag? : String, style? : Style) -> Node[Msg]
+
+pub fn[Msg] spacer(String, width? : Double, height? : Double) -> Node[Msg]
+
+pub fn[Msg] spinner(String, phase? : Double, label? : String, style? : Style) -> Node[Msg]
+
+pub fn[Msg] split(String, Node[Msg], Node[Msg], vertical? : Bool, ratio? : Double, style? : Style) -> Node[Msg]
+
+pub fn[Msg] switch_(String, checked? : Bool, style? : Style) -> Node[Msg]
+
+pub fn[Msg] table(String, Array[String], Array[Array[String]], selected? : Int32, style? : Style) -> Node[Msg]
+
+pub fn[Msg] tabs(String, Array[String], active? : Int32, style? : Style) -> Node[Msg]
+
+pub fn[Msg] text(String, String, style? : Style) -> Node[Msg]
+
+pub fn[Msg] textarea(String, String, rows? : Int32, style? : Style) -> Node[Msg]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum BorderStyle {
+  None
+  Solid
+  Rounded
+  Double
+  Heavy
+  Dashed
+}
+
+pub struct CellEngine {
+}
+pub fn CellEngine::new() -> Self
+pub impl LayoutEngine for CellEngine
+
+pub struct DispatchResult[Msg] {
+  messages : Array[Msg]
+  default_prevented : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct EdgeInsets {
+  top : Double
+  right : Double
+  bottom : Double
+  left : Double
+}
+pub fn EdgeInsets::all(Double) -> Self
+pub fn EdgeInsets::xy(Double, Double) -> Self
+pub fn EdgeInsets::zero() -> Self
+
+pub struct EventCtx {
+  phase : Phase
+  target : NodeId
+  current : NodeId
+  // private fields
+}
+pub fn EventCtx::is_default_prevented(Self) -> Bool
+pub fn EventCtx::is_stopped(Self) -> Bool
+pub fn EventCtx::new(Phase, NodeId, NodeId) -> Self
+pub fn EventCtx::prevent_default(Self) -> Unit
+pub fn EventCtx::stop_propagation(Self) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) enum EventKind {
+  Click
+  Toggle
+  Change
+  Submit
+  Select
+  Slide
+  KeyDown
+  KeyUp
+  Text
+  Pointer
+  Scroll
+  Focus
+  Blur
+  Hover
+}
+
+pub struct FocusRing {
+  // private fields
+}
+pub fn FocusRing::blur(Self) -> NodeId?
+pub fn FocusRing::current(Self) -> NodeId?
+pub fn FocusRing::focus(Self, NodeId) -> (NodeId?, NodeId?)
+pub fn FocusRing::new() -> Self
+pub fn FocusRing::next(Self) -> (NodeId?, NodeId?)
+pub fn FocusRing::prev(Self) -> (NodeId?, NodeId?)
+pub fn FocusRing::set_order(Self, Array[NodeId]) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HitBox {
+  id : NodeId
+  bounds : @moonmath.Rect
+  focusable : Bool
+  disabled : Bool
+}
+
+pub struct KeyMap[Msg] {
+  // private fields
+}
+pub fn[Msg] KeyMap::bind(Self[Msg], Shortcut, Msg, scope? : NodeId?) -> Self[Msg]
+pub fn[Msg] KeyMap::bind_fn(Self[Msg], Shortcut, () -> Msg, scope? : NodeId?) -> Self[Msg]
+pub fn[Msg] KeyMap::match_key(Self[Msg], @spec.Key, @spec.Modifiers, focused_path? : Array[NodeId]) -> Msg?
+pub fn[Msg] KeyMap::new() -> Self[Msg]
+
+pub struct Listener[Msg] {
+  kind : EventKind
+  phase : Phase
+  handler : (EventCtx, UiEvent) -> Msg?
+}
+pub fn[Msg] Listener::new(EventKind, (EventCtx, UiEvent) -> Msg?, phase? : Phase) -> Self[Msg]
+
+pub struct Node[Msg] {
+  id : NodeId
+  kind : WidgetKind
+  style : Style
+  disabled : Bool
+  focusable : Bool
+  tooltip : String?
+  listeners : Array[Listener[Msg]]
+  children : Array[Node[Msg]]
+}
+pub fn[Msg] Node::listen(Self[Msg], EventKind, (EventCtx, UiEvent) -> Msg?, phase? : Phase) -> Self[Msg]
+pub fn[Msg] Node::new(NodeId, WidgetKind, style? : Style, disabled? : Bool, focusable? : Bool, tooltip? : String?, children? : Array[Self[Msg]]) -> Self[Msg]
+pub fn[Msg] Node::on_blur(Self[Msg], Msg) -> Self[Msg]
+pub fn[Msg] Node::on_capture(Self[Msg], EventKind, (EventCtx, UiEvent) -> Msg?) -> Self[Msg]
+pub fn[Msg] Node::on_change(Self[Msg], (String) -> Msg) -> Self[Msg]
+pub fn[Msg] Node::on_click(Self[Msg], (EventCtx) -> Msg) -> Self[Msg]
+pub fn[Msg] Node::on_click_msg(Self[Msg], Msg) -> Self[Msg]
+pub fn[Msg] Node::on_focus(Self[Msg], Msg) -> Self[Msg]
+pub fn[Msg] Node::on_key(Self[Msg], (EventCtx, @spec.Key, @spec.Modifiers) -> Msg?) -> Self[Msg]
+pub fn[Msg] Node::on_pointer(Self[Msg], (EventCtx, @spec.PointerKind, Double, Double) -> Msg?) -> Self[Msg]
+pub fn[Msg] Node::on_scroll(Self[Msg], (EventCtx, Double, Double) -> Msg?) -> Self[Msg]
+pub fn[Msg] Node::on_select(Self[Msg], (Int32) -> Msg) -> Self[Msg]
+pub fn[Msg] Node::on_slide(Self[Msg], (Double) -> Msg) -> Self[Msg]
+pub fn[Msg] Node::on_submit(Self[Msg], (String) -> Msg) -> Self[Msg]
+pub fn[Msg] Node::on_toggle(Self[Msg], (Bool) -> Msg) -> Self[Msg]
+pub fn[Msg] Node::to_render(Self[Msg]) -> RenderNode
+pub fn[Msg] Node::with_disabled(Self[Msg], Bool) -> Self[Msg]
+pub fn[Msg] Node::with_focusable(Self[Msg], Bool) -> Self[Msg]
+pub fn[Msg] Node::with_style(Self[Msg], Style) -> Self[Msg]
+pub fn[Msg] Node::with_tooltip(Self[Msg], String) -> Self[Msg]
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) struct NodeId(String)
+pub fn NodeId::child(Self, String) -> Self
+pub fn NodeId::new(String) -> Self
+pub fn NodeId::value(Self) -> String
+
+pub(all) struct Palette {
+  bg : @moonrgba.Color
+  surface : @moonrgba.Color
+  surface_alt : @moonrgba.Color
+  border : @moonrgba.Color
+  text : @moonrgba.Color
+  muted : @moonrgba.Color
+  accent : @moonrgba.Color
+  accent_fg : @moonrgba.Color
+  success : @moonrgba.Color
+  warning : @moonrgba.Color
+  danger : @moonrgba.Color
+  focus_ring : @moonrgba.Color
+}
+pub fn Palette::dark() -> Self
+pub fn Palette::light() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Phase {
+  Capture
+  Target
+  Bubble
+}
+
+pub struct PixelEngine {
+  line_height : Double
+}
+pub fn PixelEngine::new(line_height? : Double) -> Self
+pub impl LayoutEngine for PixelEngine
+
+pub(all) struct RenderNode {
+  id : NodeId
+  kind : WidgetKind
+  style : Style
+  disabled : Bool
+  focusable : Bool
+  tooltip : String?
+  children : Array[RenderNode]
+}
+
+pub struct Runtime[Model, Msg] {
+  mut model : Model
+  update : (Model, Msg) -> Model
+  view : (Model) -> Node[Msg]
+  keymap : KeyMap[Msg]
+  mut theme : Theme
+  engine : &LayoutEngine
+  focus_ring : FocusRing
+  mut hovered : NodeId?
+  mut last_boxes : Array[HitBox]
+  mut system_dark : Bool
+  mut local_hour : Int32
+}
+pub fn[Model, Msg] Runtime::focused(Self[Model, Msg]) -> NodeId?
+pub fn[Model, Msg] Runtime::model(Self[Model, Msg]) -> Model
+pub fn[Model, Msg] Runtime::new(Model, (Model, Msg) -> Model, (Model) -> Node[Msg], engine~ : &LayoutEngine, keymap? : KeyMap[Msg], theme? : Theme) -> Self[Model, Msg]
+pub fn[Model, Msg] Runtime::set_clock_hour(Self[Model, Msg], Int32) -> Unit
+pub fn[Model, Msg] Runtime::set_theme_mode(Self[Model, Msg], @spec.ThemeMode) -> Unit
+pub impl[Model, Msg] @spec.App for Runtime[Model, Msg]
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Shortcut {
+  key : @spec.Key
+  mods : @spec.Modifiers
+}
+pub fn Shortcut::new(@spec.Key, mods? : @spec.Modifiers) -> Self
+
+pub(all) struct Style {
+  bg : @moonrgba.Color?
+  fg : @moonrgba.Color?
+  border_color : @moonrgba.Color?
+  border : BorderStyle
+  padding : EdgeInsets
+  gap : Double
+  radius : Double
+  width : Double?
+  height : Double?
+  align : @spec.Align
+  bold : Bool
+  dim : Bool
+}
+pub fn Style::default() -> Self
+pub fn Style::with_align(Self, @spec.Align) -> Self
+pub fn Style::with_bg(Self, @moonrgba.Color) -> Self
+pub fn Style::with_bold(Self, Bool) -> Self
+pub fn Style::with_border(Self, BorderStyle, color? : @moonrgba.Color?) -> Self
+pub fn Style::with_fg(Self, @moonrgba.Color) -> Self
+pub fn Style::with_gap(Self, Double) -> Self
+pub fn Style::with_padding(Self, EdgeInsets) -> Self
+pub fn Style::with_radius(Self, Double) -> Self
+pub fn Style::with_size(Self, width? : Double?, height? : Double?) -> Self
+
+pub(all) struct Theme {
+  mode : @spec.ThemeMode
+  light : Palette
+  dark : Palette
+}
+pub fn Theme::default(mode? : @spec.ThemeMode) -> Self
+pub fn Theme::resolve(Self, system_dark? : Bool, hour? : Int32) -> Palette
+
+pub struct Ui[Msg] {
+  id : String
+  // private fields
+}
+pub fn[Msg] Ui::add(Self[Msg], Node[Msg]) -> Unit
+pub fn[Msg] Ui::badge(Self[Msg], String, String) -> Unit
+pub fn[Msg] Ui::button(Self[Msg], String, String, Msg) -> Unit
+pub fn[Msg] Ui::checkbox(Self[Msg], String, String, Bool, (Bool) -> Msg) -> Unit
+pub fn[Msg] Ui::col(Self[Msg], String, (Self[Msg]) -> Unit) -> Unit
+pub fn[Msg] Ui::finish(Self[Msg]) -> Node[Msg]
+pub fn[Msg] Ui::heading(Self[Msg], String, String) -> Unit
+pub fn[Msg] Ui::input(Self[Msg], String, String, (String) -> Msg, placeholder? : String) -> Unit
+pub fn[Msg] Ui::new(id? : String) -> Self[Msg]
+pub fn[Msg] Ui::panel(Self[Msg], String, String, (Self[Msg]) -> Unit) -> Unit
+pub fn[Msg] Ui::progress(Self[Msg], String, Double, label? : String) -> Unit
+pub fn[Msg] Ui::row(Self[Msg], String, (Self[Msg]) -> Unit) -> Unit
+pub fn[Msg] Ui::separator(Self[Msg], String) -> Unit
+pub fn[Msg] Ui::slider(Self[Msg], String, Double, (Double) -> Msg, low? : Double, high? : Double) -> Unit
+pub fn[Msg] Ui::switch_(Self[Msg], String, Bool, (Bool) -> Msg) -> Unit
+pub fn[Msg] Ui::text(Self[Msg], String, String) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) enum UiEvent {
+  Click(NodeId)
+  Toggle(id~ : NodeId, checked~ : Bool)
+  Change(id~ : NodeId, text~ : String)
+  Submit(id~ : NodeId, text~ : String)
+  Select(id~ : NodeId, index~ : Int32)
+  Slide(id~ : NodeId, value~ : Double)
+  KeyDown(key~ : @spec.Key, mods~ : @spec.Modifiers, repeat~ : Bool)
+  KeyUp(key~ : @spec.Key, mods~ : @spec.Modifiers)
+  Text(String)
+  Pointer(kind~ : @spec.PointerKind, x~ : Double, y~ : Double, button~ : @spec.PointerButton?, mods~ : @spec.Modifiers)
+  Scroll(dx~ : Double, dy~ : Double, x~ : Double, y~ : Double)
+  Focus(NodeId)
+  Blur(NodeId)
+  Hover(id~ : NodeId, entered~ : Bool)
+}
+pub fn UiEvent::kind(Self) -> EventKind
+
+#derive(Eq, @debug.Debug)
+pub(all) enum WidgetKind {
+  Empty
+  Row
+  Column
+  Grid(columns~ : Int32)
+  Panel(title~ : String)
+  Scroll
+  Tabs(labels~ : Array[String], active~ : Int32)
+  Modal(title~ : String, open~ : Bool)
+  Split(vertical~ : Bool, ratio~ : Double)
+  Text(String)
+  Heading(level~ : Int32, text~ : String)
+  Button(String)
+  Input(value~ : String, placeholder~ : String)
+  TextArea(value~ : String, rows~ : Int32)
+  Checkbox(label~ : String, checked~ : Bool)
+  Radio(label~ : String, selected~ : Bool)
+  Switch(checked~ : Bool)
+  Slider(value~ : Double, low~ : Double, high~ : Double)
+  Select(items~ : Array[String], selected~ : Int32)
+  List(items~ : Array[String], selected~ : Int32)
+  Table(headers~ : Array[String], rows~ : Array[Array[String]], selected~ : Int32)
+  Progress(fraction~ : Double, label~ : String)
+  Spinner(phase~ : Double, label~ : String)
+  Badge(String)
+  Link(label~ : String, href~ : String)
+  Image(id~ : String)
+  ColorPicker(color~ : String)
+  Separator
+  Spacer(width~ : Double, height~ : Double)
+  CanvasSlot(id~ : String)
+  Pass3DSlot(id~ : String, scene_tag~ : String)
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait LayoutEngine {
+  fn render(Self, RenderNode, @spec.Viewport, Palette, NodeId?, NodeId?) -> (@spec.Frame, Array[HitBox])
+}
