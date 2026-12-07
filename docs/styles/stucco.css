@@ -258,6 +258,7 @@ canvas {
   align-items: center;
   gap: 0.72rem;
   color: inherit;
+  text-decoration: none;
 }
 
 .seal__ring {
@@ -286,8 +287,8 @@ canvas {
 }
 
 .seal__ring img {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   display: block;
 }
 
