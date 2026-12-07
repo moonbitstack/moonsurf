@@ -1,0 +1,14 @@
+import {
+  "moonbitstack/moonsurf",
+  "moonbitstack/moonsurf/spec",
+  "moonbitstack/moonsurf/ui",
+  "moonbitstack/moonsurf/svg",
+  "moonbitstack/moonsurf/tty",
+  "moonbitstack/moonsurf/record",
+}
+
+options(
+  link: { "js": { "format": "esm" } },
+)
+
+pkgtype(kind: "foreign_library")

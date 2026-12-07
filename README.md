@@ -1,13 +1,31 @@
-# moonsurf
+<div align="center">
 
-Unified input events, three-tier display frames (`Semantic` / `Draw2D` / `Pass3D` + `CellGrid`), unified GUI/TUI interaction & view contracts (`ui`), lowering passes, and zero-I/O backend contracts for MoonBit UI, TUI, plots, and 2D/3D scenes.
+<img src="docs/assets/logo.svg" alt="moonsurf" width="76" height="76" />
+
+<h1>moonsurf</h1>
+
+<p><b>Zero-I/O unified surface, display frame, and interaction waist for MoonBit.</b><br>
+Three-tier frames (<code>Semantic</code> · <code>Draw2D</code> · <code>Pass3D</code> + <code>CellGrid</code>), capture-to-bubble routing, pure lowering passes, and deterministic SVG, ANSI TTY, and snapshot backends across all four targets.</p>
+
+<p>
+<a href="https://moonbitstack.github.io/moonsurf/">Home</a> ·
+<a href="https://moonbitstack.github.io/moonsurf/guide.html">Guide</a> ·
+<a href="https://moonbitstack.github.io/moonsurf/api.html">API</a> ·
+<a href="https://mooncakes.io/docs/moonbitstack/moonsurf">mooncakes</a>
+</p>
+
+</div>
+
+```bash
+moon add moonbitstack/moonsurf
+```
 
 ## Packages
 
 | Package | Role |
-|:--|:--|
+|:--:|:--|
 | `spec` | `Viewport`, four-state `ThemeMode`, `Event`, `RawInput`, `CellGrid`, `DrawCmd`, `SemanticNode`, `Pass3D`, `Frame`, `App`, `Backend`, `Refused` |
-| `ui` | Zero-baggage unified GUI/TUI layer: `NodeId`, `FocusRing`, `Palette`/`Theme`/`Style`, capture/target/bubble `UiEvent` + `EventCtx`, `KeyMap`, `Node[Msg]`, `Runtime[Model, Msg]`, `PixelEngine`, `CellEngine`, immediate `Ui[Msg]` |
+| `ui` | Unified GUI/TUI kernel: `NodeId`, `FocusRing`, `Palette`/`Theme`/`Style`, capture/target/bubble `UiEvent` + `EventCtx`, `KeyMap`, `Node[Msg]`, `Runtime[Model, Msg]`, `PixelEngine`, `CellEngine`, immediate `Ui[Msg]` |
 | `lower` | `semantic_to_draw`, `cells_to_draw`, `draw_to_cells`, `flatten` |
 | `svg` | Pure-text `<svg>` backend (`SvgBackend`, `render`) |
 | `tty` | Zero-I/O differential ANSI + DEC 2026 atomic-flush backend (`TtyBackend`, `diff_ansi`, `parse_ansi_events`) |
@@ -25,7 +43,7 @@ let frame = @spec.Frame::new(vp, draw=[
     cx=60.0,
     cy=60.0,
     r=24.0,
-    fill=Some(@spec.Fill::Solid(@moonrgba.Color::rgb(64, 156, 255))),
+    fill=Some(@spec.Fill::Solid(@moonrgba.Color::rgb(125, 95, 62))),
     stroke=None,
   ),
 ])

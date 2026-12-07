@@ -1,104 +1,326 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>moonsurf</title>
+  <title>moonsurf — Zero-I/O Unified Surface &amp; Interaction Waist for MoonBit</title>
+  <meta name="description" content="Three-tier display frames (Semantic, Draw2D, Pass3D), capture/target/bubble event routing, pure lowering passes, and zero-flicker TTY/SVG/Record backends for MoonBit." />
   <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./styles/theme.css" />
+  <link rel="stylesheet" href="./styles/stucco.css" />
+  <script src="./scripts/sanctuary.js"></script>
 </head>
 <body>
-  <div class="wrap">
-    <header class="topbar">
-      <a class="brand" href="#">
-        <img src="./assets/logo.svg" alt="moonsurf" />
-        <span>moonsurf</span>
+  <header class="entablature">
+    <div class="entablature-inner">
+      <a class="brand-mark" href="./" aria-label="moonsurf home">
+        <img src="./assets/logo.svg" alt="" width="30" height="30" />
+        <span class="brand-word">moonsurf</span>
       </a>
-      <div class="controls">
-        <button class="pill" data-theme-btn="system" data-zh="跟随系统" data-en="System">跟随系统</button>
-        <button class="pill" data-theme-btn="light" data-zh="浅色" data-en="Light">浅色</button>
-        <button class="pill" data-theme-btn="dark" data-zh="暗色" data-en="Dark">暗色</button>
-        <button class="pill" data-theme-btn="scheduled" data-zh="定时" data-en="Scheduled">定时</button>
-        <button class="pill" data-lang-btn="zh">中文</button>
-        <button class="pill" data-lang-btn="en">EN</button>
+      <nav class="frieze-nav" aria-label="Primary">
+        <a href="./" aria-current="page" data-en="I · Sanctuary" data-zh="壹 · 浮雕圣殿">I · Sanctuary</a>
+        <a href="./guide.html" data-en="II · Canon" data-zh="贰 · 规制要略">II · Canon</a>
+        <a href="./api.html" data-en="III · Lexicon" data-zh="叁 · 铭文典籍">III · Lexicon</a>
+      </nav>
+      <div class="horologium">
+        <button class="carved-ctl" id="theme-trigger" type="button" aria-label="Theme mode">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 2.5v11A5.5 5.5 0 0 1 8 2.5z" fill="currentColor"/></svg>
+          <span id="theme-mode-label">Auto</span>
+        </button>
+        <div class="theme-drawer" id="theme-drawer" role="dialog" aria-label="Atmosphere and timezone">
+          <div class="drawer-label" data-en="Light &amp; Relief" data-zh="光影四态">Light &amp; Relief</div>
+          <div class="mode-row">
+            <button class="mode-btn" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
+            <button class="mode-btn" type="button" data-theme-opt="light" data-en="Alabaster" data-zh="白垩浅浮雕">Alabaster</button>
+            <button class="mode-btn" type="button" data-theme-opt="dark" data-en="Basalt" data-zh="玄武阴刻">Basalt</button>
+            <button class="mode-btn" type="button" data-theme-opt="scheduled" data-en="Scheduled" data-zh="按时轮转">Scheduled</button>
+          </div>
+          <div class="drawer-label" data-en="Horarium Timezone" data-zh="时区经纬">Horarium Timezone</div>
+          <select class="tz-select" id="tz-select" aria-label="Timezone"></select>
+        </div>
+        <button class="carved-ctl" id="lang-toggle" type="button">中文</button>
+        <a class="carved-ctl" href="https://github.com/moonbitstack/moonsurf" aria-label="GitHub repository" title="GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <section class="hero">
-      <div>
-        <h1>moonsurf</h1>
-        <p data-zh="零 I/O、四目标通用的 MoonBit UI/TUI 统一腰部：三层显示原语（Semantic / Draw2D / Pass3D）与捕获→目标→冒泡统一事件流。" data-en="Zero-I/O, four-target unified UI/TUI waist for MoonBit: three-tier Frame primitives and capture/target/bubble events.">零 I/O、四目标通用的 MoonBit UI/TUI 统一腰部：三层显示原语（Semantic / Draw2D / Pass3D）与捕获→目标→冒泡统一事件流。</p>
-        <div class="stats">
-          <span class="stat"><span data-zh="版本：" data-en="Version: ">版本：</span><strong id="mod-version">-</strong></span>
-          <span class="stat"><span data-zh="子包：" data-en="Packages: ">子包：</span><strong id="pkg-count">-</strong></span>
-          <span class="stat"><span data-zh="公开项：" data-en="API: ">公开项：</span><strong id="api-count">-</strong></span>
+  <main class="sanctuary-shell">
+    <section class="apse-hero">
+      <!-- Architectural Gothic-Classical Ribbed Vault & Rosette Tracery -->
+      <svg class="apse-vault-svg" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="0.9">
+          <path d="M120 620 V190 C120 75 340 12 600 -10 C860 12 1080 75 1080 190 V620" />
+          <path d="M142 620 V198 C142 92 352 32 600 10 C848 32 1058 92 1058 198 V620" opacity="0.65" />
+          <circle cx="600" cy="88" r="78" opacity="0.5" />
+          <circle cx="600" cy="88" r="46" opacity="0.7" />
+          <path d="M600 10 L608 72 L670 88 L608 104 L600 166 L592 104 L530 88 L592 72 Z" opacity="0.55" />
+          <path d="M290 620 V260 C290 155 430 92 600 72 C770 92 910 155 910 260 V620" opacity="0.4" />
+        </g>
+      </svg>
+
+      <div class="apse-columns">
+        <!-- Left Sculpted Filigree Banner -->
+        <aside class="filigree-banner" aria-hidden="true">
+          <svg viewBox="0 0 88 340">
+            <g fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="6" y="6" width="76" height="328" />
+              <path d="M14 328 V68 C14 36 28 18 44 12 C60 18 74 36 74 68 V328" />
+              <circle cx="44" cy="54" r="14" />
+              <path d="M44 36 V312 M26 96 C44 82 44 82 62 96 M26 144 C44 130 44 130 62 144 M26 192 C44 178 44 178 62 192 M26 240 C44 226 44 226 62 240" />
+              <polygon points="44,274 54,292 44,310 34,292" />
+            </g>
+          </svg>
+        </aside>
+
+        <div class="apse-center">
+          <p class="kicker" data-en="Unified Zero-I/O Surface &amp; Interaction Waist" data-zh="零 I/O 四目标统一界面与交互腰部">Unified Zero-I/O Surface &amp; Interaction Waist</p>
+          <h1 class="apse-title" data-en="Sculpted Once. Presented Everywhere." data-zh="一处雕琢，万象同呈。">Sculpted Once. Presented Everywhere.</h1>
+          <p class="apse-lede" data-en="A single pure MoonBit contract uniting three-tier display frames, capture-target-bubble routing, FocusRing navigation, and deterministic backends across pixel, vector, browser, and terminal surfaces." data-zh="以纯粹 MoonBit 契约贯通三层显示帧、捕获至冒泡事件流、焦点环与确定性后端，让同一份视图同时落于像素、矢量、浏览器与零闪烁终端。">A single pure MoonBit contract uniting three-tier display frames, capture-target-bubble routing, FocusRing navigation, and deterministic backends across pixel, vector, browser, and terminal surfaces.</p>
+
+          <div class="install-tablet">
+            <code id="install-cmd">moon add moonbitstack/moonsurf</code>
+            <button class="copy-seal" type="button" data-copy="#install-cmd" data-en="Copy" data-zh="拓印">Copy</button>
+          </div>
+
+          <!-- Stepped Circular Limestone Plinths & Unrolled Scroll (Ref Image 2) -->
+          <div class="plinth-altar">
+            <svg class="plinth-svg" viewBox="0 0 560 205" role="img" aria-label="Three stepped circular plinths: Semantic, Draw2D, and Pass3D">
+              <defs>
+                <linearGradient id="step-face" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="var(--putty-slab)"/>
+                  <stop offset="100%" stop-color="var(--putty-deep)"/>
+                </linearGradient>
+                <linearGradient id="step-top" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="var(--putty-slab)"/>
+                  <stop offset="100%" stop-color="var(--putty-recess)"/>
+                </linearGradient>
+              </defs>
+              <!-- Floor perspective grid -->
+              <g stroke="var(--hairline)" stroke-width="0.7" opacity="0.65">
+                <line x1="20" y1="186" x2="540" y2="186"/>
+                <line x1="80" y1="158" x2="20" y2="202"/>
+                <line x1="280" y1="158" x2="280" y2="204"/>
+                <line x1="480" y1="158" x2="540" y2="202"/>
+              </g>
+              <!-- Tier III: Pass3D & CellGrid (Lowest widest plinth) -->
+              <g class="plinth-step" data-step="pass3d">
+                <path d="M68 140 v16 a212 36 0 0 0 424 0 v-16 z" fill="url(#step-face)" stroke="var(--hairline-strong)" stroke-width="1"/>
+                <ellipse cx="280" cy="140" rx="212" ry="36" fill="url(#step-top)" stroke="var(--hairline-strong)" stroke-width="1.1"/>
+                <text x="280" y="166" text-anchor="middle" font-family="Cinzel, serif" font-size="10.5" letter-spacing="2.4" fill="var(--ink)">III · PASS3D &amp; CELLGRID</text>
+              </g>
+              <!-- Tier II: Draw2D (Middle plinth) -->
+              <g class="plinth-step" data-step="draw2d">
+                <path d="M124 102 v15 a156 26 0 0 0 312 0 v-15 z" fill="url(#step-face)" stroke="var(--hairline-strong)" stroke-width="1"/>
+                <ellipse cx="280" cy="102" rx="156" ry="26" fill="url(#step-top)" stroke="var(--hairline-strong)" stroke-width="1.1"/>
+                <text x="280" y="120" text-anchor="middle" font-family="Cinzel, serif" font-size="10.5" letter-spacing="2.4" fill="var(--ink)">II · DRAW2D PRIMITIVES</text>
+              </g>
+              <!-- Tier I: Semantic (Upper sanctuary plinth) -->
+              <g class="plinth-step is-active" data-step="semantic">
+                <path d="M180 65 v14 a100 17 0 0 0 200 0 v-14 z" fill="url(#step-face)" stroke="var(--hairline-strong)" stroke-width="1"/>
+                <ellipse cx="280" cy="65" rx="100" ry="17" fill="url(#step-top)" stroke="var(--bronze)" stroke-width="1.4"/>
+                <text x="280" y="69" text-anchor="middle" font-family="Cinzel, serif" font-size="10.5" letter-spacing="2.4" fill="var(--ink)">I · SEMANTIC TREE</text>
+              </g>
+              <!-- Carved colonnette base above top step -->
+              <path d="M244 20 V48 a36 6 0 0 0 72 0 V20" fill="url(#step-face)" stroke="var(--hairline-strong)" stroke-width="1"/>
+              <path d="M256 20 V48 M280 20 V52 M304 20 V48" stroke="var(--hairline-strong)" stroke-width="0.9"/>
+              <!-- Sculpted parchment scroll on stone floor -->
+              <g transform="translate(158, 174) rotate(-8)">
+                <path d="M0 8 L46 2 L68 18 L22 24 Z" fill="var(--putty-slab)" stroke="var(--hairline-strong)" stroke-width="0.9"/>
+                <ellipse cx="57" cy="10" rx="4" ry="9" transform="rotate(-34 57 10)" fill="var(--putty-deep)" stroke="var(--hairline-strong)" stroke-width="0.9"/>
+              </g>
+            </svg>
+
+            <div class="plinth-tabs" role="tablist" aria-label="Frame tiers">
+              <button class="plinth-tier-btn" type="button" role="tab" aria-selected="true" data-plinth-btn="semantic" data-en="Tier I · Semantic" data-zh="第一阶 · 语义树">Tier I · Semantic</button>
+              <button class="plinth-tier-btn" type="button" role="tab" aria-selected="false" data-plinth-btn="draw2d" data-en="Tier II · Draw2D" data-zh="第二阶 · 平面图元">Tier II · Draw2D</button>
+              <button class="plinth-tier-btn" type="button" role="tab" aria-selected="false" data-plinth-btn="pass3d" data-en="Tier III · Pass3D &amp; Cells" data-zh="第三阶 · 立体与字符格">Tier III · Pass3D &amp; Cells</button>
+            </div>
+            <p class="plinth-caption" id="plinth-caption">Accessible SemanticNode roles, FocusRing traversal, KeyMap shortcuts, and capture → target → bubble UiEvent dispatch before a single pixel or glyph is painted.</p>
+          </div>
+        </div>
+
+        <!-- Right Sculpted Filigree Banner -->
+        <aside class="filigree-banner" aria-hidden="true">
+          <svg viewBox="0 0 88 340">
+            <g fill="none" stroke="currentColor" stroke-width="1">
+              <rect x="6" y="6" width="76" height="328" />
+              <path d="M14 328 V68 C14 36 28 18 44 12 C60 18 74 36 74 68 V328" />
+              <circle cx="44" cy="54" r="14" />
+              <path d="M44 36 V312 M26 96 C44 82 44 82 62 96 M26 144 C44 130 44 130 62 144 M26 192 C44 178 44 178 62 192 M26 240 C44 226 44 226 62 240" />
+              <polygon points="44,274 54,292 44,310 34,292" />
+            </g>
+          </svg>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Epigraphic Metrics Strip (populated from real package manifest) -->
+    <section class="epigraph-metrics" aria-label="Module specifications">
+      <div class="metric-cell">
+        <span class="metric-val" id="m-ver">v0.0.2</span>
+        <span class="metric-lbl" data-en="Release" data-zh="发行铭刻">Release</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-val" id="m-pkgs">8</span>
+        <span class="metric-lbl" data-en="Packages" data-zh="雕纹子包">Packages</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-val">4</span>
+        <span class="metric-lbl" data-en="Targets (Wasm · GC · JS · Native)" data-zh="全目标编译">Targets (Wasm · GC · JS · Native)</span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-val">0</span>
+        <span class="metric-lbl" data-en="Host I/O Calls" data-zh="宿主 I/O 耦合">Host I/O Calls</span>
+      </div>
+    </section>
+
+    <!-- Live Compiled MoonBit Sanctuary Workbench -->
+    <div class="tracery-rule"><span data-en="Live Sanctuary Workbench" data-zh="实时双擎圣殿工坊">Live Sanctuary Workbench</span></div>
+    <h2 class="section-heading" data-en="One Runtime, Dual Relief Surfaces" data-zh="单一运行时，像素与字符双生呈像">One Runtime, Dual Relief Surfaces</h2>
+    <p class="section-sub" data-en="Compiled directly from MoonBit to JavaScript on this page: every action dispatches through @ui.Runtime onto both PixelEngine → SvgBackend and CellEngine → TtyBackend." data-zh="由本仓 MoonBit 源码实编于浏览器内运行：每一次交互均经 @ui.Runtime 同步落于 PixelEngine (SVG) 与 CellEngine (DEC 2026 终端差分)。">Compiled directly from MoonBit to JavaScript on this page: every action dispatches through @ui.Runtime onto both PixelEngine → SvgBackend and CellEngine → TtyBackend.</p>
+
+    <section class="workbench-tablet" aria-label="Interactive MoonBit runtime demo">
+      <div class="chisel-toolbar">
+        <button class="chisel-btn" type="button" data-act="carve" data-en="Carve Relief (+1)" data-zh="雕琢一阶 (+1)">Carve Relief (+1)</button>
+        <button class="chisel-btn" type="button" data-act="toggle_sync" data-en="Toggle DEC-2026" data-zh="切换原子同步">Toggle DEC-2026</button>
+        <button class="chisel-btn" type="button" data-act="depth_up" data-en="Step Chisel Depth" data-zh="推进凿深">Step Chisel Depth</button>
+        <button class="chisel-btn" type="button" data-act="tab_next" data-en="Tab FocusRing" data-zh="Tab 焦点推进">Tab FocusRing</button>
+        <button class="chisel-btn" type="button" data-act="shortcut_k" data-en="Trigger Ctrl+K" data-zh="触发 Ctrl+K">Trigger Ctrl+K</button>
+        <button class="chisel-btn" type="button" data-act="re_present" data-en="Idempotent Re-Present" data-zh="幂等重呈 (0B)">Idempotent Re-Present</button>
+        <input class="chisel-input" id="vault-input" type="text" value="Sanctuary Vault" maxlength="28" data-placeholder-en="Vault inscription..." data-placeholder-zh="输入铭文标题…" aria-label="Vault inscription" />
+      </div>
+
+      <div class="workbench-duet">
+        <div class="niche-frame">
+          <div class="niche-head">
+            <span class="niche-title" data-en="PixelEngine → moonsurf/svg" data-zh="像素引擎 → SVG 矢量帧">PixelEngine → moonsurf/svg</span>
+            <span class="seal-badge" id="snap-badge">Record: — lines</span>
+          </div>
+          <div class="svg-stage" id="svg-stage" aria-live="polite"></div>
+        </div>
+
+        <div class="niche-frame">
+          <div class="niche-head">
+            <span class="niche-title" data-en="CellEngine → moonsurf/tty" data-zh="字符格引擎 → 终端差分">CellEngine → moonsurf/tty</span>
+            <span class="seal-badge" id="ansi-badge">diff_ansi: — B</span>
+          </div>
+          <pre class="tty-stage" id="tty-stage" aria-live="polite"></pre>
         </div>
       </div>
-      <div class="relief-stage">
-        <svg viewBox="0 0 220 150" width="220" height="150" aria-label="Three-tier relief">
-          <ellipse cx="110" cy="116" rx="88" ry="22" fill="var(--surface-recessed)" stroke="var(--line)" stroke-width="1.2"/>
-          <ellipse cx="110" cy="86" rx="64" ry="17" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2"/>
-          <ellipse cx="110" cy="56" rx="40" ry="12" fill="var(--bg)" stroke="var(--line)" stroke-width="1.2"/>
-          <text x="110" y="60" text-anchor="middle" font-size="10" fill="var(--ink)">Semantic</text>
-          <text x="110" y="90" text-anchor="middle" font-size="10" fill="var(--ink)">Draw2D</text>
-          <text x="110" y="120" text-anchor="middle" font-size="10" fill="var(--ink)">Pass3D</text>
-        </svg>
+
+      <div class="trace-ribbon">
+        <span id="route-trace">Initializing compiled MoonBit engine…</span>
+        <span id="focus-readout">Focus: carve</span>
       </div>
     </section>
 
-    <svg class="filigree" viewBox="0 0 800 22" preserveAspectRatio="none">
-      <path d="M0 11 H370 L400 3 L430 11 H800 M370 11 L400 19 L430 11" fill="none" stroke="currentColor" stroke-width="1"/>
-    </svg>
+    <!-- Triptych of Architectural Niches -->
+    <div class="tracery-rule"><span data-en="Architectural Triptych" data-zh="三联浮雕壁龛">Architectural Triptych</span></div>
+    <h2 class="section-heading" data-en="Crafted Without Historical Baggage" data-zh="零历史包袱的纯粹分层">Crafted Without Historical Baggage</h2>
+    <p class="section-sub" data-en="Every package in moonsurf owns one exact responsibility and composes cleanly across GUI, TUI, charts, and 3D viewports." data-zh="八个子包各司一职，在桌面图形、终端界面、统计图表与三维视口之间自由组合。">Every package in moonsurf owns one exact responsibility and composes cleanly across GUI, TUI, charts, and 3D viewports.</p>
 
-    <section class="grid">
-      <article class="card">
-        <h3 data-zh="统一交互内核" data-en="Unified UI Core">统一交互内核</h3>
-        <p data-zh="NodeId、FocusRing、KeyMap 快捷键、捕获/目标/冒泡与四态主题，一次编写同时驱动像素与终端。" data-en="NodeId, FocusRing, KeyMap, capture/target/bubble routing, and 4-state themes across pixel and terminal engines.">NodeId、FocusRing、KeyMap 快捷键、捕获/目标/冒泡与四态主题，一次编写同时驱动像素与终端。</p>
+    <section class="triptych">
+      <article class="lancet-card">
+        <span class="roman-num">NICHE I · UI &amp; SPEC</span>
+        <h3 data-en="Capture → Target → Bubble" data-zh="捕获 → 目标 → 冒泡统一路由">Capture → Target → Bubble</h3>
+        <p data-en="Retained Node[Msg] and immediate Ui[Msg] share one FocusRing, KeyMap shortcut table, four-state ThemeMode, and deterministic HitBox hit-testing." data-zh="声明式 Node[Msg] 与即时模式 Ui[Msg] 共用同一套焦点环、快捷键表、四态主题与确定性命中测试。">Retained Node[Msg] and immediate Ui[Msg] share one FocusRing, KeyMap shortcut table, four-state ThemeMode, and deterministic HitBox hit-testing.</p>
       </article>
-      <article class="card">
-        <h3 data-zh="自动降级遍" data-en="Pure Lowering">自动降级遍</h3>
-        <p data-zh="moonsurf/lower 在 Semantic、Draw2D 与 CellGrid 之间无损转换，让同一份界面在六类出口落地。" data-en="moonsurf/lower translates between Semantic, Draw2D, and CellGrid for every output target.">moonsurf/lower 在 Semantic、Draw2D 与 CellGrid 之间无损转换，让同一份界面在六类出口落地。</p>
+      <article class="lancet-card">
+        <span class="roman-num">NICHE II · LOWER</span>
+        <h3 data-en="Lossless Tier Lowering" data-zh="三层显示帧无损降级">Lossless Tier Lowering</h3>
+        <p data-en="semantic_to_draw, draw_to_cells, cells_to_draw, and flatten adapt any Frame to the exact capabilities of its host backend." data-zh="semantic_to_draw、draw_to_cells、cells_to_draw 与 flatten 按目标后端能力自动归约显示帧。">semantic_to_draw, draw_to_cells, cells_to_draw, and flatten adapt any Frame to the exact capabilities of its host backend.</p>
       </article>
-      <article class="card">
-        <h3 data-zh="零闪烁终端与 SVG" data-en="Zero-Flicker TTY & SVG">零闪烁终端与 SVG</h3>
-        <p data-zh="tty::diff_ansi 同帧零输出、跳过宽字符续格并包裹 DEC 2026；svg 与 record 提供确定性快照。" data-en="tty::diff_ansi emits empty output on unchanged frames with DEC 2026 sync; svg and record offer deterministic output.">tty::diff_ansi 同帧零输出、跳过宽字符续格并包裹 DEC 2026；svg 与 record 提供确定性快照。</p>
+      <article class="lancet-card">
+        <span class="roman-num">NICHE III · TTY · SVG · RECORD</span>
+        <h3 data-en="Zero-Flicker &amp; Quantized Proof" data-zh="零闪烁终端与确定性快照">Zero-Flicker &amp; Quantized Proof</h3>
+        <p data-en="diff_ansi emits zero bytes on unchanged cells, skips wide-glyph continuations, and wraps frames in DEC 2026 synchronized output; record snapshots at 1/64 precision." data-zh="diff_ansi 同帧零输出、自动跳过宽字符续格并包裹 DEC 2026 同步帧；record 以 1/64 精度生成确定性快照。">diff_ansi emits zero bytes on unchanged cells, skips wide-glyph continuations, and wraps frames in DEC 2026 synchronized output; record snapshots at 1/64 precision.</p>
       </article>
     </section>
 
-    <section class="workshop">
-      <h2 data-zh="三层路由演练" data-en="Routing Preview">三层路由演练</h2>
-      <div class="workshop-grid">
-        <div class="codebox">
-          <code>@ui.col("root", [@ui.button("go", "Run").on_click_msg(1)])</code>
-        </div>
-        <div class="card">
-          <button class="pill active" id="relief-ping" data-zh="模拟点击冒泡" data-en="Simulate Bubble">模拟点击冒泡</button>
-          <p id="relief-log" style="margin-top:10px;">Capture(root) → Target(go) → Bubble(root)</p>
-        </div>
+    <footer class="colophon">
+      <span>moonsurf · Apache-2.0</span>
+      <div class="colophon-links">
+        <a href="./guide.html" data-en="Canon Guide" data-zh="规制指南">Canon Guide</a>
+        <a href="./api.html" data-en="API Lexicon" data-zh="API 典籍">API Lexicon</a>
+        <a href="https://mooncakes.io/docs/moonbitstack/moonsurf">mooncakes.io</a>
+        <a href="https://github.com/moonbitstack/moonsurf">GitHub</a>
       </div>
-    </section>
+    </footer>
+  </main>
 
-    <section class="workshop">
-      <h2 data-zh="API 索引" data-en="API Reference">API 索引</h2>
-      <div class="api-controls">
-        <input id="api-search" class="api-search" type="search" placeholder="Filter symbols..." />
-      </div>
-      <div id="api-list" class="api-list"></div>
-    </section>
-  </div>
-  <script>
-    window.initWorkshop = () => {
-      const btn = document.getElementById("relief-ping");
-      const log = document.getElementById("relief-log");
-      let count = 0;
-      if (btn && log) {
-        btn.addEventListener("click", () => {
-          count += 1;
-          log.textContent = `[#${count}] Capture(root) -> Target(go) -> Bubble(root) -> Frame`;
-        });
+  <script type="module">
+    const plinthCopy = {
+      en: {
+        semantic: "Tier I · Semantic: Accessible SemanticNode roles, FocusRing traversal, KeyMap shortcuts, and capture → target → bubble UiEvent dispatch before a single pixel or glyph is painted.",
+        draw2d: "Tier II · Draw2D: Resolution-independent Rect, Circle, Path, TextRun, Mesh2D, clips, and affine transforms ready for canvas, software rasterizer, or SVG.",
+        pass3d: "Tier III · Pass3D & CellGrid: Perspective/orthographic 3D camera meshes alongside wide-glyph-aware terminal CellGrid buffers."
+      },
+      zh: {
+        semantic: "第一阶 · 语义树：在绘制任何像素或字符前，先完成无障碍角色标记、FocusRing 焦点遍历、KeyMap 快捷键匹配与捕获→目标→冒泡事件分发。",
+        draw2d: "第二阶 · 平面图元：分辨率无关的矩形、圆弧、贝塞尔路径、文本行、二维网格、裁剪栈与仿射变换。",
+        pass3d: "第三阶 · 立体与字符格：透视/正交三维网格通道与宽字符感知的终端 CellGrid 缓冲并列承载。"
       }
     };
+
+    let activeTier = "semantic";
+    function updatePlinth(tier) {
+      activeTier = tier;
+      document.querySelectorAll("[data-plinth-btn]").forEach((b) => {
+        b.setAttribute("aria-selected", b.dataset.plinthBtn === tier ? "true" : "false");
+      });
+      document.querySelectorAll(".plinth-step").forEach((g) => {
+        g.classList.toggle("is-active", g.dataset.step === tier);
+      });
+      const lang = document.documentElement.dataset.lang === "zh" ? "zh" : "en";
+      const cap = document.getElementById("plinth-caption");
+      if (cap) cap.textContent = plinthCopy[lang][tier];
+    }
+
+    document.querySelectorAll("[data-plinth-btn]").forEach((b) => {
+      b.addEventListener("click", () => updatePlinth(b.dataset.plinthBtn));
+    });
+    document.querySelectorAll(".plinth-step").forEach((g) => {
+      g.addEventListener("click", () => updatePlinth(g.dataset.step));
+    });
+    updatePlinth(activeTier);
+
+    try {
+      const engine = await import("./engine/moonsurf.js");
+      const svgStage = document.getElementById("svg-stage");
+      const ttyStage = document.getElementById("tty-stage");
+      const ansiBadge = document.getElementById("ansi-badge");
+      const snapBadge = document.getElementById("snap-badge");
+      const routeTrace = document.getElementById("route-trace");
+      const focusReadout = document.getElementById("focus-readout");
+      const vaultInput = document.getElementById("vault-input");
+
+      function run(act, arg = "") {
+        const isDark = document.documentElement.dataset.resolvedTheme === "dark";
+        const out = JSON.parse(engine.dispatch_action(act, arg, isDark));
+        svgStage.innerHTML = out.svg;
+        ttyStage.textContent = out.ttyPlain;
+        ansiBadge.textContent = `diff_ansi: ${out.ansiBytes} B`;
+        snapBadge.textContent = `Record: ${out.snapshotLines} lines`;
+        routeTrace.textContent = out.trace;
+        focusReadout.textContent = `Focus: ${out.focused}`;
+      }
+
+      document.querySelectorAll("[data-act]").forEach((btn) => {
+        btn.addEventListener("click", () => run(btn.dataset.act));
+      });
+      if (vaultInput) {
+        vaultInput.addEventListener("input", () => run("retitle", vaultInput.value));
+      }
+      window.onSanctuaryTheme = () => {
+        updatePlinth(activeTier);
+        run("theme");
+      };
+      run("init");
+    } catch (err) {
+      const routeTrace = document.getElementById("route-trace");
+      if (routeTrace) routeTrace.textContent = "Run `moon build --target js --release src/examples/browser` to populate docs/engine/moonsurf.js.";
+    }
   </script>
-  <script src="./scripts/site.js"></script>
 </body>
 </html>

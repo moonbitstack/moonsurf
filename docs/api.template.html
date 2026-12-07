@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>API Lexicon — moonsurf</title>
+  <meta name="description" content="Complete API reference for moonsurf generated from package interfaces and source documentation." />
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles/stucco.css" />
+  <script src="./scripts/sanctuary.js"></script>
+</head>
+<body>
+  <header class="entablature">
+    <div class="entablature-inner">
+      <a class="brand-mark" href="./" aria-label="moonsurf home">
+        <img src="./assets/logo.svg" alt="" width="30" height="30" />
+        <span class="brand-word">moonsurf</span>
+      </a>
+      <nav class="frieze-nav" aria-label="Primary">
+        <a href="./" data-en="I · Sanctuary" data-zh="壹 · 浮雕圣殿">I · Sanctuary</a>
+        <a href="./guide.html" data-en="II · Canon" data-zh="贰 · 规制要略">II · Canon</a>
+        <a href="./api.html" aria-current="page" data-en="III · Lexicon" data-zh="叁 · 铭文典籍">III · Lexicon</a>
+      </nav>
+      <div class="horologium">
+        <button class="carved-ctl" id="theme-trigger" type="button" aria-label="Theme mode">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 2.5v11A5.5 5.5 0 0 1 8 2.5z" fill="currentColor"/></svg>
+          <span id="theme-mode-label">Auto</span>
+        </button>
+        <div class="theme-drawer" id="theme-drawer" role="dialog" aria-label="Atmosphere and timezone">
+          <div class="drawer-label" data-en="Light &amp; Relief" data-zh="光影四态">Light &amp; Relief</div>
+          <div class="mode-row">
+            <button class="mode-btn" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
+            <button class="mode-btn" type="button" data-theme-opt="light" data-en="Alabaster" data-zh="白垩浅浮雕">Alabaster</button>
+            <button class="mode-btn" type="button" data-theme-opt="dark" data-en="Basalt" data-zh="玄武阴刻">Basalt</button>
+            <button class="mode-btn" type="button" data-theme-opt="scheduled" data-en="Scheduled" data-zh="按时轮转">Scheduled</button>
+          </div>
+          <div class="drawer-label" data-en="Horarium Timezone" data-zh="时区经纬">Horarium Timezone</div>
+          <select class="tz-select" id="tz-select" aria-label="Timezone"></select>
+        </div>
+        <button class="carved-ctl" id="lang-toggle" type="button">中文</button>
+        <a class="carved-ctl" href="https://github.com/moonbitstack/moonsurf" aria-label="GitHub repository" title="GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="sanctuary-shell">
+    <section class="page-banner">
+      <p class="kicker" data-en="III · Epigraphic Lexicon" data-zh="叁 · 公开接口铭文典籍">III · Epigraphic Lexicon</p>
+      <h1 class="apse-title" data-en="Complete Public Interface" data-zh="全量公开接口索引">Complete Public Interface</h1>
+      <p class="apse-lede" data-en="Generated directly from pkg.generated.mbti and source doc comments across <!-- PKG_COUNT --> packages (v<!-- VERSION --> · <!-- ITEM_COUNT --> declarations)." data-zh="由源码文档注释与 pkg.generated.mbti 自动生成，共覆盖 <!-- PKG_COUNT --> 个子包（v<!-- VERSION --> · <!-- ITEM_COUNT --> 项公开声明）。">Generated directly from pkg.generated.mbti and source doc comments across <!-- PKG_COUNT --> packages (v<!-- VERSION --> · <!-- ITEM_COUNT --> declarations).</p>
+    </section>
+
+    <div class="canon-layout">
+      <aside class="canon-toc">
+        <h4 data-en="Packages" data-zh="子包目录">Packages</h4>
+        <!-- PKG_NAV -->
+      </aside>
+      <div>
+        <input class="lexicon-filter" id="lexicon-filter" type="search" placeholder="Filter types, traits, and functions..." data-placeholder-en="Filter types, traits, and functions..." data-placeholder-zh="筛选类型、特征与函数签名…" aria-label="Filter declarations" />
+        <!-- GENERATED_API -->
+      </div>
+    </div>
+
+    <footer class="colophon">
+      <span>moonsurf · v<!-- VERSION --> · Apache-2.0</span>
+      <div class="colophon-links">
+        <a href="./" data-en="Sanctuary" data-zh="浮雕圣殿">Sanctuary</a>
+        <a href="./guide.html" data-en="Canon Guide" data-zh="规制指南">Canon Guide</a>
+        <a href="https://mooncakes.io/docs/moonbitstack/moonsurf">mooncakes.io</a>
+        <a href="https://github.com/moonbitstack/moonsurf">GitHub</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,18 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="moonsurf">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="moonsurf">
+  <title>moonsurf</title>
   <defs>
-    <linearGradient id="putty" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#f7f4ee"/>
-      <stop offset="100%" stop-color="#dfd7cb"/>
+    <linearGradient id="surf-outer" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#dfcfb8"/>
+      <stop offset="50%" stop-color="#b49a78"/>
+      <stop offset="100%" stop-color="#765c3e"/>
     </linearGradient>
-    <linearGradient id="step" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#faf8f4"/>
-      <stop offset="100%" stop-color="#d2c9ba"/>
+    <linearGradient id="surf-mid" x1="0" y1="0.15" x2="1" y2="0.85">
+      <stop offset="0%" stop-color="#f6efe3"/>
+      <stop offset="55%" stop-color="#d2bfa4"/>
+      <stop offset="100%" stop-color="#937654"/>
+    </linearGradient>
+    <linearGradient id="surf-crest" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#fffdf9"/>
+      <stop offset="100%" stop-color="#cbb494"/>
     </linearGradient>
   </defs>
-  <rect x="8" y="8" width="104" height="104" rx="22" fill="url(#putty)" stroke="#c7bdb0" stroke-width="1.5"/>
-  <circle cx="60" cy="60" r="40" fill="none" stroke="#b6ab9c" stroke-width="1"/>
-  <circle cx="60" cy="60" r="30" fill="url(#step)" stroke="#f9f7f2" stroke-width="1.5"/>
-  <circle cx="60" cy="60" r="20" fill="url(#putty)" stroke="#b8ad9e" stroke-width="1.2"/>
-  <circle cx="60" cy="60" r="9" fill="#f7f4ee" stroke="#9e9282" stroke-width="1.2"/>
-  <path d="M60 16v8M60 96v8M16 60h8M96 60h8" stroke="#a69a8b" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- Outer sweeping carved crescent-wave ribbon (Tier III) -->
+  <path d="M68 10 C31 10 8 38 11 73 C14 104 42 120 75 117 C98 115 115 100 118 82 C108 97 89 104 69 101 C42 97 25 76 28 50 C31 28 48 15 68 10 Z" fill="url(#surf-outer)"/>
+  <!-- Middle silky harmonic surf curl (Tier II) -->
+  <path d="M78 24 C49 25 33 46 36 71 C39 92 60 102 84 96 C99 92 110 80 112 67 C103 78 88 83 73 80 C55 76 47 61 51 45 C54 33 65 26 78 24 Z" fill="url(#surf-mid)"/>
+  <!-- Inner alabaster trefoil wave crest (Tier I) -->
+  <path d="M85 40 C66 41 56 54 59 68 C61 79 74 84 89 79 C98 76 104 68 105 60 C98 67 88 69 79 66 C70 63 68 53 74 46 C77 42 81 40 85 40 Z" fill="url(#surf-crest)"/>
+  <!-- Sculpted bronze-gold focal pearl -->
+  <circle cx="88" cy="54" r="6.5" fill="#c5924c"/>
 </svg>
