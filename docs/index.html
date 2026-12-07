@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>moonsurf</title>
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles/theme.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="#">
+        <img src="./assets/logo.svg" alt="moonsurf" />
+        <span>moonsurf</span>
+      </a>
+      <div class="controls">
+        <button class="pill" data-theme-btn="system" data-zh="跟随系统" data-en="System">跟随系统</button>
+        <button class="pill" data-theme-btn="light" data-zh="浅色" data-en="Light">浅色</button>
+        <button class="pill" data-theme-btn="dark" data-zh="暗色" data-en="Dark">暗色</button>
+        <button class="pill" data-theme-btn="scheduled" data-zh="定时" data-en="Scheduled">定时</button>
+        <button class="pill" data-lang-btn="zh">中文</button>
+        <button class="pill" data-lang-btn="en">EN</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>moonsurf</h1>
+        <p data-zh="零 I/O、四目标通用的 MoonBit UI/TUI 统一腰部：三层显示原语（Semantic / Draw2D / Pass3D）与捕获→目标→冒泡统一事件流。" data-en="Zero-I/O, four-target unified UI/TUI waist for MoonBit: three-tier Frame primitives and capture/target/bubble events.">零 I/O、四目标通用的 MoonBit UI/TUI 统一腰部：三层显示原语（Semantic / Draw2D / Pass3D）与捕获→目标→冒泡统一事件流。</p>
+        <div class="stats">
+          <span class="stat"><span data-zh="版本：" data-en="Version: ">版本：</span><strong id="mod-version">-</strong></span>
+          <span class="stat"><span data-zh="子包：" data-en="Packages: ">子包：</span><strong id="pkg-count">-</strong></span>
+          <span class="stat"><span data-zh="公开项：" data-en="API: ">公开项：</span><strong id="api-count">-</strong></span>
+        </div>
+      </div>
+      <div class="relief-stage">
+        <svg viewBox="0 0 220 150" width="220" height="150" aria-label="Three-tier relief">
+          <ellipse cx="110" cy="116" rx="88" ry="22" fill="var(--surface-recessed)" stroke="var(--line)" stroke-width="1.2"/>
+          <ellipse cx="110" cy="86" rx="64" ry="17" fill="var(--surface)" stroke="var(--line)" stroke-width="1.2"/>
+          <ellipse cx="110" cy="56" rx="40" ry="12" fill="var(--bg)" stroke="var(--line)" stroke-width="1.2"/>
+          <text x="110" y="60" text-anchor="middle" font-size="10" fill="var(--ink)">Semantic</text>
+          <text x="110" y="90" text-anchor="middle" font-size="10" fill="var(--ink)">Draw2D</text>
+          <text x="110" y="120" text-anchor="middle" font-size="10" fill="var(--ink)">Pass3D</text>
+        </svg>
+      </div>
+    </section>
+
+    <svg class="filigree" viewBox="0 0 800 22" preserveAspectRatio="none">
+      <path d="M0 11 H370 L400 3 L430 11 H800 M370 11 L400 19 L430 11" fill="none" stroke="currentColor" stroke-width="1"/>
+    </svg>
+
+    <section class="grid">
+      <article class="card">
+        <h3 data-zh="统一交互内核" data-en="Unified UI Core">统一交互内核</h3>
+        <p data-zh="NodeId、FocusRing、KeyMap 快捷键、捕获/目标/冒泡与四态主题，一次编写同时驱动像素与终端。" data-en="NodeId, FocusRing, KeyMap, capture/target/bubble routing, and 4-state themes across pixel and terminal engines.">NodeId、FocusRing、KeyMap 快捷键、捕获/目标/冒泡与四态主题，一次编写同时驱动像素与终端。</p>
+      </article>
+      <article class="card">
+        <h3 data-zh="自动降级遍" data-en="Pure Lowering">自动降级遍</h3>
+        <p data-zh="moonsurf/lower 在 Semantic、Draw2D 与 CellGrid 之间无损转换，让同一份界面在六类出口落地。" data-en="moonsurf/lower translates between Semantic, Draw2D, and CellGrid for every output target.">moonsurf/lower 在 Semantic、Draw2D 与 CellGrid 之间无损转换，让同一份界面在六类出口落地。</p>
+      </article>
+      <article class="card">
+        <h3 data-zh="零闪烁终端与 SVG" data-en="Zero-Flicker TTY & SVG">零闪烁终端与 SVG</h3>
+        <p data-zh="tty::diff_ansi 同帧零输出、跳过宽字符续格并包裹 DEC 2026；svg 与 record 提供确定性快照。" data-en="tty::diff_ansi emits empty output on unchanged frames with DEC 2026 sync; svg and record offer deterministic output.">tty::diff_ansi 同帧零输出、跳过宽字符续格并包裹 DEC 2026；svg 与 record 提供确定性快照。</p>
+      </article>
+    </section>
+
+    <section class="workshop">
+      <h2 data-zh="三层路由演练" data-en="Routing Preview">三层路由演练</h2>
+      <div class="workshop-grid">
+        <div class="codebox">
+          <code>@ui.col("root", [@ui.button("go", "Run").on_click_msg(1)])</code>
+        </div>
+        <div class="card">
+          <button class="pill active" id="relief-ping" data-zh="模拟点击冒泡" data-en="Simulate Bubble">模拟点击冒泡</button>
+          <p id="relief-log" style="margin-top:10px;">Capture(root) → Target(go) → Bubble(root)</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="workshop">
+      <h2 data-zh="API 索引" data-en="API Reference">API 索引</h2>
+      <div class="api-controls">
+        <input id="api-search" class="api-search" type="search" placeholder="Filter symbols..." />
+      </div>
+      <div id="api-list" class="api-list"></div>
+    </section>
+  </div>
+  <script>
+    window.initWorkshop = () => {
+      const btn = document.getElementById("relief-ping");
+      const log = document.getElementById("relief-log");
+      let count = 0;
+      if (btn && log) {
+        btn.addEventListener("click", () => {
+          count += 1;
+          log.textContent = `[#${count}] Capture(root) -> Target(go) -> Bubble(root) -> Frame`;
+        });
+      }
+    };
+  </script>
+  <script src="./scripts/site.js"></script>
+</body>
+</html>
