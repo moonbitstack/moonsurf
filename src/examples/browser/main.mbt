@@ -266,7 +266,7 @@ pub fn render_specimen(name : String, dark : Bool) -> String {
       dark: stucco_palette(true),
     },
   )
-  let vp = @spec.Viewport::new(360.0, 124.0, cols=36, rows=5)
+  let vp = @spec.Viewport::new(360.0, 104.0, cols=36, rows=4)
   let svg_b = @svg.SvgBackend::new(vp)
   ignore(@moonsurf.run_once(rt, svg_b) catch { _ => @spec.Frame::new(vp) })
   svg_b.output()

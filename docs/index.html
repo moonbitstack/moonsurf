@@ -50,190 +50,177 @@
   </header>
 
   <main class="sanctuary">
-    <section class="apron" aria-labelledby="hero-title">
-      <div class="apron__cornice"><span class="apron__dentils"></span></div>
-      <div class="apron__stage">
-        <aside class="pilaster" aria-hidden="true">
-          <span class="pilaster__cap"></span>
-          <span class="pilaster__shaft"></span>
-          <span class="pilaster__base"></span>
-        </aside>
-        <div class="apron__aperture">
-          <svg class="apron__crown" viewBox="0 0 40 40" aria-hidden="true">
-            <g fill="none" stroke="currentColor" stroke-width="0.9">
-              <circle cx="20" cy="20" r="4.2"/>
-              <path d="M20 4.4c2.6 5.2 2.6 9.6 0 11.6-2.6-2-2.6-6.4 0-11.6ZM20 35.6c-2.6-5.2-2.6-9.6 0-11.6 2.6 2 2.6 6.4 0 11.6ZM4.4 20c5.2-2.6 9.6-2.6 11.6 0-2 2.6-6.4 2.6-11.6 0ZM35.6 20c-5.2 2.6-9.6 2.6-11.6 0 2-2.6 6.4-2.6 11.6 0Z"/>
-              <circle cx="20" cy="20" r="12.6" opacity="0.55"/>
-            </g>
-          </svg>
+    <section class="frontispiece" aria-labelledby="hero-title">
+      <div class="order">
+        <span class="order__filet"></span>
+        <span class="order__dentils"></span>
+        <span class="order__filet"></span>
+      </div>
+
+      <div class="frontispiece__grid">
+        <div class="bay">
+          <span class="bay__ring" aria-hidden="true"></span>
+          <span class="bay__ring bay__ring--outer" aria-hidden="true"></span>
           <p class="eyebrow" data-en="Zero-I/O surface waist · MoonBit" data-zh="零 I/O 界面腰部 · MoonBit">Zero-I/O surface waist · MoonBit</p>
           <h1 class="poem" id="hero-title" data-en="Carved in one frame. Shown on every surface." data-zh="一帧之雕，万象皆可承之。">Carved in one frame. Shown on every surface.</h1>
           <p class="lede" data-en="moonsurf sits between a MoonBit view and whatever must draw it: three tiers of display primitives, one capture-to-bubble event stream, pure lowering passes, and SVG, ANSI and snapshot backends that agree byte for byte." data-zh="moonsurf 居于 MoonBit 视图与一切呈现媒介之间：三层显示原语、捕获至冒泡的统一事件流、纯函数降级遍，以及逐字节一致的 SVG、ANSI 与快照后端。">moonsurf sits between a MoonBit view and whatever must draw it: three tiers of display primitives, one capture-to-bubble event stream, pure lowering passes, and SVG, ANSI and snapshot backends that agree byte for byte.</p>
+          <div class="bay__actions">
+            <a class="chisel chisel--lead" href="./guide.html" data-en="Read the canon" data-zh="研读规制">Read the canon</a>
+            <a class="chisel" href="./api.html" data-en="Browse the lexicon" data-zh="翻检典籍">Browse the lexicon</a>
+          </div>
           <div class="tablet">
             <code id="install-cmd">moon add moonbitstack/moonsurf</code>
             <button class="seal-button" type="button" data-copy="#install-cmd" data-en="Copy" data-zh="拓印">Copy</button>
           </div>
         </div>
-        <aside class="pilaster" aria-hidden="true">
-          <span class="pilaster__cap"></span>
-          <span class="pilaster__shaft"></span>
-          <span class="pilaster__base"></span>
-        </aside>
-      </div>
 
-      <div class="altar">
-        <svg class="altar__plan" viewBox="0 0 700 356" role="img" aria-label="Three concentric circular steps, one for each display tier, with a small domed shrine on top.">
-                  <defs><linearGradient id="riser-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--slab-hi);stop-opacity:0.35"/><stop offset="0.26" style="stop-color:var(--edge-lo);stop-opacity:0.06"/><stop offset="1" style="stop-color:var(--edge-deep);stop-opacity:0.42"/></linearGradient><radialGradient id="tread-fill" cx="0.42" cy="0.34" r="0.78"><stop offset="0" style="stop-color:var(--slab-hi)"/><stop offset="0.66" style="stop-color:var(--slab)"/><stop offset="1" style="stop-color:var(--recess)"/></radialGradient></defs>
-                  <ellipse cx="350" cy="334" rx="316" ry="34" fill="var(--drop)" opacity="0.12"/>
-                  <g stroke="var(--edge-lo)" stroke-width="0.6" opacity="0.45" fill="none"><path d="M24 316 4 350M350 320v36M676 316l20 34M140 328l-14 28M560 328l14 28"/><path d="M4 344h692" opacity="0.5"/></g>
-                  <g class="tier" data-tier="pass3d"><title>III · Pass3D · Cellgrid</title><path d="M50.0,224.0A300.0,56.0 0 0 1 650.0,224.0L650.0,274.0A300.0,56.0 0 0 1 50.0,274.0Z" fill="var(--cavity)"/><path d="M50.0,224.0A300.0,56.0 0 0 1 650.0,224.0L648.0,228.0A298.0,54.0 0 0 0 52.0,228.0Z" fill="var(--slab-hi)" opacity="0.9"/><path d="M50.0,224.0A300.0,56.0 0 0 1 650.0,224.0L650.0,274.0A300.0,56.0 0 0 1 50.0,274.0Z" fill="url(#riser-fade)"/><path d="M50.0,255.0V265.0A300.0,47.0 0 0 0 650.0,265.0V255.0A300.0,56.0 0 0 1 50.0,255.0Z" fill="var(--edge-deep)" opacity="0.22"/><g stroke="var(--edge-lo)" stroke-width="0.5" opacity="0.4"><path d="M178.0,264.7v36.0M264.0,264.7v36.0M350.0,264.7v36.0M436.0,264.7v36.0M522.0,264.7v36.0"/></g><ellipse cx="350.0" cy="224.0" rx="300.0" ry="56.0" class="tier__tread" fill="url(#tread-fill)" stroke="var(--edge-lo)" stroke-width="1"/><ellipse cx="350.0" cy="224.0" rx="297.0" ry="53.0" fill="none" stroke="var(--edge-lo)" stroke-width="9" opacity="0.13"/><ellipse cx="350.0" cy="224.0" rx="264.0" ry="41.4" fill="none" stroke="var(--edge-lo)" stroke-width="0.6" opacity="0.5"/><ellipse cx="350.0" cy="224.0" rx="252.0" ry="38.1" fill="none" stroke="var(--edge-hi)" stroke-width="0.5" opacity="0.85"/><text class="tier__word" x="350.0" y="311.0">III · PASS3D · CELLGRID</text></g>
-                  <g class="tier" data-tier="draw2d"><title>II · Draw2D</title><path d="M136.0,158.0A214.0,40.0 0 0 1 564.0,158.0L564.0,196.0A214.0,40.0 0 0 1 136.0,196.0Z" fill="var(--cavity)"/><path d="M136.0,158.0A214.0,40.0 0 0 1 564.0,158.0L562.0,162.0A212.0,38.0 0 0 0 138.0,162.0Z" fill="var(--slab-hi)" opacity="0.9"/><path d="M136.0,158.0A214.0,40.0 0 0 1 564.0,158.0L564.0,196.0A214.0,40.0 0 0 1 136.0,196.0Z" fill="url(#riser-fade)"/><path d="M136.0,181.6V187.0A214.0,31.0 0 0 0 564.0,187.0V181.6A214.0,40.0 0 0 1 136.0,181.6Z" fill="var(--edge-deep)" opacity="0.22"/><g stroke="var(--edge-lo)" stroke-width="0.5" opacity="0.4"><path d="M227.3,187.4v27.4M288.7,187.4v27.4M350.0,187.4v27.4M411.3,187.4v27.4M472.7,187.4v27.4"/></g><ellipse cx="350.0" cy="158.0" rx="214.0" ry="40.0" class="tier__tread" fill="url(#tread-fill)" stroke="var(--edge-lo)" stroke-width="1"/><ellipse cx="350.0" cy="158.0" rx="211.0" ry="37.0" fill="none" stroke="var(--edge-lo)" stroke-width="9" opacity="0.13"/><ellipse cx="350.0" cy="158.0" rx="188.3" ry="29.6" fill="none" stroke="var(--edge-lo)" stroke-width="0.6" opacity="0.5"/><ellipse cx="350.0" cy="158.0" rx="179.8" ry="27.2" fill="none" stroke="var(--edge-hi)" stroke-width="0.5" opacity="0.85"/><text class="tier__word" x="350.0" y="221.6">II · DRAW2D</text></g>
-                  <g class="tier" data-tier="semantic"><title>I · Semantic</title><path d="M222.0,106.0A128.0,26.0 0 0 1 478.0,106.0L478.0,138.0A128.0,26.0 0 0 1 222.0,138.0Z" fill="var(--cavity)"/><path d="M222.0,106.0A128.0,26.0 0 0 1 478.0,106.0L476.0,110.0A126.0,24.0 0 0 0 224.0,110.0Z" fill="var(--slab-hi)" opacity="0.9"/><path d="M222.0,106.0A128.0,26.0 0 0 1 478.0,106.0L478.0,138.0A128.0,26.0 0 0 1 222.0,138.0Z" fill="url(#riser-fade)"/><path d="M222.0,125.8V129.0A128.0,17.0 0 0 0 478.0,129.0V125.8A128.0,26.0 0 0 1 222.0,125.8Z" fill="var(--edge-deep)" opacity="0.22"/><g stroke="var(--edge-lo)" stroke-width="0.5" opacity="0.4"><path d="M276.6,126.0v23.0M313.3,126.0v23.0M350.0,126.0v23.0M386.7,126.0v23.0M423.4,126.0v23.0"/></g><ellipse cx="350.0" cy="106.0" rx="128.0" ry="26.0" class="tier__tread" fill="url(#tread-fill)" stroke="var(--edge-lo)" stroke-width="1"/><ellipse cx="350.0" cy="106.0" rx="125.0" ry="23.0" fill="none" stroke="var(--edge-lo)" stroke-width="9" opacity="0.13"/><ellipse cx="350.0" cy="106.0" rx="112.6" ry="19.2" fill="none" stroke="var(--edge-lo)" stroke-width="0.6" opacity="0.5"/><ellipse cx="350.0" cy="106.0" rx="107.5" ry="17.7" fill="none" stroke="var(--edge-hi)" stroke-width="0.5" opacity="0.85"/><text class="tier__word" x="350.0" y="151.8">I · SEMANTIC</text></g>
-                  
-        <g class="shrine" stroke="var(--edge-lo)" stroke-width="0.8">
-          <path d="M302 106h96v-10h-96Z" fill="var(--slab)"/>
-          <path d="M307 96v-34M326 96v-34M374 96v-34M393 96v-34" stroke="var(--recess)" stroke-width="5"/>
-          <path d="M304.5 64h5M323.5 64h5M371.5 64h5M390.5 64h5" stroke="var(--slab-hi)" stroke-width="5" opacity="0.95"/>
-          <path d="M300 64h100v-8h-100Z" fill="var(--slab)"/>
-          <path d="M310 56V40h80v16Z" fill="var(--recess)"/>
-          <path d="M330 56V40M350 56V40M370 56V40" stroke-width="0.5" opacity="0.65"/>
-          <path d="M310 40a40 19 0 0 1 80 0Z" fill="var(--slab)"/>
-          <path d="M316 40a34 16 0 0 0 68 0M322 40a28 12 0 0 0 56 0M328 40a22 9 0 0 0 44 0M335 40a15 6 0 0 0 30 0" fill="none" stroke-width="0.5" opacity="0.75"/>
-          <circle cx="350" cy="19" r="4" fill="var(--bronze-lo)" stroke="none"/>
-          <path d="M350 23v5" stroke-width="0.9"/>
-        </g>
-                </svg>
-        <div class="tier-keys" role="tablist" aria-label="Display tiers">
-          <button class="tier-key" type="button" role="tab" aria-selected="true" data-tier-key="semantic" data-en="Tier I · Semantic" data-zh="第一阶 · 语义树">Tier I · Semantic</button>
-          <button class="tier-key" type="button" role="tab" aria-selected="false" data-tier-key="draw2d" data-en="Tier II · Draw2D" data-zh="第二阶 · 平面图元">Tier II · Draw2D</button>
-          <button class="tier-key" type="button" role="tab" aria-selected="false" data-tier-key="pass3d" data-en="Tier III · Pass3D" data-zh="第三阶 · 立体与字符格">Tier III · Pass3D</button>
-        </div>
-        <p class="altar__note" id="tier-note">Accessible roles, focus traversal and capture-to-bubble dispatch resolve before a single pixel or glyph is painted.</p>
-      </div>
-    </section>
-
-    <section class="inscription" aria-label="Module facts">
-      <div class="inscription__cell">
-        <span class="inscription__num" id="m-ver">v0.0.2</span>
-        <span class="inscription__word" data-en="Release" data-zh="发行">Release</span>
-      </div>
-      <div class="inscription__cell">
-        <span class="inscription__num" id="m-pkgs">8</span>
-        <span class="inscription__word" data-en="Packages" data-zh="子包">Packages</span>
-      </div>
-      <div class="inscription__cell">
-        <span class="inscription__num">4</span>
-        <span class="inscription__word" data-en="Targets" data-zh="编译目标">Targets</span>
-      </div>
-      <div class="inscription__cell">
-        <span class="inscription__num">0</span>
-        <span class="inscription__word" data-en="Host I/O calls" data-zh="宿主 I/O 调用">Host I/O calls</span>
-      </div>
-    </section>
-
-    <div class="head">
-      <div class="head__rule"><span data-en="Live bench · this page" data-zh="实时工坊 · 本页">Live bench · this page</span></div>
-      <h2 data-en="One runtime, two surfaces, no redrawing" data-zh="单一运行时，两处呈像，无需重绘">One runtime, two surfaces, no redrawing</h2>
-      <p data-en="The MoonBit source of this repository is compiled to JavaScript for this page. Every action below travels through @ui.Runtime and lands twice: as vector commands on the SVG backend and as a differential character grid on the terminal backend." data-zh="页内演示由本仓 MoonBit 源码现编为 JavaScript：每次操作都经 @ui.Runtime 分发，同时落为 SVG 矢量指令与终端字符格差分。">The MoonBit source of this repository is compiled to JavaScript for this page. Every action below travels through @ui.Runtime and lands twice: as vector commands on the SVG backend and as a differential character grid on the terminal backend.</p>
-    </div>
-
-    <section class="bench" id="workbench" aria-label="Live MoonBit runtime bench">
-      <div class="bench__cap">
-        <span class="bench__cap-label" data-en="Bench · src/examples/browser" data-zh="工坊 · src/examples/browser">Bench · src/examples/browser</span>
-        <span class="bench__cap-label" data-en="Both stages share one model" data-zh="两处共用同一模型">Both stages share one model</span>
-      </div>
-      <div class="bench__keys">
-        <button class="chisel" type="button" data-act="carve" data-en="Carve relief" data-zh="雕琢一阶">Carve relief</button>
-        <button class="chisel" type="button" data-act="toggle_sync" data-en="Toggle DEC-2026" data-zh="切换原子同步">Toggle DEC-2026</button>
-        <button class="chisel" type="button" data-act="depth_up" data-en="Deeper chisel" data-zh="加深凿痕">Deeper chisel</button>
-        <button class="chisel" type="button" data-act="tab_next" data-en="Tab focus" data-zh="Tab 焦点">Tab focus</button>
-        <button class="chisel" type="button" data-act="shortcut_k" data-en="Ctrl+K" data-zh="Ctrl+K">Ctrl+K</button>
-        <button class="chisel" type="button" data-act="re_present" data-en="Re-present unchanged" data-zh="幂等重呈">Re-present unchanged</button>
-        <input class="chisel-field scroller" id="vault-input" type="text" value="Sanctuary Vault" maxlength="28" data-placeholder-en="Vault inscription" data-placeholder-zh="铭文标题" aria-label="Vault inscription" />
-      </div>
-      <div class="lanterns">
-        <div class="lantern">
-          <div class="lantern__mouth">
-            <span>PixelEngine → moonsurf/svg</span>
-            <small id="snap-badge">record: — lines</small>
+        <div class="rotunda">
+          <p class="rotunda__label" data-en="The plinth · one step per display tier" data-zh="台基 · 每阶对应一层显示">The plinth · one step per display tier</p>
+          <div class="rotunda__stage">
+            <svg class="altar__plan" viewBox="0 0 700 490" role="img" aria-label="A three-step circular plinth, one step for each display tier, crowned by a domed shrine."><defs><linearGradient id="riser" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--slab-hi)"/><stop offset="0.09" style="stop-color:var(--slab)"/><stop offset="0.34" style="stop-color:var(--recess)"/><stop offset="0.7" style="stop-color:var(--cavity)"/><stop offset="1" style="stop-color:var(--cavity)"/></linearGradient><linearGradient id="riser-foot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--edge-deep);stop-opacity:0"/><stop offset="0.45" style="stop-color:var(--edge-deep);stop-opacity:0.12"/><stop offset="1" style="stop-color:var(--edge-deep);stop-opacity:0.5"/></linearGradient><radialGradient id="tread" cx="0.38" cy="0.3" r="0.82"><stop offset="0" style="stop-color:var(--slab-hi)"/><stop offset="0.56" style="stop-color:var(--slab)"/><stop offset="1" style="stop-color:var(--recess)"/></radialGradient><linearGradient id="flank" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--cavity)"/><stop offset="0.14" style="stop-color:var(--recess)"/><stop offset="0.36" style="stop-color:var(--slab-hi)"/><stop offset="0.64" style="stop-color:var(--slab)"/><stop offset="0.9" style="stop-color:var(--recess)"/><stop offset="1" style="stop-color:var(--cavity)"/></linearGradient><linearGradient id="dome" x1="0.18" y1="0" x2="0.9" y2="1"><stop offset="0" style="stop-color:var(--slab-hi)"/><stop offset="0.36" style="stop-color:var(--slab)"/><stop offset="0.68" style="stop-color:var(--recess)"/><stop offset="1" style="stop-color:var(--cavity)"/></linearGradient><radialGradient id="pearl" cx="0.34" cy="0.28" r="0.8"><stop offset="0" style="stop-color:var(--bronze-lo)"/><stop offset="1" style="stop-color:var(--bronze)"/></radialGradient><radialGradient id="ao" cx="0.5" cy="0.5" r="0.5"><stop offset="0" style="stop-color:var(--drop);stop-opacity:0.55"/><stop offset="0.55" style="stop-color:var(--drop);stop-opacity:0.28"/><stop offset="1" style="stop-color:var(--drop);stop-opacity:0"/></radialGradient></defs><ellipse cx="360" cy="458" rx="356" ry="50" fill="url(#ao)" opacity="0.9" pointer-events="none"/><ellipse cx="354" cy="450" rx="300" ry="32" fill="url(#ao)" opacity="0.7" pointer-events="none"/><g class="tier" data-tier="pass3d"><title>Tier III</title><ellipse cx="357" cy="401" rx="348" ry="68.4" fill="url(#ao)" opacity="0.85" pointer-events="none"/><path d="M50,330A300,57 0 0 1 650,330L650,396A300,57 0 0 1 50,396Z" fill="url(#riser)"/><path d="M50,330A300,57 0 0 1 650,330L650,396A300,57 0 0 1 50,396Z" fill="url(#riser-foot)" pointer-events="none"/><path d="M50,330A300,57 0 0 1 650,330" fill="none" stroke="var(--edge-hi)" stroke-width="1.4" opacity="0.9" pointer-events="none"/><ellipse cx="350" cy="330" rx="300" ry="57" class="tier__tread" fill="url(#tread)" stroke="var(--edge-lo)" stroke-width="1"/><ellipse cx="350" cy="330" rx="270" ry="51.3" fill="none" stroke="var(--edge-lo)" stroke-width="0.8" opacity="0.55" pointer-events="none"/><ellipse cx="350" cy="328.6" rx="270" ry="51.3" fill="none" stroke="var(--edge-hi)" stroke-width="0.6" opacity="0.75" pointer-events="none"/><text class="tier__numeral" x="350" y="433.2">III</text></g><g class="tier" data-tier="draw2d"><title>Tier II</title><ellipse cx="357" cy="335" rx="243.6" ry="47.9" fill="url(#ao)" opacity="0.85" pointer-events="none"/><path d="M140,274A210,39.9 0 0 1 560,274L560,330A210,39.9 0 0 1 140,330Z" fill="url(#riser)"/><path d="M140,274A210,39.9 0 0 1 560,274L560,330A210,39.9 0 0 1 140,330Z" fill="url(#riser-foot)" pointer-events="none"/><path d="M140,274A210,39.9 0 0 1 560,274" fill="none" stroke="var(--edge-hi)" stroke-width="1.4" opacity="0.9" pointer-events="none"/><ellipse cx="350" cy="274" rx="210" ry="39.9" class="tier__tread" fill="url(#tread)" stroke="var(--edge-lo)" stroke-width="1"/><ellipse cx="350" cy="274" rx="189" ry="35.9" fill="none" stroke="var(--edge-lo)" stroke-width="0.8" opacity="0.55" pointer-events="none"/><ellipse cx="350" cy="272.6" rx="189" ry="35.9" fill="none" stroke="var(--edge-hi)" stroke-width="0.6" opacity="0.75" pointer-events="none"/><text class="tier__numeral" x="350" y="353.1">II</text></g><g class="tier" data-tier="semantic"><title>Tier I</title><ellipse cx="357" cy="279" rx="153.1" ry="30.1" fill="url(#ao)" opacity="0.85" pointer-events="none"/><path d="M218,224A132,25.1 0 0 1 482,224L482,274A132,25.1 0 0 1 218,274Z" fill="url(#riser)"/><path d="M218,224A132,25.1 0 0 1 482,224L482,274A132,25.1 0 0 1 218,274Z" fill="url(#riser-foot)" pointer-events="none"/><path d="M218,224A132,25.1 0 0 1 482,224" fill="none" stroke="var(--edge-hi)" stroke-width="1.4" opacity="0.9" pointer-events="none"/><ellipse cx="350" cy="224" rx="132" ry="25.1" class="tier__tread" fill="url(#tread)" stroke="var(--edge-lo)" stroke-width="1"/><ellipse cx="350" cy="224" rx="118.8" ry="22.6" fill="none" stroke="var(--edge-lo)" stroke-width="0.8" opacity="0.55" pointer-events="none"/><ellipse cx="350" cy="222.6" rx="118.8" ry="22.6" fill="none" stroke="var(--edge-hi)" stroke-width="0.6" opacity="0.75" pointer-events="none"/><text class="tier__numeral" x="350" y="284.1">I</text></g><g class="shrine" pointer-events="none"><ellipse cx="356" cy="227" rx="95.1" ry="21.8" fill="url(#ao)" opacity="0.8" pointer-events="none"/><path d="M278,168A72,13.7 0 0 1 422,168L422,224A72,13.7 0 0 1 278,224Z" fill="url(#flank)"/><path d="M278,168A72,13.7 0 0 1 422,168L422,224A72,13.7 0 0 1 278,224Z" fill="url(#riser-foot)" opacity="0.7"/><path d="M310,172V221" stroke="var(--edge-lo)" stroke-width="1.1" opacity="0.45"/><path d="M311.6,172V221" stroke="var(--edge-hi)" stroke-width="1" opacity="0.7"/><path d="M390,172V221" stroke="var(--edge-lo)" stroke-width="1.1" opacity="0.45"/><path d="M391.6,172V221" stroke="var(--edge-hi)" stroke-width="1" opacity="0.7"/><path d="M336,222V190a14,14 0 0 1 28,0V222Z" fill="var(--cavity)" stroke="var(--edge-lo)" stroke-width="1"/><path d="M336,190a14,14 0 0 1 28,0" fill="none" stroke="var(--edge-hi)" stroke-width="0.8" opacity="0.6"/><path d="M336,222V190a14,14 0 0 1 28,0V222Z" fill="var(--edge-deep)" opacity="0.3"/><circle cx="350" cy="208" r="2" fill="var(--bronze-lo)" opacity="0.95"/><path d="M268,156A82,15.6 0 0 1 432,156L432,168A82,15.6 0 0 1 268,168Z" fill="url(#flank)"/><path d="M268,156A82,15.6 0 0 1 432,156L432,168A82,15.6 0 0 1 268,168Z" fill="var(--edge-deep)" opacity="0.16"/><ellipse cx="350" cy="156" rx="82" ry="15.6" fill="url(#tread)" stroke="var(--edge-lo)" stroke-width="0.9"/><ellipse cx="350" cy="155" rx="76.3" ry="14.5" fill="none" stroke="var(--edge-hi)" stroke-width="0.7" opacity="0.8"/><ellipse cx="350" cy="157" rx="72" ry="13.7" fill="none" stroke="var(--edge-deep)" stroke-width="3" opacity="0.22"/><path d="M278,155C278,111 312,79 350,79C388,79 422,111 422,155A72,13.7 0 0 1 278,155Z" fill="url(#dome)"/><path d="M350,79C314,93 288,125 278,155" fill="none" stroke="var(--edge-lo)" stroke-width="0.8" opacity="0.42"/><path d="M350,79C386,93 412,125 422,155" fill="none" stroke="var(--edge-lo)" stroke-width="0.8" opacity="0.42"/><path d="M350,79C332,91 322,121 319,155" fill="none" stroke="var(--edge-hi)" stroke-width="0.7" opacity="0.55"/><ellipse cx="350" cy="96" rx="8.6" ry="3" fill="var(--cavity)" stroke="var(--edge-lo)" stroke-width="0.8"/><ellipse cx="350" cy="98.6" rx="8.6" ry="3" fill="none" stroke="var(--edge-hi)" stroke-width="0.5" opacity="0.6"/><path d="M350,79v-10" stroke="var(--edge-lo)" stroke-width="1.3"/><circle cx="350" cy="64" r="4.4" fill="url(#pearl)"/></g></svg>
           </div>
-          <div class="stage" id="svg-stage" aria-live="polite"></div>
-        </div>
-        <div class="lantern">
-          <div class="lantern__mouth">
-            <span>CellEngine → moonsurf/tty</span>
-            <small id="ansi-badge">diff_ansi: — B</small>
+          <div class="tier-keys" role="tablist" aria-label="Display tiers">
+            <button class="tier-key" type="button" role="tab" aria-selected="true" data-tier-key="semantic" data-en="I · Semantic" data-zh="壹 · 语义">I · Semantic</button>
+            <button class="tier-key" type="button" role="tab" aria-selected="false" data-tier-key="draw2d" data-en="II · Draw2D" data-zh="贰 · 图元">II · Draw2D</button>
+            <button class="tier-key" type="button" role="tab" aria-selected="false" data-tier-key="pass3d" data-en="III · Pass3D" data-zh="叁 · 立体">III · Pass3D</button>
           </div>
-          <pre class="slate scroller" id="tty-stage" aria-live="polite"></pre>
+          <p class="altar__note" id="tier-note">Accessible roles, focus traversal and capture-to-bubble dispatch resolve before a single pixel or glyph is painted.</p>
         </div>
       </div>
-      <div class="trace">
-        <span id="route-trace">Setting the compiled MoonBit engine</span>
-        <span id="focus-readout">focus: carve</span>
+      <div class="frontispiece__base" aria-hidden="true"></div>
+    </section>
+
+    <section class="ledger" aria-label="Module facts">
+      <div class="ledger__cell">
+        <span class="ledger__num" id="m-ver">v0.0.2</span>
+        <span class="ledger__word" data-en="Release" data-zh="发行">Release</span>
+      </div>
+      <div class="ledger__cell">
+        <span class="ledger__num" id="m-pkgs">8</span>
+        <span class="ledger__word" data-en="Packages" data-zh="子包">Packages</span>
+      </div>
+      <div class="ledger__cell">
+        <span class="ledger__num">4</span>
+        <span class="ledger__word" data-en="Targets" data-zh="编译目标">Targets</span>
+      </div>
+      <div class="ledger__cell">
+        <span class="ledger__num">0</span>
+        <span class="ledger__word" data-en="Host I/O calls" data-zh="宿主 I/O 调用">Host I/O calls</span>
       </div>
     </section>
 
-    <div class="head">
-      <div class="head__rule"><span data-en="Specimen wall" data-zh="构件样墙">Specimen wall</span></div>
-      <h2 data-en="Every widget, cut on its own plate" data-zh="每一枚控件，各据一方石板">Every widget, cut on its own plate</h2>
-      <p data-en="The same runtime, one control per frame. Each plate below is a separate present of a single widget, so the reference engine can be read without one plate covering the next. Touch a plate and it drives the bench above." data-zh="同一运行时，一帧只呈一件控件。下列每方石板都是单件控件的独立呈现，因此参考引擎的输出不会彼此覆盖。触碰石板，即可驱动上方的工坊。">The same runtime, one control per frame. Each plate below is a separate present of a single widget, so the reference engine can be read without one plate covering the next. Touch a plate and it drives the bench above.</p>
-    </div>
-
-    <section class="specimens" aria-label="Widget specimens">
-      <article class="specimen" data-specimen="button" tabindex="0" role="button" aria-label="Button specimen, dispatches a click">
-        <div class="specimen__stage" id="spec-button"></div>
-        <div class="specimen__foot"><code>@ui.button</code><span data-en="fires Msg::Mint" data-zh="派发 Msg::Mint">fires Msg::Mint</span></div>
-      </article>
-      <article class="specimen" data-specimen="checkbox" tabindex="0" role="button" aria-label="Checkbox specimen, toggles the atomic lock">
-        <div class="specimen__stage" id="spec-checkbox"></div>
-        <div class="specimen__foot"><code>@ui.checkbox</code><span data-en="turns the lock" data-zh="切换原子锁">turns the lock</span></div>
-      </article>
-      <article class="specimen" data-specimen="input" tabindex="0" role="button" aria-label="Input specimen, focuses the inscription field">
-        <div class="specimen__stage" id="spec-input"></div>
-        <div class="specimen__foot"><code>@ui.input</code><span data-en="takes the inscription" data-zh="承接铭文">takes the inscription</span></div>
-      </article>
-      <article class="specimen" data-specimen="progress" tabindex="0" role="button" aria-label="Progress specimen, steps the chisel depth">
-        <div class="specimen__stage" id="spec-progress"></div>
-        <div class="specimen__foot"><code>@ui.progress</code><span data-en="steps the chisel" data-zh="推进凿深">steps the chisel</span></div>
-      </article>
-      <article class="specimen" data-specimen="tabs" tabindex="0" role="button" aria-label="Tabs specimen, cycles the display tier">
-        <div class="specimen__stage" id="spec-tabs"></div>
-        <div class="specimen__foot"><code>@ui.tabs</code><span data-en="cycles the tier" data-zh="轮换显示层">cycles the tier</span></div>
-      </article>
-      <article class="specimen" data-specimen="badge" tabindex="0" role="button" aria-label="Badge specimen, reads the frame mode">
-        <div class="specimen__stage" id="spec-badge"></div>
-        <div class="specimen__foot"><code>@ui.badge</code><span data-en="reads the mode" data-zh="读出帧模式">reads the mode</span></div>
-      </article>
+    <section class="plate" id="workbench" aria-labelledby="bench-title">
+      <div class="plate__gutter" aria-hidden="true"><span class="plate__num">01</span></div>
+      <div class="plate__body">
+        <header class="plate__head">
+          <p class="plate__kicker" data-en="Live bench" data-zh="实时工坊">Live bench</p>
+          <h2 id="bench-title" data-en="One runtime, two surfaces, no redrawing" data-zh="单一运行时，两处呈像，无需重绘">One runtime, two surfaces, no redrawing</h2>
+          <p class="plate__note" data-en="The MoonBit source of this repository is compiled to JavaScript for this page. Every action below travels through @ui.Runtime and lands twice: as vector commands on the SVG backend and as a differential character grid on the terminal backend." data-zh="页内演示由本仓 MoonBit 源码现编为 JavaScript：每次操作都经 @ui.Runtime 分发，同时落为 SVG 矢量指令与终端字符格差分。">The MoonBit source of this repository is compiled to JavaScript for this page. Every action below travels through @ui.Runtime and lands twice: as vector commands on the SVG backend and as a differential character grid on the terminal backend.</p>
+        </header>
+        <div class="bench">
+          <div class="bench__cap">
+            <span class="bench__cap-label" data-en="src/examples/browser" data-zh="src/examples/browser">src/examples/browser</span>
+            <span class="bench__cap-label" data-en="Both stages share one model" data-zh="两处共用同一模型">Both stages share one model</span>
+          </div>
+          <div class="bench__keys">
+            <button class="chisel" type="button" data-act="carve" data-en="Carve relief" data-zh="雕琢一阶">Carve relief</button>
+            <button class="chisel" type="button" data-act="toggle_sync" data-en="Toggle DEC-2026" data-zh="切换原子同步">Toggle DEC-2026</button>
+            <button class="chisel" type="button" data-act="depth_up" data-en="Deeper chisel" data-zh="加深凿痕">Deeper chisel</button>
+            <button class="chisel" type="button" data-act="tab_next" data-en="Tab focus" data-zh="Tab 焦点">Tab focus</button>
+            <button class="chisel" type="button" data-act="shortcut_k" data-en="Ctrl+K" data-zh="Ctrl+K">Ctrl+K</button>
+            <button class="chisel" type="button" data-act="re_present" data-en="Re-present unchanged" data-zh="幂等重呈">Re-present unchanged</button>
+            <input class="chisel-field scroller" id="vault-input" type="text" value="Sanctuary Vault" maxlength="28" data-placeholder-en="Vault inscription" data-placeholder-zh="铭文标题" aria-label="Vault inscription" />
+          </div>
+          <div class="lanterns">
+            <div class="lantern">
+              <div class="lantern__mouth">
+                <span>PixelEngine → moonsurf/svg</span>
+                <small id="snap-badge">record: — lines</small>
+              </div>
+              <div class="stage" id="svg-stage" aria-live="polite"></div>
+            </div>
+            <div class="lantern">
+              <div class="lantern__mouth">
+                <span>CellEngine → moonsurf/tty</span>
+                <small id="ansi-badge">diff_ansi: — B</small>
+              </div>
+              <pre class="slate scroller" id="tty-stage" aria-live="polite"></pre>
+            </div>
+          </div>
+          <div class="trace">
+            <span id="route-trace">Setting the compiled MoonBit engine</span>
+            <span id="focus-readout">focus: carve</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <div class="head">
-      <div class="head__rule"><span data-en="Three votive niches" data-zh="三联壁龛">Three votive niches</span></div>
-      <h2 data-en="Each package owns one idea" data-zh="每个子包只司一职">Each package owns one idea</h2>
-      <p data-en="Nothing is shared twice and nothing is stubbed. Views, charts, forms and games meet the same frame; terminals, browsers, windows and paper meet the same backend contract." data-zh="同一件事只实现一次，也不设桩。视图、图表、表单与游戏对接同一显示帧；终端、浏览器、原生窗口与纸面对接同一后端契约。">Nothing is shared twice and nothing is stubbed. Views, charts, forms and games meet the same frame; terminals, browsers, windows and paper meet the same backend contract.</p>
-    </div>
+    <section class="plate" aria-labelledby="specimens-title">
+      <div class="plate__gutter" aria-hidden="true"><span class="plate__num">02</span></div>
+      <div class="plate__body">
+        <header class="plate__head">
+          <p class="plate__kicker" data-en="Specimen wall" data-zh="构件样墙">Specimen wall</p>
+          <h2 id="specimens-title" data-en="Every widget, cut on its own plate" data-zh="每一枚控件，各据一方石板">Every widget, cut on its own plate</h2>
+          <p class="plate__note" data-en="The same runtime, one control per frame. Each plate below is a separate present of a single widget, so the reference engine can be read without one plate covering the next. Touch a plate and it drives the bench above." data-zh="同一运行时，一帧只呈一件控件。下列每方石板都是单件控件的独立呈现，因此参考引擎的输出不会彼此覆盖。触碰石板，即可驱动上方的工坊。">The same runtime, one control per frame. Each plate below is a separate present of a single widget, so the reference engine can be read without one plate covering the next. Touch a plate and it drives the bench above.</p>
+        </header>
+        <div class="specimens" role="group" aria-label="Widget specimens">
+          <article class="specimen" data-specimen="button" tabindex="0" role="button" aria-label="Button specimen, dispatches a click">
+            <div class="specimen__stage" id="spec-button"></div>
+            <div class="specimen__foot"><code>@ui.button</code><span data-en="fires Msg::Mint" data-zh="派发 Msg::Mint">fires Msg::Mint</span></div>
+          </article>
+          <article class="specimen" data-specimen="checkbox" tabindex="0" role="button" aria-label="Checkbox specimen, toggles the atomic lock">
+            <div class="specimen__stage" id="spec-checkbox"></div>
+            <div class="specimen__foot"><code>@ui.checkbox</code><span data-en="turns the lock" data-zh="切换原子锁">turns the lock</span></div>
+          </article>
+          <article class="specimen" data-specimen="input" tabindex="0" role="button" aria-label="Input specimen, focuses the inscription field">
+            <div class="specimen__stage" id="spec-input"></div>
+            <div class="specimen__foot"><code>@ui.input</code><span data-en="takes the inscription" data-zh="承接铭文">takes the inscription</span></div>
+          </article>
+          <article class="specimen" data-specimen="progress" tabindex="0" role="button" aria-label="Progress specimen, steps the chisel depth">
+            <div class="specimen__stage" id="spec-progress"></div>
+            <div class="specimen__foot"><code>@ui.progress</code><span data-en="steps the chisel" data-zh="推进凿深">steps the chisel</span></div>
+          </article>
+          <article class="specimen" data-specimen="tabs" tabindex="0" role="button" aria-label="Tabs specimen, cycles the display tier">
+            <div class="specimen__stage" id="spec-tabs"></div>
+            <div class="specimen__foot"><code>@ui.tabs</code><span data-en="cycles the tier" data-zh="轮换显示层">cycles the tier</span></div>
+          </article>
+          <article class="specimen" data-specimen="badge" tabindex="0" role="button" aria-label="Badge specimen, reads the frame mode">
+            <div class="specimen__stage" id="spec-badge"></div>
+            <div class="specimen__foot"><code>@ui.badge</code><span data-en="reads the mode" data-zh="读出帧模式">reads the mode</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-    <section class="votives">
-      <article class="votive">
-        <svg class="votive__rosette" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="0.9"><circle cx="16" cy="16" r="3.4"/><path d="M16 12.4c2.2-4.4 6-6 8.6-5.2-.8 2.6-3.4 4.6-6.4 5.2M16 19.6c-2.2 4.4-6 6-8.6 5.2.8-2.6 3.4-4.6 6.4-5.2M12.4 16c-4.4-2.2-6-6-5.2-8.6 2.6.8 4.6 3.4 5.2 6.4M19.6 16c4.4 2.2 6 6 5.2 8.6-2.6-.8-4.6-3.4-5.2-6.4"/><circle cx="16" cy="16" r="11" opacity="0.45"/></g></svg>
-        <span class="votive__num" data-en="Niche I · ui and spec" data-zh="龛一 · 交互与契约">Niche I · ui and spec</span>
-        <h3 data-en="Capture → target → bubble" data-zh="捕获 → 目标 → 冒泡">Capture → target → bubble</h3>
-        <p data-en="Declarative Node[Msg] and immediate Ui[Msg] share one FocusRing, one KeyMap, one four-state Theme, and one deterministic hit test." data-zh="声明式 Node[Msg] 与即时模式 Ui[Msg] 共用同一焦点环、快捷键表、四态主题与确定性命中测试。">Declarative Node[Msg] and immediate Ui[Msg] share one FocusRing, one KeyMap, one four-state Theme, and one deterministic hit test.</p>
-        <span class="votive__foot" aria-hidden="true"></span>
-      </article>
-      <article class="votive">
-        <svg class="votive__rosette" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="0.9"><path d="M4 26h24M6 22h20M8 18h16M10 14h12M12 10h8M14 6h4" stroke-linecap="round"/></g></svg>
-        <span class="votive__num" data-en="Niche II · lower" data-zh="龛二 · 降级遍">Niche II · lower</span>
-        <h3 data-en="Lossless tier lowering" data-zh="三层之间无损归约">Lossless tier lowering</h3>
-        <p data-en="semantic_to_draw, draw_to_cells and cells_to_draw are pure functions, so a frame reaches the exact capability of its host without a second view." data-zh="semantic_to_draw、draw_to_cells 与 cells_to_draw 皆为纯函数，一帧即可抵达宿主的确切能力，无需第二份视图。">semantic_to_draw, draw_to_cells and cells_to_draw are pure functions, so a frame reaches the exact capability of its host without a second view.</p>
-        <span class="votive__foot" aria-hidden="true"></span>
-      </article>
-      <article class="votive">
-        <svg class="votive__rosette" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="0.9"><rect x="6" y="8" width="20" height="16" rx="1"/><path d="M10 13h4M10 17h8M10 21h5"/><path d="M22 12v8" stroke-linecap="round" stroke-width="2.4" opacity="0.55"/></g></svg>
-        <span class="votive__num" data-en="Niche III · tty, svg, record" data-zh="龛三 · 终端、矢量与快照">Niche III · tty, svg, record</span>
-        <h3 data-en="Zero bytes when nothing moved" data-zh="未动即零字节">Zero bytes when nothing moved</h3>
-        <p data-en="diff_ansi writes nothing for an unchanged grid, skips wide-glyph continuations, and wraps each flush in DEC 2026; record snapshots quantise to 1/64." data-zh="diff_ansi 对未变化的字符格零输出、跳过宽字符续格，并以 DEC 2026 包裹每次刷新；record 快照量化至 1/64。">diff_ansi writes nothing for an unchanged grid, skips wide-glyph continuations, and wraps each flush in DEC 2026; record snapshots quantise to 1/64.</p>
-        <span class="votive__foot" aria-hidden="true"></span>
-      </article>
+    <section class="plate" aria-labelledby="niches-title">
+      <div class="plate__gutter" aria-hidden="true"><span class="plate__num">03</span></div>
+      <div class="plate__body">
+        <header class="plate__head">
+          <p class="plate__kicker" data-en="Three packages" data-zh="三个子包">Three packages</p>
+          <h2 id="niches-title" data-en="Each package owns one idea" data-zh="每个子包只司一职">Each package owns one idea</h2>
+          <p class="plate__note" data-en="Nothing is shared twice and nothing is stubbed. Views, charts, forms and games meet the same frame; terminals, browsers, windows and paper meet the same backend contract." data-zh="同一件事只实现一次，也不设桩。视图、图表、表单与游戏对接同一显示帧；终端、浏览器、原生窗口与纸面对接同一后端契约。">Nothing is shared twice and nothing is stubbed. Views, charts, forms and games meet the same frame; terminals, browsers, windows and paper meet the same backend contract.</p>
+        </header>
+        <div class="votives">
+          <article class="votive">
+            <div class="votive__lintel"><span>I</span><em data-en="ui · spec" data-zh="ui · spec">ui · spec</em></div>
+            <h3 data-en="Capture → target → bubble" data-zh="捕获 → 目标 → 冒泡">Capture → target → bubble</h3>
+            <p data-en="Declarative Node[Msg] and immediate Ui[Msg] share one FocusRing, one KeyMap, one four-state Theme, and one deterministic hit test." data-zh="声明式 Node[Msg] 与即时模式 Ui[Msg] 共用同一焦点环、快捷键表、四态主题与确定性命中测试。">Declarative Node[Msg] and immediate Ui[Msg] share one FocusRing, one KeyMap, one four-state Theme, and one deterministic hit test.</p>
+            <span class="votive__foot" aria-hidden="true"></span>
+          </article>
+          <article class="votive">
+            <div class="votive__lintel"><span>II</span><em data-en="lower" data-zh="lower">lower</em></div>
+            <h3 data-en="Lossless tier lowering" data-zh="三层之间无损归约">Lossless tier lowering</h3>
+            <p data-en="semantic_to_draw, draw_to_cells and cells_to_draw are pure functions, so a frame reaches the exact capability of its host without a second view." data-zh="semantic_to_draw、draw_to_cells 与 cells_to_draw 皆为纯函数，一帧即可抵达宿主的确切能力，无需第二份视图。">semantic_to_draw, draw_to_cells and cells_to_draw are pure functions, so a frame reaches the exact capability of its host without a second view.</p>
+            <span class="votive__foot" aria-hidden="true"></span>
+          </article>
+          <article class="votive">
+            <div class="votive__lintel"><span>III</span><em data-en="tty · svg · record" data-zh="tty · svg · record">tty · svg · record</em></div>
+            <h3 data-en="Zero bytes when nothing moved" data-zh="未动即零字节">Zero bytes when nothing moved</h3>
+            <p data-en="diff_ansi writes nothing for an unchanged grid, skips wide-glyph continuations, and wraps each flush in DEC 2026; record snapshots quantise to 1/64." data-zh="diff_ansi 对未变化的字符格零输出、跳过宽字符续格，并以 DEC 2026 包裹每次刷新；record 快照量化至 1/64。">diff_ansi writes nothing for an unchanged grid, skips wide-glyph continuations, and wraps each flush in DEC 2026; record snapshots quantise to 1/64.</p>
+            <span class="votive__foot" aria-hidden="true"></span>
+          </article>
+        </div>
+      </div>
     </section>
 
     <footer class="base">
@@ -285,12 +272,6 @@
     });
     document.querySelectorAll("[data-tier]").forEach((g) => {
       g.addEventListener("click", () => presentTier(g.dataset.tier, true));
-      g.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          presentTier(g.dataset.tier, true);
-        }
-      });
     });
     presentTier(activeTier, false);
     window.moonsurfRepaintTierNote = () => presentTier(activeTier, false);
