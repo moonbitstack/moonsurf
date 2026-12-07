@@ -258,8 +258,8 @@ canvas {
 .seal__ring {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background:
     radial-gradient(circle at 34% 28%, var(--slab-hi), var(--recess) 68%, var(--cavity));
@@ -281,8 +281,8 @@ canvas {
 }
 
 .seal__ring img {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   display: block;
 }
 
