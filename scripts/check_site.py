@@ -68,6 +68,8 @@ def check_pages():
         fail("api.html: no filter field")
     if api.count('class="decl"') < 100:
         fail("api.html: the declaration list looks truncated")
+    if api.count('<details class="ashlar"') < 5:
+        fail("api.html: packages must stay folded, or the page grows past 30,000 px")
 
 
 def check_translations():

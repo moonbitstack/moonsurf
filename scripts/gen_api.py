@@ -108,10 +108,10 @@ def main():
                 f"          </div>"
             )
         sec_parts.append(
-            f'        <section class="ashlar" id="{slug}">\n'
-            f'          <div class="ashlar__cartouche"><h2>{html.escape(pkg_name)}</h2><span class="ashlar__count">{len(entries)} items</span></div>\n'
+            f'        <details class="ashlar" id="{slug}">\n'
+            f'          <summary class="ashlar__cartouche"><h2>{html.escape(pkg_name)}</h2><span class="ashlar__count">{len(entries)} items</span></summary>\n'
             + "\n".join(rows)
-            + "\n        </section>"
+            + "\n        </details>"
         )
 
     tpl = TEMPLATE.read_text(encoding="utf-8")

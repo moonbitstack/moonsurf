@@ -75,11 +75,12 @@
         <a href="#pkg-svg">moonsurf/svg<small>4</small></a>
         <a href="#pkg-tty">moonsurf/tty<small>8</small></a>
         <a href="#pkg-ui">moonsurf/ui<small>141</small></a>
+        <button class="toc__all" id="expand-all" type="button" data-en="Expand all packages" data-zh="展开全部子包">Expand all packages</button>
       </aside>
       <div>
         <input class="filter scroller" id="lexicon-filter" type="search" placeholder="Filter types, traits, functions and values" data-placeholder-en="Filter types, traits, functions and values" data-placeholder-zh="筛选类型、特征、函数与常数" aria-label="Filter declarations" />
-                <section class="ashlar" id="pkg-lower">
-          <div class="ashlar__cartouche"><h2>moonbitstack/moonsurf/lower</h2><span class="ashlar__count">4 items</span></div>
+                <details class="ashlar" id="pkg-lower">
+          <summary class="ashlar__cartouche"><h2>moonbitstack/moonsurf/lower</h2><span class="ashlar__count">4 items</span></summary>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub fn cells_to_draw(@spec.CellGrid, origin? : @moonmath.Vec2, cell_w? : Double, cell_h? : Double) -&gt; Array[@spec.DrawCmd]</pre>
             <p class="decl-doc">Lower a CellGrid into Draw2D background rects and monospace TextRuns.</p>
@@ -96,9 +97,9 @@
             <pre class="decl__sig scroller" data-nocheck>pub fn semantic_to_draw(Array[@spec.SemanticNode]) -&gt; Array[@spec.DrawCmd]</pre>
             <p class="decl-doc">Lower a SemanticNode tree into flat Draw2D commands.</p>
           </div>
-        </section>
-        <section class="ashlar" id="pkg-root">
-          <div class="ashlar__cartouche"><h2>moonbitstack/moonsurf</h2><span class="ashlar__count">57 items</span></div>
+        </details>
+        <details class="ashlar" id="pkg-root">
+          <summary class="ashlar__cartouche"><h2>moonbitstack/moonsurf</h2><span class="ashlar__count">57 items</span></summary>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub fn[A : @spec.App, B : @spec.Backend] run_once(A, B, events? : Array[@spec.Event], now? : Double, dt? : Double) -&gt; @spec.Frame raise @spec.Refused</pre>
             <p class="decl-doc">Drive one synchronous frame from `app` onto `backend`.</p>
@@ -271,9 +272,9 @@
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub using @store {trait Storage}</pre>
           </div>
-        </section>
-        <section class="ashlar" id="pkg-record">
-          <div class="ashlar__cartouche"><h2>moonbitstack/moonsurf/record</h2><span class="ashlar__count">7 items</span></div>
+        </details>
+        <details class="ashlar" id="pkg-record">
+          <summary class="ashlar__cartouche"><h2>moonbitstack/moonsurf/record</h2><span class="ashlar__count">7 items</span></summary>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub fn diff(String, String) -&gt; Array[String]</pre>
             <p class="decl-doc">Line-by-line structural diff between two snapshots.</p>
@@ -304,9 +305,9 @@
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub impl @spec.Backend for RecordBackend</pre>
           </div>
-        </section>
-        <section class="ashlar" id="pkg-spec">
-          <div class="ashlar__cartouche"><h2>moonbitstack/moonsurf/spec</h2><span class="ashlar__count">54 items</span></div>
+        </details>
+        <details class="ashlar" id="pkg-spec">
+          <summary class="ashlar__cartouche"><h2>moonbitstack/moonsurf/spec</h2><span class="ashlar__count">54 items</span></summary>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub(all) suberror Refused {
   Unsupported(String)
@@ -723,9 +724,9 @@
 }</pre>
             <p class="decl-doc">Display backend contract implemented by SVG, TTY, Record, Canvas, DOM, and GPU hosts.</p>
           </div>
-        </section>
-        <section class="ashlar" id="pkg-store">
-          <div class="ashlar__cartouche"><h2>moonbitstack/moonsurf/store</h2><span class="ashlar__count">13 items</span></div>
+        </details>
+        <details class="ashlar" id="pkg-store">
+          <summary class="ashlar__cartouche"><h2>moonbitstack/moonsurf/store</h2><span class="ashlar__count">13 items</span></summary>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub struct MemStorage {
   entries : Map[String, String]
@@ -791,9 +792,9 @@
 }</pre>
             <p class="decl-doc">Synchronous persistence contract for client state containers.</p>
           </div>
-        </section>
-        <section class="ashlar" id="pkg-svg">
-          <div class="ashlar__cartouche"><h2>moonbitstack/moonsurf/svg</h2><span class="ashlar__count">4 items</span></div>
+        </details>
+        <details class="ashlar" id="pkg-svg">
+          <summary class="ashlar__cartouche"><h2>moonbitstack/moonsurf/svg</h2><span class="ashlar__count">4 items</span></summary>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub fn render(@spec.Frame) -&gt; String</pre>
             <p class="decl-doc">Render any moonsurf Frame (flattening Semantic, Draw2D, and Cells) into a standalone SVG string.</p>
@@ -812,9 +813,9 @@
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub impl @spec.Backend for SvgBackend</pre>
           </div>
-        </section>
-        <section class="ashlar" id="pkg-tty">
-          <div class="ashlar__cartouche"><h2>moonbitstack/moonsurf/tty</h2><span class="ashlar__count">8 items</span></div>
+        </details>
+        <details class="ashlar" id="pkg-tty">
+          <summary class="ashlar__cartouche"><h2>moonbitstack/moonsurf/tty</h2><span class="ashlar__count">8 items</span></summary>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub fn diff_ansi(@spec.CellGrid?, @spec.CellGrid, cfg? : TtyConfig) -&gt; String</pre>
             <p class="decl-doc">Emit minimal ANSI escape sequences transforming `prev` into `next`. Returns `""` when no cells changed to prevent idle-frame flicker.</p>
@@ -854,9 +855,9 @@
             <pre class="decl__sig scroller" data-nocheck>pub fn TtyConfig::default() -&gt; Self</pre>
             <p class="decl-doc">Default terminal configuration: 24-bit color + DEC 2026 synchronized output.</p>
           </div>
-        </section>
-        <section class="ashlar" id="pkg-ui">
-          <div class="ashlar__cartouche"><h2>moonbitstack/moonsurf/ui</h2><span class="ashlar__count">141 items</span></div>
+        </details>
+        <details class="ashlar" id="pkg-ui">
+          <summary class="ashlar__cartouche"><h2>moonbitstack/moonsurf/ui</h2><span class="ashlar__count">141 items</span></summary>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] badge(String, String, style? : Style) -&gt; Node[Msg]</pre>
           </div>
@@ -1469,7 +1470,7 @@
 }</pre>
             <p class="decl-doc">Layout and rendering kernel contract implemented by pixel (GUI) and cell-grid (TUI) engines.</p>
           </div>
-        </section>
+        </details>
       </div>
     </div>
 

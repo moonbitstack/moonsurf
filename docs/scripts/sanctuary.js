@@ -186,9 +186,39 @@
             if (hit) shown += 1;
           });
           sec.hidden = shown === 0;
+          if (q) sec.open = shown > 0;
         });
       });
     }
+
+    const expand = document.getElementById("expand-all");
+    if (expand) {
+      const setAll = (open) => {
+        document.querySelectorAll(".ashlar").forEach((sec) => {
+          sec.open = open;
+        });
+        expand.textContent = open
+          ? (root.dataset.lang === "zh" ? "收起全部子包" : "Collapse all packages")
+          : (root.dataset.lang === "zh" ? "展开全部子包" : "Expand all packages");
+      };
+      expand.addEventListener("click", () => {
+        setAll(!document.querySelector(".ashlar[open]"));
+      });
+    }
+
+    const openHash = () => {
+      if (!location.hash.startsWith("#pkg")) return;
+      const target = document.querySelector(location.hash);
+      if (target && target.tagName === "DETAILS") target.open = true;
+    };
+    document.querySelectorAll('.toc a[href^="#pkg"]').forEach((link) => {
+      link.addEventListener("click", () => {
+        const target = document.querySelector(link.getAttribute("href"));
+        if (target && target.tagName === "DETAILS") target.open = true;
+      });
+    });
+    openHash();
+    window.addEventListener("hashchange", openHash);
 
     applyLang(initLang, false);
     applyTheme(initMode, false);
