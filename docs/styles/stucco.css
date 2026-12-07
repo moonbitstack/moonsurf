@@ -482,6 +482,10 @@ canvas {
 /* ---------------------------------------------------------------------------
    Wall, apse and altar
 --------------------------------------------------------------------------- */
+.sanctuary [id] {
+  scroll-margin-top: 6.5rem;
+}
+
 .sanctuary {
   position: relative;
   z-index: 1;
@@ -1269,6 +1273,135 @@ canvas {
 }
 
 /* ---------------------------------------------------------------------------
+   Specimen wall: one widget per plate
+--------------------------------------------------------------------------- */
+.specimens {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.specimen {
+  position: relative;
+  min-width: 0;
+  padding: 0.7rem 0.7rem 0.55rem;
+  background:
+    radial-gradient(ellipse 100% 60% at 50% 0%, var(--slab-hi), transparent 72%),
+    linear-gradient(180deg, var(--slab), var(--recess));
+  border: 1px solid var(--edge-lo);
+  border-radius: 2px;
+  padding-top: 0.95rem;
+  box-shadow:
+    inset 0 1px 0 var(--edge-hi),
+    0 12px 22px -20px var(--drop),
+    0 2px 4px -2px var(--drop-soft);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.specimen::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  top: -1px;
+  height: 10px;
+  background: linear-gradient(180deg, var(--slab-hi), var(--slab) 55%, var(--recess));
+  box-shadow:
+    inset 0 1px 0 var(--edge-hi),
+    inset 0 -1px 0 var(--edge-lo),
+    0 3px 6px -4px var(--drop);
+  border-radius: 2px;
+}
+
+.specimen::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 0;
+  border: 0.75px solid var(--edge-lo);
+  box-shadow: inset 0 1px 0 var(--edge-hi);
+  pointer-events: none;
+}
+
+.specimen:hover,
+.specimen:focus-visible {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 var(--edge-hi),
+    0 18px 26px -22px var(--drop),
+    0 3px 6px -3px var(--drop-soft);
+}
+
+.specimen:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 4px var(--edge-lo),
+    inset 0 -1px 0 var(--edge-hi);
+}
+
+.specimen__stage {
+  min-height: 118px;
+  display: grid;
+  place-items: center;
+  padding: 0.3rem;
+  background: linear-gradient(180deg, var(--wall-2), var(--recess));
+  border-radius: 1px;
+  box-shadow:
+    inset 0 5px 9px -6px var(--edge-lo),
+    inset 0 -1px 0 var(--edge-hi);
+  overflow: hidden;
+}
+
+.specimen__stage svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.specimen__stage svg text {
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.specimen__stage svg rect[width="100%"] {
+  display: none;
+}
+
+.specimen__stage svg rect {
+  rx: 2px;
+}
+
+.specimen__foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--edge-lo);
+  box-shadow: 0 -1px 0 var(--edge-hi);
+  font-family: var(--font-title);
+  font-size: 0.55rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  flex-wrap: wrap;
+}
+
+.specimen__foot code {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--bronze);
+  background: none;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+/* ---------------------------------------------------------------------------
    Votive niches
 --------------------------------------------------------------------------- */
 .votives {
@@ -1832,6 +1965,9 @@ a {
   .lanterns {
     grid-template-columns: minmax(0, 1fr);
   }
+  .specimens {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .toc {
     position: static;
   }
@@ -1910,5 +2046,8 @@ a {
   .ashlar,
   .page-head {
     padding-inline: 0.9rem;
+  }
+  .specimens {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

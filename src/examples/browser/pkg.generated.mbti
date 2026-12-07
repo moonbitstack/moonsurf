@@ -4,6 +4,8 @@ package "moonbitstack/moonsurf/examples/browser"
 // Values
 pub fn dispatch_action(String, String, Bool) -> String
 
+pub fn render_specimen(String, Bool) -> String
+
 // Errors
 
 // Types and methods

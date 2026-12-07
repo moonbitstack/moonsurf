@@ -80,8 +80,8 @@ fn stucco_palette(dark : Bool) -> @ui.Palette {
   } else {
     {
       bg: @moonrgba.Color::rgb(232, 224, 210),
-      surface: @moonrgba.Color::rgb(230, 220, 203),
-      surface_alt: @moonrgba.Color::rgb(227, 217, 200),
+      surface: @moonrgba.Color::rgb(233, 223, 205),
+      surface_alt: @moonrgba.Color::rgb(214, 199, 176),
       border: @moonrgba.Color::rgb(196, 181, 158),
       text: @moonrgba.Color::rgb(50, 43, 34),
       muted: @moonrgba.Color::rgb(120, 106, 86),
@@ -156,6 +156,120 @@ fn build_runtime(
 ///|
 fn viewport() -> @spec.Viewport {
   @spec.Viewport::new(460.0, 300.0, cols=46, rows=14)
+}
+
+///|
+/// One widget, one plate. The reference pixel engine stacks several children in a
+/// panel with plates that overlap, so the specimen wall presents a single child
+/// per frame instead: each plate is a real frame from the same runtime.
+fn specimen_view(name : String) -> @ui.Node[Msg] {
+  let m = state_ref.val
+  let boxed : Double? = Some(332.0)
+  let compact : Double? = Some(168.0)
+  let inset = @ui.EdgeInsets::xy(14.0, 4.0)
+  let pal = stucco_palette(theme_dark_ref.val)
+  let slotted = @ui.Style::default()
+    .with_size(width=Some(332.0), height=Some(40.0))
+    .with_padding(inset)
+    .with_bg(pal.surface_alt)
+  let plate = @ui.Style::default()
+    .with_size(width=boxed, height=Some(40.0))
+    .with_padding(inset)
+  let tabs_style : @ui.Style = @ui.Style::default()
+    .with_size(width=Some(332.0), height=Some(40.0))
+    .with_padding(inset)
+    .with_bg(pal.surface_alt)
+  let children : Array[@ui.Node[Msg]] = match name {
+    "button" =>
+      [
+        @ui.button("spec-button", "Carve relief", style=plate).on_click_msg(
+          Mint,
+        ),
+      ]
+    "checkbox" =>
+      [
+        @ui.checkbox(
+          "spec-check",
+          "Atomic frame lock",
+          checked=m.sync_lock,
+          style=slotted,
+        ).on_toggle(fn(v) { ToggleSync(v) }),
+      ]
+    "input" =>
+      [
+        @ui.input(
+          "spec-input",
+          m.inscription,
+          placeholder="Vault inscription",
+          style=slotted,
+        ),
+      ]
+    "progress" =>
+      [
+        @ui.progress(
+          "spec-progress",
+          m.relief_depth,
+          label="Chisel depth",
+          style=slotted,
+        ),
+      ]
+    "tabs" =>
+      [
+        @ui.tabs(
+          "spec-tabs",
+          ["Semantic", "Draw2D", "Pass3D"],
+          active=match m.tier {
+            Semantic => 0
+            Draw2D => 1
+            Pass3d => 2
+          },
+          style=tabs_style,
+        ),
+      ]
+    "badge" =>
+      [
+        @ui.badge(
+          "spec-badge",
+          if m.sync_lock {
+            "DEC-2026 SYNC"
+          } else {
+            "RAW STREAM"
+          },
+          style=@ui.Style::default()
+            .with_size(width=compact, height=Some(40.0))
+            .with_padding(inset),
+        ),
+      ]
+    _ => [@ui.text("spec-none", "no specimen")]
+  }
+  @ui.panel(
+    "specimen",
+    "",
+    children,
+    style=@ui.Style::default().with_padding(@ui.EdgeInsets::all(14.0)),
+  )
+}
+
+///|
+#export_name("render_specimen")
+pub fn render_specimen(name : String, dark : Bool) -> String {
+  theme_dark_ref.val = dark
+  let mode = if dark { @spec.ThemeMode::Dark } else { @spec.ThemeMode::Light }
+  let rt = @ui.Runtime::new(
+    state_ref.val,
+    update,
+    fn(_m) { specimen_view(name) },
+    engine=@ui.PixelEngine::new(line_height=34.0),
+    theme=@ui.Theme::{
+      mode,
+      light: stucco_palette(false),
+      dark: stucco_palette(true),
+    },
+  )
+  let vp = @spec.Viewport::new(360.0, 124.0, cols=36, rows=5)
+  let svg_b = @svg.SvgBackend::new(vp)
+  ignore(@moonsurf.run_once(rt, svg_b) catch { _ => @spec.Frame::new(vp) })
+  svg_b.output()
 }
 
 ///|

@@ -174,6 +174,39 @@
     </section>
 
     <div class="head">
+      <div class="head__rule"><span data-en="Specimen wall" data-zh="构件样墙">Specimen wall</span></div>
+      <h2 data-en="Every widget, cut on its own plate" data-zh="每一枚控件，各据一方石板">Every widget, cut on its own plate</h2>
+      <p data-en="The same runtime, one control per frame. Each plate below is a separate present of a single widget, so the reference engine can be read without one plate covering the next. Touch a plate and it drives the bench above." data-zh="同一运行时，一帧只呈一件控件。下列每方石板都是单件控件的独立呈现，因此参考引擎的输出不会彼此覆盖。触碰石板，即可驱动上方的工坊。">The same runtime, one control per frame. Each plate below is a separate present of a single widget, so the reference engine can be read without one plate covering the next. Touch a plate and it drives the bench above.</p>
+    </div>
+
+    <section class="specimens" aria-label="Widget specimens">
+      <article class="specimen" data-specimen="button" tabindex="0" role="button" aria-label="Button specimen, dispatches a click">
+        <div class="specimen__stage" id="spec-button"></div>
+        <div class="specimen__foot"><code>@ui.button</code><span data-en="fires Msg::Mint" data-zh="派发 Msg::Mint">fires Msg::Mint</span></div>
+      </article>
+      <article class="specimen" data-specimen="checkbox" tabindex="0" role="button" aria-label="Checkbox specimen, toggles the atomic lock">
+        <div class="specimen__stage" id="spec-checkbox"></div>
+        <div class="specimen__foot"><code>@ui.checkbox</code><span data-en="turns the lock" data-zh="切换原子锁">turns the lock</span></div>
+      </article>
+      <article class="specimen" data-specimen="input" tabindex="0" role="button" aria-label="Input specimen, focuses the inscription field">
+        <div class="specimen__stage" id="spec-input"></div>
+        <div class="specimen__foot"><code>@ui.input</code><span data-en="takes the inscription" data-zh="承接铭文">takes the inscription</span></div>
+      </article>
+      <article class="specimen" data-specimen="progress" tabindex="0" role="button" aria-label="Progress specimen, steps the chisel depth">
+        <div class="specimen__stage" id="spec-progress"></div>
+        <div class="specimen__foot"><code>@ui.progress</code><span data-en="steps the chisel" data-zh="推进凿深">steps the chisel</span></div>
+      </article>
+      <article class="specimen" data-specimen="tabs" tabindex="0" role="button" aria-label="Tabs specimen, cycles the display tier">
+        <div class="specimen__stage" id="spec-tabs"></div>
+        <div class="specimen__foot"><code>@ui.tabs</code><span data-en="cycles the tier" data-zh="轮换显示层">cycles the tier</span></div>
+      </article>
+      <article class="specimen" data-specimen="badge" tabindex="0" role="button" aria-label="Badge specimen, reads the frame mode">
+        <div class="specimen__stage" id="spec-badge"></div>
+        <div class="specimen__foot"><code>@ui.badge</code><span data-en="reads the mode" data-zh="读出帧模式">reads the mode</span></div>
+      </article>
+    </section>
+
+    <div class="head">
       <div class="head__rule"><span data-en="Three votive niches" data-zh="三联壁龛">Three votive niches</span></div>
       <h2 data-en="Each package owns one idea" data-zh="每个子包只司一职">Each package owns one idea</h2>
       <p data-en="Nothing is shared twice and nothing is stubbed. Views, charts, forms and games meet the same frame; terminals, browsers, windows and paper meet the same backend contract." data-zh="同一件事只实现一次，也不设桩。视图、图表、表单与游戏对接同一显示帧；终端、浏览器、原生窗口与纸面对接同一后端契约。">Nothing is shared twice and nothing is stubbed. Views, charts, forms and games meet the same frame; terminals, browsers, windows and paper meet the same backend contract.</p>
@@ -284,16 +317,64 @@
         focus.textContent = `focus: ${out.focused}`;
       };
 
-      window.moonsurfTier = (tier) => run("tier", tier);
+      const specimens = [...document.querySelectorAll("[data-specimen]")];
+      const paintSpecimens = () => {
+        const isDark = document.documentElement.dataset.resolvedTheme === "dark";
+        for (const card of specimens) {
+          const holder = document.getElementById(`spec-${card.dataset.specimen}`);
+          if (!holder) continue;
+          try {
+            holder.innerHTML = engine.render_specimen(card.dataset.specimen, isDark);
+          } catch (_) {}
+        }
+      };
+
+      const runAll = (act, arg = "") => {
+        run(act, arg);
+        paintSpecimens();
+      };
+
+      window.moonsurfTier = (tier) => runAll("tier", tier);
       document.querySelectorAll("[data-act]").forEach((b) => {
-        b.addEventListener("click", () => run(b.dataset.act));
+        b.addEventListener("click", () => runAll(b.dataset.act));
       });
-      field.addEventListener("input", () => run("retitle", field.value));
+      field.addEventListener("input", () => runAll("retitle", field.value));
+
+      const cycleTier = () => {
+        const next = activeTier === "semantic" ? "draw2d" : activeTier === "draw2d" ? "pass3d" : "semantic";
+        presentTier(next, true);
+      };
+      const specimenAct = {
+        button: () => runAll("carve"),
+        checkbox: () => runAll("toggle_sync"),
+        input: () => {
+          field.scrollIntoView({ behavior: "smooth", block: "center" });
+          field.focus({ preventScroll: true });
+        },
+        progress: () => runAll("depth_up"),
+        tabs: cycleTier,
+        badge: () => runAll("re_present"),
+      };
+      specimens.forEach((card) => {
+        const go = () => {
+          const act = specimenAct[card.dataset.specimen];
+          if (act) act();
+        };
+        card.addEventListener("click", go);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            go();
+          }
+        });
+      });
       window.onSanctuaryTheme = () => {
         presentTier(activeTier, false);
         run("theme");
+        paintSpecimens();
       };
       run("init");
+      paintSpecimens();
     } catch (err) {
       trace.textContent = "Build the engine with `moon build --target js --release src/examples/browser` to populate docs/engine/moonsurf.js.";
     }

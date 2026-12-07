@@ -57,6 +57,10 @@ def check_pages():
     for piece in ("id=\"svg-stage\"", "id=\"tty-stage\"", "engine/moonsurf.js"):
         if piece not in home:
             fail(f"index.html: live bench is incomplete (missing {piece})")
+    if home.count("data-specimen=") < 6:
+        fail("index.html: the specimen wall lost one of its plates")
+    if "render_specimen" not in home:
+        fail("index.html: specimens are not drawn by the compiled engine")
 
     guide = read(DOCS / "guide.html")
     blocks = len(re.findall(r'<pre[^>]*data-lang="mbt"', guide))
