@@ -11,7 +11,9 @@
   function detectLang() {
     const saved = sessionStorage.getItem(LANG_KEY);
     if (saved === "zh" || saved === "en") return saved;
-    const primary = String((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+    const primary = String(
+      (navigator.languages && navigator.languages[0]) || navigator.language || "",
+    ).toLowerCase();
     if (primary.startsWith("zh")) return "zh";
     if (primary.startsWith("en")) return "en";
     return "en";
@@ -61,10 +63,12 @@
     });
     const label = document.getElementById("theme-mode-label");
     if (label) {
-      const mapEn = { system: "Auto", light: "Alabaster", dark: "Basalt", scheduled: "Scheduled" };
-      const mapZh = { system: "随系统", light: "白垩", dark: "玄武", scheduled: "定时" };
-      const lang = root.dataset.lang || "en";
-      label.textContent = (lang === "zh" ? mapZh : mapEn)[mode] || "Auto";
+      const names = {
+        en: { system: "Auto", light: "Putty", dark: "Basalt", scheduled: "Scheduled" },
+        zh: { system: "随系统", light: "腻子", dark: "玄武", scheduled: "定时" },
+      };
+      const lang = root.dataset.lang === "zh" ? "zh" : "en";
+      label.textContent = names[lang][mode] || "Auto";
     }
     if (typeof window.onSanctuaryTheme === "function") {
       window.onSanctuaryTheme(resolved === "dark");
@@ -79,14 +83,19 @@
       el.textContent = lang === "zh" ? el.dataset.zh : el.dataset.en;
     });
     document.querySelectorAll("[data-placeholder-en][data-placeholder-zh]").forEach((el) => {
-      el.setAttribute("placeholder", lang === "zh" ? el.dataset.placeholderZh : el.dataset.placeholderEn);
+      el.setAttribute(
+        "placeholder",
+        lang === "zh" ? el.dataset.placeholderZh : el.dataset.placeholderEn,
+      );
     });
     const langBtn = document.getElementById("lang-toggle");
     if (langBtn) langBtn.textContent = lang === "zh" ? "EN" : "中文";
+    if (typeof window.moonsurfRepaintTierNote === "function") {
+      window.moonsurfRepaintTierNote();
+    }
     applyTheme(root.dataset.themeMode || "system", false);
   }
 
-  // Run initial resolution immediately
   const params = new URLSearchParams(window.location.search);
   const initMode = params.get("theme") || sessionStorage.getItem(THEME_KEY) || "system";
   const initLang = params.get("lang") || detectLang();
@@ -128,6 +137,9 @@
           drawer.classList.remove("is-open");
         }
       });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") drawer.classList.remove("is-open");
+      });
     }
 
     document.querySelectorAll("[data-theme-opt]").forEach((btn) => {
@@ -143,9 +155,7 @@
 
     if (window.matchMedia) {
       window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
-        if ((root.dataset.themeMode || "system") === "system") {
-          applyTheme("system", false);
-        }
+        if ((root.dataset.themeMode || "system") === "system") applyTheme("system", false);
       });
     }
 
@@ -157,30 +167,31 @@
           await navigator.clipboard.writeText(target.textContent.trim());
           const prev = btn.textContent;
           btn.textContent = root.dataset.lang === "zh" ? "已拓印" : "Copied";
-          setTimeout(() => { btn.textContent = prev; }, 1200);
+          setTimeout(() => {
+            btn.textContent = prev;
+          }, 1200);
         } catch (_) {}
       });
     });
 
-    applyLang(initLang, false);
-    applyTheme(initMode, false);
-
-    // Lexicon filter on api.html
-    const lexFilter = document.getElementById("lexicon-filter");
-    if (lexFilter) {
-      lexFilter.addEventListener("input", () => {
-        const q = lexFilter.value.trim().toLowerCase();
-        document.querySelectorAll(".pkg-section").forEach((sec) => {
-          let visibleCount = 0;
-          sec.querySelectorAll(".decl-entry").forEach((row) => {
-            const match = !q || row.textContent.toLowerCase().includes(q);
-            row.style.display = match ? "" : "none";
-            if (match) visibleCount += 1;
+    const filter = document.getElementById("lexicon-filter");
+    if (filter) {
+      filter.addEventListener("input", () => {
+        const q = filter.value.trim().toLowerCase();
+        document.querySelectorAll(".ashlar").forEach((sec) => {
+          let shown = 0;
+          sec.querySelectorAll(".decl").forEach((row) => {
+            const hit = !q || row.textContent.toLowerCase().includes(q);
+            row.hidden = !hit;
+            if (hit) shown += 1;
           });
-          sec.style.display = visibleCount > 0 ? "" : "none";
+          sec.hidden = shown === 0;
         });
       });
     }
+
+    applyLang(initLang, false);
+    applyTheme(initMode, false);
   });
 
   document.addEventListener("dragstart", (e) => {
@@ -190,25 +201,24 @@
   });
 
   document.addEventListener("keydown", (e) => {
-    if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && String(e.key).toLowerCase() === "a") {
-      const t = e.target;
-      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) {
-        return;
-      }
-      const sel = window.getSelection && window.getSelection();
-      const anchor = sel && sel.anchorNode
-        ? (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement)
-        : null;
-      const pre = anchor && anchor.closest ? anchor.closest("pre") : null;
-      if (pre && sel && !sel.isCollapsed) {
-        e.preventDefault();
-        const range = document.createRange();
-        range.selectNodeContents(pre);
-        sel.removeAllRanges();
-        sel.addRange(range);
-        return;
-      }
+    const ctrlA =
+      (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && String(e.key).toLowerCase() === "a";
+    if (!ctrlA) return;
+    const t = e.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+    const sel = window.getSelection && window.getSelection();
+    const anchor = sel && sel.anchorNode
+      ? (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement)
+      : null;
+    const pre = anchor && anchor.closest ? anchor.closest("pre") : null;
+    if (pre && sel && !sel.isCollapsed) {
       e.preventDefault();
+      const range = document.createRange();
+      range.selectNodeContents(pre);
+      sel.removeAllRanges();
+      sel.addRange(range);
+      return;
     }
+    e.preventDefault();
   });
 })();

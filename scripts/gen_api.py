@@ -91,7 +91,7 @@ def main():
 
     total_items = sum(len(e) for _, _, e, _ in packages)
     nav_html = "\n        ".join(
-        f'<a href="#{slug}">{html.escape(pkg_name.split("moonbitstack/")[-1])} <small>({len(entries)})</small></a>'
+        f'<a href="#{slug}">{html.escape(pkg_name.split("moonbitstack/")[-1])}<small>{len(entries)}</small></a>'
         for pkg_name, slug, entries, _ in packages
     )
 
@@ -103,13 +103,13 @@ def main():
             doc = docs.get(item["key"], "")
             doc_html = f'\n            <p class="decl-doc">{html.escape(doc, quote=False)}</p>' if doc else ""
             rows.append(
-                f'          <div class="decl-entry">\n'
-                f'            <pre class="decl-sig" data-nocheck>{sig}</pre>{doc_html}\n'
+                f'          <div class="decl">\n'
+                f'            <pre class="decl__sig scroller" data-nocheck>{sig}</pre>{doc_html}\n'
                 f"          </div>"
             )
         sec_parts.append(
-            f'        <section class="pkg-section" id="{slug}">\n'
-            f'          <div class="pkg-head"><h2>{html.escape(pkg_name)}</h2><span class="seal-badge">{len(entries)} items</span></div>\n'
+            f'        <section class="ashlar" id="{slug}">\n'
+            f'          <div class="ashlar__cartouche"><h2>{html.escape(pkg_name)}</h2><span class="ashlar__count">{len(entries)} items</span></div>\n'
             + "\n".join(rows)
             + "\n        </section>"
         )
@@ -126,8 +126,8 @@ def main():
 
     if INDEX.exists():
         idx = INDEX.read_text(encoding="utf-8")
-        idx = re.sub(r'(<span class="metric-val" id="m-ver">)[^<]+(</span>)', rf"\g<1>v{version}\2", idx)
-        idx = re.sub(r'(<span class="metric-val" id="m-pkgs">)[^<]+(</span>)', rf"\g<1>{len(packages)}\2", idx)
+        idx = re.sub(r'(id="m-ver">)[^<]+(<)', rf"\g<1>v{version}\g<2>", idx)
+        idx = re.sub(r'(id="m-pkgs">)[^<]+(<)', rf"\g<1>{len(packages)}\g<2>", idx)
         INDEX.write_text(idx, encoding="utf-8", newline="\n")
 
     print(f"wrote {OUT.relative_to(ROOT)} ({len(packages)} packages, {total_items} declarations)")

@@ -1,9 +1,17 @@
 ///|
+priv enum Tier {
+  Semantic
+  Draw2D
+  Pass3d
+}
+
+///|
 priv enum Msg {
   Mint
   ToggleSync(Bool)
   Retitle(String)
   ShiftRatio(Double)
+  ChooseTier(Tier)
 }
 
 ///|
@@ -12,6 +20,7 @@ priv struct SanctuaryModel {
   sync_lock : Bool
   inscription : String
   relief_depth : Double
+  tier : Tier
 }
 
 ///|
@@ -21,6 +30,7 @@ let state_ref : Ref[SanctuaryModel] = {
     sync_lock: true,
     inscription: "Sanctuary Vault",
     relief_depth: 0.64,
+    tier: Semantic,
   },
 }
 
@@ -44,29 +54,67 @@ fn update(m : SanctuaryModel, msg : Msg) -> SanctuaryModel {
       let clamped = if r < 0.1 { 0.1 } else if r > 1.0 { 1.0 } else { r }
       { ..m, relief_depth: clamped, }
     }
+    ChooseTier(t) => { ..m, tier: t, }
+  }
+}
+
+///|
+/// The bench is drawn in the same plaster palette as the page it sits on, so the
+/// compiled output reads as another carved member rather than a pasted widget.
+fn stucco_palette(dark : Bool) -> @ui.Palette {
+  if dark {
+    {
+      bg: @moonrgba.Color::rgb(19, 17, 9),
+      surface: @moonrgba.Color::rgb(26, 23, 18),
+      surface_alt: @moonrgba.Color::rgb(43, 39, 32),
+      border: @moonrgba.Color::rgb(74, 65, 54),
+      text: @moonrgba.Color::rgb(237, 228, 211),
+      muted: @moonrgba.Color::rgb(162, 149, 127),
+      accent: @moonrgba.Color::rgb(203, 170, 123),
+      accent_fg: @moonrgba.Color::rgb(23, 21, 15),
+      success: @moonrgba.Color::rgb(150, 168, 122),
+      warning: @moonrgba.Color::rgb(203, 170, 123),
+      danger: @moonrgba.Color::rgb(190, 122, 96),
+      focus_ring: @moonrgba.Color::rgb(216, 184, 135),
+    }
+  } else {
+    {
+      bg: @moonrgba.Color::rgb(232, 224, 210),
+      surface: @moonrgba.Color::rgb(230, 220, 203),
+      surface_alt: @moonrgba.Color::rgb(227, 217, 200),
+      border: @moonrgba.Color::rgb(196, 181, 158),
+      text: @moonrgba.Color::rgb(50, 43, 34),
+      muted: @moonrgba.Color::rgb(120, 106, 86),
+      accent: @moonrgba.Color::rgb(122, 90, 52),
+      accent_fg: @moonrgba.Color::rgb(251, 246, 234),
+      success: @moonrgba.Color::rgb(96, 112, 70),
+      warning: @moonrgba.Color::rgb(158, 118, 58),
+      danger: @moonrgba.Color::rgb(143, 74, 54),
+      focus_ring: @moonrgba.Color::rgb(168, 139, 94),
+    }
   }
 }
 
 ///|
 fn view(m : SanctuaryModel) -> @ui.Node[Msg] {
-  let sync_tag = if m.sync_lock { "DEC-2026 SYNC" } else { "RAW STREAM" }
-  @ui.panel("apse", "\{m.inscription} · Plinth #\{m.edition}", [
-    @ui.row("toolbar", [
-      @ui.button("carve", "Carve Relief (+1)").on_click_msg(Mint),
-      @ui.badge("mode", sync_tag),
-    ]),
-    @ui.checkbox("sync", "Atomic Frame Lock", checked=m.sync_lock).on_toggle(fn(
-      v,
-    ) {
-      ToggleSync(v)
-    }),
-    @ui.input("title", m.inscription, placeholder="Vault inscription").on_change(fn(
-        s,
-      ) {
-        Retitle(s)
-      },
+  let sync_tag = if m.sync_lock { "locked" } else { "raw" }
+  let tier_line = match m.tier {
+    Semantic => "I · semantic tree resolved before paint"
+    Draw2D => "II · draw2d commands ready for any surface"
+    Pass3d => "III · pass3d slot and character grid"
+  }
+  let accented = @ui.Style::default().with_fg(
+    stucco_palette(theme_dark_ref.val).accent,
+  )
+  @ui.panel("apse", "\{m.inscription} · plinth #\{m.edition}", [
+    @ui.heading("tier-line", tier_line, level=2, style=accented),
+    @ui.text("line-sync", "atomic frame lock: \{sync_tag}"),
+    @ui.text(
+      "line-depth",
+      "chisel depth: \{(m.relief_depth * 100.0).round().to_int()}%",
     ),
-    @ui.progress("depth", m.relief_depth, label="Chisel Depth"),
+    @ui.text("line-slots", "focus slots: 3 · keymap: ctrl+k"),
+    @ui.text("line-cells", "cell grid: 46 × 14 · diff: dec-2026"),
   ])
 }
 
@@ -83,17 +131,14 @@ fn build_runtime(
     ),
     Mint,
   )
-  let rt = @ui.Runtime::new(
-    state_ref.val,
-    update,
-    view,
-    engine~,
-    keymap~,
-    theme=@ui.Theme::default(mode~),
-  )
+  let rt = @ui.Runtime::new(state_ref.val, update, view, engine~, keymap~, theme=@ui.Theme::{
+    mode,
+    light: stucco_palette(false),
+    dark: stucco_palette(true),
+  })
   let tabs = focus_idx_ref.val
   let mut i = 0
-  let vp = @spec.Viewport::new(440.0, 236.0, cols=46, rows=12)
+  let vp = viewport()
   let sink = @record.RecordBackend::new(vp)
   while i <= tabs {
     ignore(
@@ -106,6 +151,11 @@ fn build_runtime(
     i = i + 1
   }
   rt
+}
+
+///|
+fn viewport() -> @spec.Viewport {
+  @spec.Viewport::new(460.0, 300.0, cols=46, rows=14)
 }
 
 ///|
@@ -168,12 +218,21 @@ pub fn dispatch_action(action : String, arg : String, dark : Bool) -> String {
       state_ref.val = update(state_ref.val, Mint)
       route_trace = "KeyMap::match(Ctrl+K) -> Msg::Mint (bypass pointer hit-test)"
     }
+    "tier" => {
+      let next = match arg {
+        "draw2d" => Draw2D
+        "pass3d" => Pass3d
+        _ => Semantic
+      }
+      state_ref.val = update(state_ref.val, ChooseTier(next))
+      route_trace = "Plinth(tier=\{arg}) -> Target(tabs) -> Msg::ChooseTier -> view rebuilds"
+    }
     "re_present" =>
       route_trace = "Idempotent re-present -> tty::diff_ansi emits 0 bytes on unchanged CellGrid"
     _ => ()
   }
 
-  let vp = @spec.Viewport::new(440.0, 236.0, cols=46, rows=12)
+  let vp = viewport()
   let gui = build_runtime(@ui.PixelEngine::new(), dark)
   let tui = build_runtime(@ui.CellEngine::new(), dark)
 
@@ -182,7 +241,7 @@ pub fn dispatch_action(action : String, arg : String, dark : Bool) -> String {
   ignore(@moonsurf.run_once(gui, svg_b) catch { _ => @spec.Frame::new(vp) })
   ignore(@moonsurf.run_once(gui, rec_b) catch { _ => @spec.Frame::new(vp) })
 
-  let palette = if dark { @ui.Palette::dark() } else { @ui.Palette::light() }
+  let palette = if dark { stucco_palette(true) } else { stucco_palette(false) }
   let (cell_frame, _) = @ui.LayoutEngine::render(
     @ui.CellEngine::new(),
     view(tui.model()).to_render(),
@@ -193,7 +252,7 @@ pub fn dispatch_action(action : String, arg : String, dark : Bool) -> String {
   )
   let grid = match cell_frame.cells {
     Some(g) => g
-    None => @spec.CellGrid::new(46, 12)
+    None => @spec.CellGrid::new(46, 14)
   }
   let ansi_delta = @tty.diff_ansi(prev_grid_ref.val, grid)
   prev_grid_ref.val = Some(grid)
@@ -204,6 +263,11 @@ pub fn dispatch_action(action : String, arg : String, dark : Bool) -> String {
     Some(id) => id.0
     None => "carve"
   }
+  let tier_word = match state_ref.val.tier {
+    Semantic => "semantic"
+    Draw2D => "draw2d"
+    Pass3d => "pass3d"
+  }
   let json : Json = {
     "svg": Json::string(svg_b.output()),
     "ttyPlain": Json::string(grid_to_plain(grid)),
@@ -211,6 +275,7 @@ pub fn dispatch_action(action : String, arg : String, dark : Bool) -> String {
     "snapshotLines": Json::number(snap_lines.to_double()),
     "focused": Json::string(focused_name),
     "trace": Json::string(route_trace),
+    "tier": Json::string(tier_word),
     "edition": Json::number(state_ref.val.edition.to_double()),
     "syncLock": Json::boolean(state_ref.val.sync_lock),
     "depth": Json::number((state_ref.val.relief_depth * 100.0).round()),

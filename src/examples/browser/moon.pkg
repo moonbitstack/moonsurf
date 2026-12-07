@@ -1,6 +1,7 @@
 import {
   "moonbitstack/moonsurf",
   "moonbitstack/moonsurf/spec",
+  "moonbitstack/moonrgba",
   "moonbitstack/moonsurf/ui",
   "moonbitstack/moonsurf/svg",
   "moonbitstack/moonsurf/tty",

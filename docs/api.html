@@ -3,364 +3,376 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>API Lexicon — moonsurf</title>
-  <meta name="description" content="Complete API reference for moonsurf generated from package interfaces and source documentation." />
+  <title>Lexicon — the complete moonsurf interface</title>
+  <meta name="description" content="Every public type, trait, function and value of moonsurf, generated from package interfaces and source documentation." />
   <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="./styles/stucco.css" />
   <script src="./scripts/sanctuary.js"></script>
 </head>
 <body>
-  <header class="entablature">
-    <div class="entablature-inner">
-      <a class="brand-mark" href="./" aria-label="moonsurf home">
-        <img src="./assets/logo.svg" alt="" width="30" height="30" />
-        <span class="brand-word">moonsurf</span>
+  <header class="frieze">
+    <div class="frieze__cornice"></div>
+    <div class="frieze__teeth"></div>
+    <div class="frieze__band">
+      <a class="seal" href="./" aria-label="moonsurf home">
+        <span class="seal__ring"><img src="./assets/logo.svg" alt="" width="24" height="24" /></span>
+        <span class="seal__word">moonsurf</span>
       </a>
-      <nav class="frieze-nav" aria-label="Primary">
-        <a href="./" data-en="I · Sanctuary" data-zh="壹 · 浮雕圣殿">I · Sanctuary</a>
-        <a href="./guide.html" data-en="II · Canon" data-zh="贰 · 规制要略">II · Canon</a>
-        <a href="./api.html" aria-current="page" data-en="III · Lexicon" data-zh="叁 · 铭文典籍">III · Lexicon</a>
+      <nav class="stele" aria-label="Primary">
+        <a href="./" data-en="I · Apse" data-zh="壹 · 浮雕圣殿">I · Apse</a>
+        <a href="./index.html#workbench" data-en="II · Bench" data-zh="贰 · 实时工坊">II · Bench</a>
+        <a href="./guide.html" data-en="III · Canon" data-zh="叁 · 规制要略">III · Canon</a>
+        <a href="./api.html" aria-current="page" data-en="IV · Lexicon" data-zh="肆 · 铭文典籍">IV · Lexicon</a>
       </nav>
       <div class="horologium">
-        <button class="carved-ctl" id="theme-trigger" type="button" aria-label="Theme mode">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 2.5v11A5.5 5.5 0 0 1 8 2.5z" fill="currentColor"/></svg>
+        <button class="key" id="theme-trigger" type="button" aria-label="Theme mode">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.4" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M8 2.6v10.8A5.4 5.4 0 0 1 8 2.6z" fill="currentColor"/></svg>
           <span id="theme-mode-label">Auto</span>
         </button>
-        <div class="theme-drawer" id="theme-drawer" role="dialog" aria-label="Atmosphere and timezone">
-          <div class="drawer-label" data-en="Light &amp; Relief" data-zh="光影四态">Light &amp; Relief</div>
-          <div class="mode-row">
-            <button class="mode-btn" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
-            <button class="mode-btn" type="button" data-theme-opt="light" data-en="Alabaster" data-zh="白垩浅浮雕">Alabaster</button>
-            <button class="mode-btn" type="button" data-theme-opt="dark" data-en="Basalt" data-zh="玄武阴刻">Basalt</button>
-            <button class="mode-btn" type="button" data-theme-opt="scheduled" data-en="Scheduled" data-zh="按时轮转">Scheduled</button>
+        <div class="drawer" id="theme-drawer" role="dialog" aria-label="Atmosphere and timezone">
+          <p class="drawer__label" data-en="Light &amp; Relief" data-zh="光影与浮雕">Light &amp; Relief</p>
+          <div class="drawer__modes">
+            <button class="mode" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
+            <button class="mode" type="button" data-theme-opt="light" data-en="Putty" data-zh="象牙腻子">Putty</button>
+            <button class="mode" type="button" data-theme-opt="dark" data-en="Basalt" data-zh="玄武刻">Basalt</button>
+            <button class="mode" type="button" data-theme-opt="scheduled" data-en="Scheduled" data-zh="按时轮转">Scheduled</button>
           </div>
-          <div class="drawer-label" data-en="Horarium Timezone" data-zh="时区经纬">Horarium Timezone</div>
-          <select class="tz-select" id="tz-select" aria-label="Timezone"></select>
+          <p class="drawer__label" data-en="Horarium timezone" data-zh="时区经纬">Horarium timezone</p>
+          <select class="drawer__tz" id="tz-select" aria-label="Timezone"></select>
         </div>
-        <button class="carved-ctl" id="lang-toggle" type="button">中文</button>
-        <a class="carved-ctl" href="https://github.com/moonbitstack/moonsurf" aria-label="GitHub repository" title="GitHub">
+        <button class="key" id="lang-toggle" type="button">中文</button>
+        <a class="key key--seal" href="https://github.com/moonbitstack/moonsurf" aria-label="GitHub repository" title="GitHub">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
         </a>
       </div>
     </div>
+    <div class="frieze__base"></div>
   </header>
 
-  <main class="sanctuary-shell">
-    <section class="page-banner">
-      <p class="kicker" data-en="III · Epigraphic Lexicon" data-zh="叁 · 公开接口铭文典籍">III · Epigraphic Lexicon</p>
-      <h1 class="apse-title" data-en="Complete Public Interface" data-zh="全量公开接口索引">Complete Public Interface</h1>
-      <p class="apse-lede" data-en="Generated directly from pkg.generated.mbti and source doc comments across 8 packages (v0.0.2 · 288 declarations)." data-zh="由源码文档注释与 pkg.generated.mbti 自动生成，共覆盖 8 个子包（v0.0.2 · 288 项公开声明）。">Generated directly from pkg.generated.mbti and source doc comments across 8 packages (v0.0.2 · 288 declarations).</p>
+  <main class="sanctuary">
+    <section class="page-head">
+      <svg class="apron__crown" viewBox="0 0 40 40" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width="0.9">
+          <rect x="8" y="8" width="24" height="24"/>
+          <rect x="12.5" y="12.5" width="15" height="15" opacity="0.6"/>
+          <path d="M20 8v4.5M20 27.5V32M8 20h4.5M27.5 20H32" opacity="0.8"/>
+          <circle cx="20" cy="20" r="2.4"/>
+        </g>
+      </svg>
+      <p class="eyebrow" data-en="Lexicon · every public name" data-zh="典籍 · 全量公开名称">Lexicon · every public name</p>
+      <h1 class="poem" data-en="The whole interface, carved in one place." data-zh="全部接口，铭刻于一处。">The whole interface, carved in one place.</h1>
+      <p class="lede" data-en="Generated from pkg.generated.mbti and the doc comments in the source: 8 packages, 288 declarations, version 0.0.2." data-zh="由 pkg.generated.mbti 与源码文档注释生成：共 8 个子包、288 项声明，版本 0.0.2。">Generated from pkg.generated.mbti and the doc comments in the source: 8 packages, 288 declarations, version 0.0.2.</p>
     </section>
 
-    <div class="canon-layout">
-      <aside class="canon-toc">
-        <h4 data-en="Packages" data-zh="子包目录">Packages</h4>
-        <a href="#pkg-lower">moonsurf/lower <small>(4)</small></a>
-        <a href="#pkg-root">moonsurf <small>(57)</small></a>
-        <a href="#pkg-record">moonsurf/record <small>(7)</small></a>
-        <a href="#pkg-spec">moonsurf/spec <small>(54)</small></a>
-        <a href="#pkg-store">moonsurf/store <small>(13)</small></a>
-        <a href="#pkg-svg">moonsurf/svg <small>(4)</small></a>
-        <a href="#pkg-tty">moonsurf/tty <small>(8)</small></a>
-        <a href="#pkg-ui">moonsurf/ui <small>(141)</small></a>
+    <div class="canon">
+      <aside class="toc" aria-label="Packages">
+        <h4 data-en="Packages" data-zh="子包">Packages</h4>
+        <a href="#pkg-lower">moonsurf/lower<small>4</small></a>
+        <a href="#pkg-root">moonsurf<small>57</small></a>
+        <a href="#pkg-record">moonsurf/record<small>7</small></a>
+        <a href="#pkg-spec">moonsurf/spec<small>54</small></a>
+        <a href="#pkg-store">moonsurf/store<small>13</small></a>
+        <a href="#pkg-svg">moonsurf/svg<small>4</small></a>
+        <a href="#pkg-tty">moonsurf/tty<small>8</small></a>
+        <a href="#pkg-ui">moonsurf/ui<small>141</small></a>
       </aside>
       <div>
-        <input class="lexicon-filter" id="lexicon-filter" type="search" placeholder="Filter types, traits, and functions..." data-placeholder-en="Filter types, traits, and functions..." data-placeholder-zh="筛选类型、特征与函数签名…" aria-label="Filter declarations" />
-                <section class="pkg-section" id="pkg-lower">
-          <div class="pkg-head"><h2>moonbitstack/moonsurf/lower</h2><span class="seal-badge">4 items</span></div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn cells_to_draw(@spec.CellGrid, origin? : @moonmath.Vec2, cell_w? : Double, cell_h? : Double) -&gt; Array[@spec.DrawCmd]</pre>
+        <input class="filter scroller" id="lexicon-filter" type="search" placeholder="Filter types, traits, functions and values" data-placeholder-en="Filter types, traits, functions and values" data-placeholder-zh="筛选类型、特征、函数与常数" aria-label="Filter declarations" />
+                <section class="ashlar" id="pkg-lower">
+          <div class="ashlar__cartouche"><h2>moonbitstack/moonsurf/lower</h2><span class="ashlar__count">4 items</span></div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn cells_to_draw(@spec.CellGrid, origin? : @moonmath.Vec2, cell_w? : Double, cell_h? : Double) -&gt; Array[@spec.DrawCmd]</pre>
             <p class="decl-doc">Lower a CellGrid into Draw2D background rects and monospace TextRuns.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn draw_to_cells(@spec.Frame, cols? : Int32, rows? : Int32) -&gt; @spec.CellGrid</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn draw_to_cells(@spec.Frame, cols? : Int32, rows? : Int32) -&gt; @spec.CellGrid</pre>
             <p class="decl-doc">Rasterize a Frame's Semantic and Draw2D layers into a CellGrid of `cols` by `rows`.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn flatten(@spec.Frame, cell_w? : Double, cell_h? : Double) -&gt; Array[@spec.DrawCmd]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn flatten(@spec.Frame, cell_w? : Double, cell_h? : Double) -&gt; Array[@spec.DrawCmd]</pre>
             <p class="decl-doc">Flatten all Semantic, Draw2D, and Cells tiers of a Frame into pure Draw2D commands.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn semantic_to_draw(Array[@spec.SemanticNode]) -&gt; Array[@spec.DrawCmd]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn semantic_to_draw(Array[@spec.SemanticNode]) -&gt; Array[@spec.DrawCmd]</pre>
             <p class="decl-doc">Lower a SemanticNode tree into flat Draw2D commands.</p>
           </div>
         </section>
-        <section class="pkg-section" id="pkg-root">
-          <div class="pkg-head"><h2>moonbitstack/moonsurf</h2><span class="seal-badge">57 items</span></div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[A : @spec.App, B : @spec.Backend] run_once(A, B, events? : Array[@spec.Event], now? : Double, dt? : Double) -&gt; @spec.Frame raise @spec.Refused</pre>
+        <section class="ashlar" id="pkg-root">
+          <div class="ashlar__cartouche"><h2>moonbitstack/moonsurf</h2><span class="ashlar__count">57 items</span></div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[A : @spec.App, B : @spec.Backend] run_once(A, B, events? : Array[@spec.Event], now? : Double, dt? : Double) -&gt; @spec.Frame raise @spec.Refused</pre>
             <p class="decl-doc">Drive one synchronous frame from `app` onto `backend`.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {type Align}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type Align}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @ui {type BorderStyle}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @ui {type BorderStyle}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {type Cell}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type Cell}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @ui {type CellEngine}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @ui {type CellEngine}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {type CellGrid}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type CellGrid}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {type CellStyle}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type CellStyle}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {type ColorStop}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type ColorStop}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {type Cursor}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type Cursor}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {type DrawCmd}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type DrawCmd}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @ui {type EdgeInsets}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @ui {type EdgeInsets}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {type Event}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type Event}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @ui {type EventCtx}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @ui {type EventCtx}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @ui {type EventKind}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @ui {type EventKind}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {type Fill}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type Fill}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @ui {type FocusRing}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @ui {type FocusRing}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {type Frame}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type Frame}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @ui {type HitBox}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @ui {type HitBox}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {type Key}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type Key}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @ui {type KeyMap}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @ui {type KeyMap}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @store {type MemStorage}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @store {type MemStorage}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {type Modifiers}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type Modifiers}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @ui {type Node}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @ui {type Node}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @ui {type NodeId}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @ui {type NodeId}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @ui {type Palette}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @ui {type Palette}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {type Pass3D}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type Pass3D}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {type PathOp}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type PathOp}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @ui {type Phase}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @ui {type Phase}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @ui {type PixelEngine}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @ui {type PixelEngine}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {type PointerButton}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type PointerButton}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {type PointerKind}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type PointerKind}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {type RawInput}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type RawInput}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @record {type RecordBackend}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @record {type RecordBackend}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {type Refused}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type Refused}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @ui {type RenderNode}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @ui {type RenderNode}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {type Role}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type Role}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @ui {type Runtime}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @ui {type Runtime}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {type SemStyle}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type SemStyle}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {type SemanticNode}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type SemanticNode}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @ui {type Shortcut}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @ui {type Shortcut}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @store {type Store}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @store {type Store}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {type Stroke}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type Stroke}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @ui {type Style}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @ui {type Style}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @svg {type SvgBackend}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @svg {type SvgBackend}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @ui {type Theme}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @ui {type Theme}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {type ThemeMode}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type ThemeMode}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @tty {type TtyBackend}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @tty {type TtyBackend}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @tty {type TtyConfig}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @tty {type TtyConfig}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @ui {type Ui}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @ui {type Ui}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @ui {type UiEvent}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @ui {type UiEvent}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {type Vertex2D}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type Vertex2D}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {type Viewport}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type Viewport}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @ui {type WidgetKind}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @ui {type WidgetKind}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {trait App}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {trait App}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @spec {trait Backend}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {trait Backend}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @ui {trait LayoutEngine}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @ui {trait LayoutEngine}</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub using @store {trait Storage}</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @store {trait Storage}</pre>
           </div>
         </section>
-        <section class="pkg-section" id="pkg-record">
-          <div class="pkg-head"><h2>moonbitstack/moonsurf/record</h2><span class="seal-badge">7 items</span></div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn diff(String, String) -&gt; Array[String]</pre>
+        <section class="ashlar" id="pkg-record">
+          <div class="ashlar__cartouche"><h2>moonbitstack/moonsurf/record</h2><span class="ashlar__count">7 items</span></div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn diff(String, String) -&gt; Array[String]</pre>
             <p class="decl-doc">Line-by-line structural diff between two snapshots.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn snapshot(@spec.Frame) -&gt; String</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn snapshot(@spec.Frame) -&gt; String</pre>
             <p class="decl-doc">Produce a deterministic, backend-independent text snapshot of a Frame.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub struct RecordBackend {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub struct RecordBackend {
   vp : @spec.Viewport
   snapshots : Array[String]
 }</pre>
             <p class="decl-doc">In-memory recording backend implementing @spec.Backend.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn RecordBackend::all(Self) -&gt; Array[String]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn RecordBackend::all(Self) -&gt; Array[String]</pre>
             <p class="decl-doc">Return all recorded snapshots.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn RecordBackend::last(Self) -&gt; String?</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn RecordBackend::last(Self) -&gt; String?</pre>
             <p class="decl-doc">Return the last recorded snapshot, if any.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn RecordBackend::new(@spec.Viewport) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn RecordBackend::new(@spec.Viewport) -&gt; Self</pre>
             <p class="decl-doc">Create a RecordBackend with the given viewport.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub impl @spec.Backend for RecordBackend</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub impl @spec.Backend for RecordBackend</pre>
           </div>
         </section>
-        <section class="pkg-section" id="pkg-spec">
-          <div class="pkg-head"><h2>moonbitstack/moonsurf/spec</h2><span class="seal-badge">54 items</span></div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) suberror Refused {
+        <section class="ashlar" id="pkg-spec">
+          <div class="ashlar__cartouche"><h2>moonbitstack/moonsurf/spec</h2><span class="ashlar__count">54 items</span></div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) suberror Refused {
   Unsupported(String)
   InvalidFrame(String)
   BackendFailure(String)
 }</pre>
             <p class="decl-doc">Error raised when a frame or backend operation cannot be fulfilled.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) enum Align {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) enum Align {
   Start
   Center
   End
 }</pre>
             <p class="decl-doc">Horizontal text alignment.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) struct Cell {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct Cell {
   glyph : String
   style : CellStyle
   width : Int32
 }</pre>
             <p class="decl-doc">One character cell in a grid.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn Cell::blank(style? : CellStyle) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn Cell::blank(style? : CellStyle) -&gt; Self</pre>
             <p class="decl-doc">Construct a blank cell.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub struct CellGrid {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub struct CellGrid {
   cols : Int32
   rows : Int32
   cells : Array[Cell]
 }</pre>
             <p class="decl-doc">Rectangular character-cell buffer shared by TUI, Canvas/DOM monospace fallback, and SVG export.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn CellGrid::clear(Self, style? : CellStyle) -&gt; Unit</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CellGrid::clear(Self, style? : CellStyle) -&gt; Unit</pre>
             <p class="decl-doc">Clear all cells in the grid.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn CellGrid::diff(Self, Self) -&gt; Array[(Int32, Int32, Cell)]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CellGrid::diff(Self, Self) -&gt; Array[(Int32, Int32, Cell)]</pre>
             <p class="decl-doc">Return `(col, row, cell)` coordinates that differ from `prev`.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn CellGrid::fill_rect(Self, Int32, Int32, Int32, Int32, glyph? : String, style? : CellStyle) -&gt; Unit</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CellGrid::fill_rect(Self, Int32, Int32, Int32, Int32, glyph? : String, style? : CellStyle) -&gt; Unit</pre>
             <p class="decl-doc">Fill a rectangular region of cells.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn CellGrid::get(Self, Int32, Int32) -&gt; Cell?</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CellGrid::get(Self, Int32, Int32) -&gt; Cell?</pre>
             <p class="decl-doc">Read a cell at `(col, row)`, returning None when out of bounds.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn CellGrid::new(Int32, Int32, style? : CellStyle) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CellGrid::new(Int32, Int32, style? : CellStyle) -&gt; Self</pre>
             <p class="decl-doc">Create a blank CellGrid of `cols` by `rows`.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn CellGrid::put_str(Self, Int32, Int32, String, style? : CellStyle) -&gt; Unit</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CellGrid::put_str(Self, Int32, Int32, String, style? : CellStyle) -&gt; Unit</pre>
             <p class="decl-doc">Draw a UTF-8 string starting at `(col, row)`, clipping at the right edge.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn CellGrid::set(Self, Int32, Int32, Cell) -&gt; Unit</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CellGrid::set(Self, Int32, Int32, Cell) -&gt; Unit</pre>
             <p class="decl-doc">Write a cell at `(col, row)` if in bounds.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) struct CellStyle {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct CellStyle {
   fg : @moonrgba.Color?
   bg : @moonrgba.Color?
   bold : Bool
@@ -371,29 +383,29 @@
 }</pre>
             <p class="decl-doc">Text cell styling attributes for terminal and grid displays.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn CellStyle::default() -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CellStyle::default() -&gt; Self</pre>
             <p class="decl-doc">Default unstyled cell attributes.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn CellStyle::new(fg? : @moonrgba.Color?, bg? : @moonrgba.Color?, bold? : Bool, dim? : Bool, italic? : Bool, underline? : Bool, inverse? : Bool) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CellStyle::new(fg? : @moonrgba.Color?, bg? : @moonrgba.Color?, bold? : Bool, dim? : Bool, italic? : Bool, underline? : Bool, inverse? : Bool) -&gt; Self</pre>
             <p class="decl-doc">Construct a CellStyle with optional fields.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub impl Eq for CellStyle</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub impl Eq for CellStyle</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) struct ColorStop {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct ColorStop {
   offset : Double
   color : @moonrgba.Color
 }</pre>
             <p class="decl-doc">Gradient stop.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub impl Eq for ColorStop</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub impl Eq for ColorStop</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) enum Cursor {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) enum Cursor {
   Default
   Pointer
   Text
@@ -407,8 +419,8 @@
 }</pre>
             <p class="decl-doc">Pointer cursor hint requested by an application.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) enum DrawCmd {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) enum DrawCmd {
   Rect(rect~ : @moonmath.Rect, radius~ : Double, fill~ : Fill?, stroke~ : Stroke?)
   Circle(cx~ : Double, cy~ : Double, r~ : Double, fill~ : Fill?, stroke~ : Stroke?)
   Path(ops~ : Array[PathOp], fill~ : Fill?, stroke~ : Stroke?)
@@ -423,8 +435,8 @@
 }</pre>
             <p class="decl-doc">Draw2D display list command.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) enum Event {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) enum Event {
   KeyDown(key~ : Key, mods~ : Modifiers, repeat~ : Bool)
   KeyUp(key~ : Key, mods~ : Modifiers)
   Text(String)
@@ -439,18 +451,18 @@
 }</pre>
             <p class="decl-doc">Unified input event delivered by any moonsurf host.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) enum Fill {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) enum Fill {
   Solid(@moonrgba.Color)
   LinearGradient(x0~ : Double, y0~ : Double, x1~ : Double, y1~ : Double, stops~ : Array[ColorStop])
 }</pre>
             <p class="decl-doc">Fill paint for 2D primitives.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub impl Eq for Fill</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub impl Eq for Fill</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) struct Frame {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct Frame {
   viewport : Viewport
   background : @moonrgba.Color
   cursor : Cursor
@@ -462,12 +474,12 @@
 }</pre>
             <p class="decl-doc">Three-tier display frame produced by any moonsurf App.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn Frame::new(Viewport, background? : @moonrgba.Color, cursor? : Cursor, title? : String?, semantic? : Array[SemanticNode], draw? : Array[DrawCmd], cells? : CellGrid?, passes_3d? : Array[Pass3D]) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn Frame::new(Viewport, background? : @moonrgba.Color, cursor? : Cursor, title? : String?, semantic? : Array[SemanticNode], draw? : Array[DrawCmd], cells? : CellGrid?, passes_3d? : Array[Pass3D]) -&gt; Self</pre>
             <p class="decl-doc">Construct an empty Frame.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) enum Key {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) enum Key {
   Char(Char)
   Enter
   Escape
@@ -489,8 +501,8 @@
 }</pre>
             <p class="decl-doc">Logical keyboard key across browser, native window, and TTY backends.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) struct Modifiers {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct Modifiers {
   shift : Bool
   ctrl : Bool
   alt : Bool
@@ -498,16 +510,16 @@
 }</pre>
             <p class="decl-doc">Keyboard modifier state.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn Modifiers::new(shift? : Bool, ctrl? : Bool, alt? : Bool, meta? : Bool) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn Modifiers::new(shift? : Bool, ctrl? : Bool, alt? : Bool, meta? : Bool) -&gt; Self</pre>
             <p class="decl-doc">Construct modifier flags.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn Modifiers::none() -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn Modifiers::none() -&gt; Self</pre>
             <p class="decl-doc">No modifiers active.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) struct Pass3D {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct Pass3D {
   id : String
   viewport : @moonmath.Rect
   clear_color : @moonrgba.Color
@@ -517,12 +529,12 @@
 }</pre>
             <p class="decl-doc">3D viewport pass slot embedded inside a moonsurf Frame.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn Pass3D::new(String, @moonmath.Rect, clear_color? : @moonrgba.Color, view? : @moonmath.Mat4, proj? : @moonmath.Mat4, scene_tag? : String) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn Pass3D::new(String, @moonmath.Rect, clear_color? : @moonrgba.Color, view? : @moonmath.Mat4, proj? : @moonmath.Mat4, scene_tag? : String) -&gt; Self</pre>
             <p class="decl-doc">Construct a Pass3D slot.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) enum PathOp {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) enum PathOp {
   MoveTo(Double, Double)
   LineTo(Double, Double)
   QuadTo(Double, Double, Double, Double)
@@ -531,8 +543,8 @@
 }</pre>
             <p class="decl-doc">Path segment operations.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) enum PointerButton {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) enum PointerButton {
   Primary
   Secondary
   Middle
@@ -540,8 +552,8 @@
 }</pre>
             <p class="decl-doc">Pointer button identifier.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) enum PointerKind {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) enum PointerKind {
   Down
   Up
   Move
@@ -549,8 +561,8 @@
 }</pre>
             <p class="decl-doc">Pointer phase.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) struct RawInput {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct RawInput {
   viewport : Viewport
   now : Double
   dt : Double
@@ -558,12 +570,12 @@
 }</pre>
             <p class="decl-doc">One synchronous input batch delivered to App::step.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn RawInput::new(Viewport, now? : Double, dt? : Double, events? : Array[Event]) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn RawInput::new(Viewport, now? : Double, dt? : Double, events? : Array[Event]) -&gt; Self</pre>
             <p class="decl-doc">Construct an input batch.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) enum Role {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) enum Role {
   Container
   Row
   Column
@@ -598,8 +610,8 @@
 }</pre>
             <p class="decl-doc">Semantic widget role for DOM, accessibility, and lowering.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) struct SemStyle {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct SemStyle {
   bg : @moonrgba.Color?
   fg : @moonrgba.Color?
   border : @moonrgba.Color?
@@ -610,19 +622,19 @@
 }</pre>
             <p class="decl-doc">Visual hints attached to a SemanticNode.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn SemStyle::default() -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn SemStyle::default() -&gt; Self</pre>
             <p class="decl-doc">Default semantic node style.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn SemStyle::new(bg? : @moonrgba.Color?, fg? : @moonrgba.Color?, border? : @moonrgba.Color?, border_width? : Double, radius? : Double, padding? : Double, font_size? : Double) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn SemStyle::new(bg? : @moonrgba.Color?, fg? : @moonrgba.Color?, border? : @moonrgba.Color?, border_width? : Double, radius? : Double, padding? : Double, font_size? : Double) -&gt; Self</pre>
             <p class="decl-doc">Construct a SemStyle with optional overrides.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub impl Eq for SemStyle</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub impl Eq for SemStyle</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) struct SemanticNode {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct SemanticNode {
   id : String
   role : Role
   bounds : @moonmath.Rect
@@ -636,12 +648,12 @@
 }</pre>
             <p class="decl-doc">Retained-like semantic tree node emitted by widgets for DOM or lowered drawing.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn SemanticNode::new(String, Role, @moonmath.Rect, label? : String, value? : String, checked? : Bool, disabled? : Bool, focused? : Bool, style? : SemStyle, children? : Array[Self]) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn SemanticNode::new(String, Role, @moonmath.Rect, label? : String, value? : String, checked? : Bool, disabled? : Bool, focused? : Bool, style? : SemStyle, children? : Array[Self]) -&gt; Self</pre>
             <p class="decl-doc">Construct a SemanticNode.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) struct Stroke {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct Stroke {
   color : @moonrgba.Color
   width : Double
   cap : String
@@ -649,15 +661,15 @@
 }</pre>
             <p class="decl-doc">Stroke parameters for 2D vector commands.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn Stroke::new(@moonrgba.Color, width? : Double, cap? : String, join? : String) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn Stroke::new(@moonrgba.Color, width? : Double, cap? : String, join? : String) -&gt; Self</pre>
             <p class="decl-doc">Construct a Stroke.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub impl Eq for Stroke</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub impl Eq for Stroke</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) enum ThemeMode {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) enum ThemeMode {
   System
   Light
   Dark
@@ -666,23 +678,23 @@
 }</pre>
             <p class="decl-doc">Four-state theme polarity requested or reported by the host environment.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn ThemeMode::is_dark(Self, system_dark? : Bool, hour? : Int32) -&gt; Bool</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn ThemeMode::is_dark(Self, system_dark? : Bool, hour? : Int32) -&gt; Bool</pre>
             <p class="decl-doc">Resolve whether dark mode is active given system polarity and local hour `[0, 24)`.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) struct Vertex2D {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct Vertex2D {
   pos : @moonmath.Vec2
   uv : @moonmath.Vec2
   color : @moonrgba.Color
 }</pre>
             <p class="decl-doc">Vertex for 2D triangle meshes.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub impl Eq for Vertex2D</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub impl Eq for Vertex2D</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) struct Viewport {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct Viewport {
   width : Double
   height : Double
   dpr : Double
@@ -693,18 +705,18 @@
 }</pre>
             <p class="decl-doc">Logical surface geometry and host display metrics.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn Viewport::new(Double, Double, dpr? : Double, cols? : Int32, rows? : Int32, theme? : ThemeMode, focused? : Bool) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn Viewport::new(Double, Double, dpr? : Double, cols? : Int32, rows? : Int32, theme? : ThemeMode, focused? : Bool) -&gt; Self</pre>
             <p class="decl-doc">Construct a viewport with sensible defaults (`System` theme first).</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(open) trait App {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(open) trait App {
   fn step(Self, RawInput) -&gt; Frame
 }</pre>
             <p class="decl-doc">Application contract: takes synchronous RawInput and returns a Frame.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(open) trait Backend {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(open) trait Backend {
   fn name(Self) -&gt; String
   fn viewport(Self) -&gt; Viewport
   fn present(Self, Frame) -&gt; Unit raise Refused
@@ -712,24 +724,24 @@
             <p class="decl-doc">Display backend contract implemented by SVG, TTY, Record, Canvas, DOM, and GPU hosts.</p>
           </div>
         </section>
-        <section class="pkg-section" id="pkg-store">
-          <div class="pkg-head"><h2>moonbitstack/moonsurf/store</h2><span class="seal-badge">13 items</span></div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub struct MemStorage {
+        <section class="ashlar" id="pkg-store">
+          <div class="ashlar__cartouche"><h2>moonbitstack/moonsurf/store</h2><span class="ashlar__count">13 items</span></div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub struct MemStorage {
   entries : Map[String, String]
 }</pre>
             <p class="decl-doc">In-memory Storage implementation.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn MemStorage::new() -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn MemStorage::new() -&gt; Self</pre>
             <p class="decl-doc">Create an empty MemStorage.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub impl Storage for MemStorage</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub impl Storage for MemStorage</pre>
             <p class="decl-doc">Synchronous persistence contract for client state containers.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub struct Store[S, A] {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub struct Store[S, A] {
   mut state : S
   reducer : (S, A) -&gt; S
   history : Array[S]
@@ -740,79 +752,79 @@
 }</pre>
             <p class="decl-doc">Unidirectional synchronous state container with undo/redo history and persistence hook.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[S, A] Store::dispatch(Self[S, A], A) -&gt; Unit</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[S, A] Store::dispatch(Self[S, A], A) -&gt; Unit</pre>
             <p class="decl-doc">Dispatch an action, updating state, truncating redo branch, and notifying listeners.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[S, A] Store::get(Self[S, A]) -&gt; S</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[S, A] Store::get(Self[S, A]) -&gt; S</pre>
             <p class="decl-doc">Current state snapshot.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[S, A] Store::history_len(Self[S, A]) -&gt; Int32</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[S, A] Store::history_len(Self[S, A]) -&gt; Int32</pre>
             <p class="decl-doc">Number of snapshots in history.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[S, A] Store::jump(Self[S, A], Int32) -&gt; Bool</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[S, A] Store::jump(Self[S, A], Int32) -&gt; Bool</pre>
             <p class="decl-doc">Jump directly to a recorded history index.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[S, A] Store::new(S, (S, A) -&gt; S, max_history? : Int32, storage? : (&amp;Storage, String, (S) -&gt; String)?) -&gt; Self[S, A]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[S, A] Store::new(S, (S, A) -&gt; S, max_history? : Int32, storage? : (&amp;Storage, String, (S) -&gt; String)?) -&gt; Self[S, A]</pre>
             <p class="decl-doc">Create a Store with initial state and reducer.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[S, A] Store::redo(Self[S, A]) -&gt; Bool</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[S, A] Store::redo(Self[S, A]) -&gt; Bool</pre>
             <p class="decl-doc">Redo to the next state in history, returning true if moved.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[S, A] Store::subscribe(Self[S, A], (S) -&gt; Unit) -&gt; Unit</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[S, A] Store::subscribe(Self[S, A], (S) -&gt; Unit) -&gt; Unit</pre>
             <p class="decl-doc">Subscribe a listener invoked on every state change.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[S, A] Store::undo(Self[S, A]) -&gt; Bool</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[S, A] Store::undo(Self[S, A]) -&gt; Bool</pre>
             <p class="decl-doc">Undo to the previous state in history, returning true if moved.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(open) trait Storage {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(open) trait Storage {
   fn load(Self, String) -&gt; String?
   fn save(Self, String, String) -&gt; Unit
 }</pre>
             <p class="decl-doc">Synchronous persistence contract for client state containers.</p>
           </div>
         </section>
-        <section class="pkg-section" id="pkg-svg">
-          <div class="pkg-head"><h2>moonbitstack/moonsurf/svg</h2><span class="seal-badge">4 items</span></div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn render(@spec.Frame) -&gt; String</pre>
+        <section class="ashlar" id="pkg-svg">
+          <div class="ashlar__cartouche"><h2>moonbitstack/moonsurf/svg</h2><span class="ashlar__count">4 items</span></div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn render(@spec.Frame) -&gt; String</pre>
             <p class="decl-doc">Render any moonsurf Frame (flattening Semantic, Draw2D, and Cells) into a standalone SVG string.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub struct SvgBackend {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub struct SvgBackend {
   vp : @spec.Viewport
   mut last_svg : String
 }</pre>
             <p class="decl-doc">SVG backend storing the latest rendered SVG document.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn SvgBackend::new(@spec.Viewport) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn SvgBackend::new(@spec.Viewport) -&gt; Self</pre>
             <p class="decl-doc">Create an SvgBackend.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub impl @spec.Backend for SvgBackend</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub impl @spec.Backend for SvgBackend</pre>
           </div>
         </section>
-        <section class="pkg-section" id="pkg-tty">
-          <div class="pkg-head"><h2>moonbitstack/moonsurf/tty</h2><span class="seal-badge">8 items</span></div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn diff_ansi(@spec.CellGrid?, @spec.CellGrid, cfg? : TtyConfig) -&gt; String</pre>
+        <section class="ashlar" id="pkg-tty">
+          <div class="ashlar__cartouche"><h2>moonbitstack/moonsurf/tty</h2><span class="ashlar__count">8 items</span></div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn diff_ansi(@spec.CellGrid?, @spec.CellGrid, cfg? : TtyConfig) -&gt; String</pre>
             <p class="decl-doc">Emit minimal ANSI escape sequences transforming `prev` into `next`. Returns `""` when no cells changed to prevent idle-frame flicker.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn parse_ansi_events(Bytes) -&gt; Array[@spec.Event]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn parse_ansi_events(Bytes) -&gt; Array[@spec.Event]</pre>
             <p class="decl-doc">Parse ANSI key and SGR-mouse byte sequences into unified moonsurf Events.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub struct TtyBackend {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub struct TtyBackend {
   vp : @spec.Viewport
   cfg : TtyConfig
   mut prev : @spec.CellGrid?
@@ -820,130 +832,130 @@
 }</pre>
             <p class="decl-doc">Zero-I/O TTY backend producing differential ANSI frames.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn TtyBackend::last_output(Self) -&gt; String</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn TtyBackend::last_output(Self) -&gt; String</pre>
             <p class="decl-doc">Return the ANSI sequence emitted by the last `present` call.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn TtyBackend::new(@spec.Viewport, cfg? : TtyConfig) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn TtyBackend::new(@spec.Viewport, cfg? : TtyConfig) -&gt; Self</pre>
             <p class="decl-doc">Create a TtyBackend.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub impl @spec.Backend for TtyBackend</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub impl @spec.Backend for TtyBackend</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) struct TtyConfig {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct TtyConfig {
   truecolor : Bool
   sync_output : Bool
 }</pre>
             <p class="decl-doc">Terminal emission options.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn TtyConfig::default() -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn TtyConfig::default() -&gt; Self</pre>
             <p class="decl-doc">Default terminal configuration: 24-bit color + DEC 2026 synchronized output.</p>
           </div>
         </section>
-        <section class="pkg-section" id="pkg-ui">
-          <div class="pkg-head"><h2>moonbitstack/moonsurf/ui</h2><span class="seal-badge">141 items</span></div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] badge(String, String, style? : Style) -&gt; Node[Msg]</pre>
+        <section class="ashlar" id="pkg-ui">
+          <div class="ashlar__cartouche"><h2>moonbitstack/moonsurf/ui</h2><span class="ashlar__count">141 items</span></div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] badge(String, String, style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] button(String, String, style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] button(String, String, style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] canvas(String, String, style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] canvas(String, String, style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] checkbox(String, String, checked? : Bool, style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] checkbox(String, String, checked? : Bool, style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] col(String, Array[Node[Msg]], style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] col(String, Array[Node[Msg]], style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] color_picker(String, String, style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] color_picker(String, String, style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] dispatch_path(Array[(NodeId, Array[Listener[Msg]])], UiEvent) -&gt; DispatchResult[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] dispatch_path(Array[(NodeId, Array[Listener[Msg]])], UiEvent) -&gt; DispatchResult[Msg]</pre>
             <p class="decl-doc">Dispatch `event` along `path` (root .. target): 1) Capture phase (root -&gt; parent) 2) Target phase (target) 3) Bubble phase (parent -&gt; root)</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] empty(String) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] empty(String) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] grid(String, Int32, Array[Node[Msg]], style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] grid(String, Int32, Array[Node[Msg]], style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] heading(String, String, level? : Int32, style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] heading(String, String, level? : Int32, style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] image(String, String, style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] image(String, String, style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] input(String, String, placeholder? : String, style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] input(String, String, placeholder? : String, style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] link(String, String, href? : String, style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] link(String, String, href? : String, style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] list_(String, Array[String], selected? : Int32, style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] list_(String, Array[String], selected? : Int32, style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] modal(String, String, open? : Bool, children? : Array[Node[Msg]], style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] modal(String, String, open? : Bool, children? : Array[Node[Msg]], style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] panel(String, String, Array[Node[Msg]], style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] panel(String, String, Array[Node[Msg]], style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] progress(String, Double, label? : String, style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] progress(String, Double, label? : String, style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] radio(String, String, selected? : Bool, style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] radio(String, String, selected? : Bool, style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] row(String, Array[Node[Msg]], style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] row(String, Array[Node[Msg]], style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] scroll(String, Array[Node[Msg]], style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] scroll(String, Array[Node[Msg]], style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] select_(String, Array[String], selected? : Int32, style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] select_(String, Array[String], selected? : Int32, style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] separator(String) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] separator(String) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] slider(String, Double, low? : Double, high? : Double, style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] slider(String, Double, low? : Double, high? : Double, style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] slot3d(String, scene_tag? : String, style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] slot3d(String, scene_tag? : String, style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] spacer(String, width? : Double, height? : Double) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] spacer(String, width? : Double, height? : Double) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] spinner(String, phase? : Double, label? : String, style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] spinner(String, phase? : Double, label? : String, style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] split(String, Node[Msg], Node[Msg], vertical? : Bool, ratio? : Double, style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] split(String, Node[Msg], Node[Msg], vertical? : Bool, ratio? : Double, style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] switch_(String, checked? : Bool, style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] switch_(String, checked? : Bool, style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] table(String, Array[String], Array[Array[String]], selected? : Int32, style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] table(String, Array[String], Array[Array[String]], selected? : Int32, style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] tabs(String, Array[String], active? : Int32, style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] tabs(String, Array[String], active? : Int32, style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] text(String, String, style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] text(String, String, style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] textarea(String, String, rows? : Int32, style? : Style) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] textarea(String, String, rows? : Int32, style? : Style) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) enum BorderStyle {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) enum BorderStyle {
   None
   Solid
   Rounded
@@ -952,43 +964,43 @@
   Dashed
 }</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub struct CellEngine {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub struct CellEngine {
 }</pre>
             <p class="decl-doc">Reference character-grid layout engine emitting `@spec.CellGrid` + `HitBox`es.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn CellEngine::new() -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CellEngine::new() -&gt; Self</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub impl LayoutEngine for CellEngine</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub impl LayoutEngine for CellEngine</pre>
             <p class="decl-doc">Layout and rendering kernel contract implemented by pixel (GUI) and cell-grid (TUI) engines.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub struct DispatchResult[Msg] {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub struct DispatchResult[Msg] {
   messages : Array[Msg]
   default_prevented : Bool
 }</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) struct EdgeInsets {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct EdgeInsets {
   top : Double
   right : Double
   bottom : Double
   left : Double
 }</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn EdgeInsets::all(Double) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn EdgeInsets::all(Double) -&gt; Self</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn EdgeInsets::xy(Double, Double) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn EdgeInsets::xy(Double, Double) -&gt; Self</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn EdgeInsets::zero() -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn EdgeInsets::zero() -&gt; Self</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub struct EventCtx {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub struct EventCtx {
   phase : Phase
   target : NodeId
   current : NodeId
@@ -996,23 +1008,23 @@
 }</pre>
             <p class="decl-doc">Mutable propagation &amp; default-action context passed to every listener.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn EventCtx::is_default_prevented(Self) -&gt; Bool</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn EventCtx::is_default_prevented(Self) -&gt; Bool</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn EventCtx::is_stopped(Self) -&gt; Bool</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn EventCtx::is_stopped(Self) -&gt; Bool</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn EventCtx::new(Phase, NodeId, NodeId) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn EventCtx::new(Phase, NodeId, NodeId) -&gt; Self</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn EventCtx::prevent_default(Self) -&gt; Unit</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn EventCtx::prevent_default(Self) -&gt; Unit</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn EventCtx::stop_propagation(Self) -&gt; Unit</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn EventCtx::stop_propagation(Self) -&gt; Unit</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) enum EventKind {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) enum EventKind {
   Click
   Toggle
   Change
@@ -1029,35 +1041,35 @@
   Hover
 }</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub struct FocusRing {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub struct FocusRing {
   // private fields
 }</pre>
             <p class="decl-doc">Unified focus-ring manager for keyboard (`Tab`/`Shift+Tab`) and pointer focus.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn FocusRing::blur(Self) -&gt; NodeId?</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn FocusRing::blur(Self) -&gt; NodeId?</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn FocusRing::current(Self) -&gt; NodeId?</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn FocusRing::current(Self) -&gt; NodeId?</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn FocusRing::focus(Self, NodeId) -&gt; (NodeId?, NodeId?)</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn FocusRing::focus(Self, NodeId) -&gt; (NodeId?, NodeId?)</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn FocusRing::new() -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn FocusRing::new() -&gt; Self</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn FocusRing::next(Self) -&gt; (NodeId?, NodeId?)</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn FocusRing::next(Self) -&gt; (NodeId?, NodeId?)</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn FocusRing::prev(Self) -&gt; (NodeId?, NodeId?)</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn FocusRing::prev(Self) -&gt; (NodeId?, NodeId?)</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn FocusRing::set_order(Self, Array[NodeId]) -&gt; Unit</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn FocusRing::set_order(Self, Array[NodeId]) -&gt; Unit</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) struct HitBox {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct HitBox {
   id : NodeId
   bounds : @moonmath.Rect
   focusable : Bool
@@ -1065,36 +1077,36 @@
 }</pre>
             <p class="decl-doc">Spatial hit-test record emitted by a `LayoutEngine` in paint order.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub struct KeyMap[Msg] {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub struct KeyMap[Msg] {
   // private fields
 }</pre>
             <p class="decl-doc">Global or subtree-scoped keyboard shortcut registry.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] KeyMap::bind(Self[Msg], Shortcut, Msg, scope? : NodeId?) -&gt; Self[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] KeyMap::bind(Self[Msg], Shortcut, Msg, scope? : NodeId?) -&gt; Self[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] KeyMap::bind_fn(Self[Msg], Shortcut, () -&gt; Msg, scope? : NodeId?) -&gt; Self[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] KeyMap::bind_fn(Self[Msg], Shortcut, () -&gt; Msg, scope? : NodeId?) -&gt; Self[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] KeyMap::match_key(Self[Msg], @spec.Key, @spec.Modifiers, focused_path? : Array[NodeId]) -&gt; Msg?</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] KeyMap::match_key(Self[Msg], @spec.Key, @spec.Modifiers, focused_path? : Array[NodeId]) -&gt; Msg?</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] KeyMap::new() -&gt; Self[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] KeyMap::new() -&gt; Self[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub struct Listener[Msg] {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub struct Listener[Msg] {
   kind : EventKind
   phase : Phase
   handler : (EventCtx, UiEvent) -&gt; Msg?
 }</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Listener::new(EventKind, (EventCtx, UiEvent) -&gt; Msg?, phase? : Phase) -&gt; Self[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Listener::new(EventKind, (EventCtx, UiEvent) -&gt; Msg?, phase? : Phase) -&gt; Self[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub struct Node[Msg] {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub struct Node[Msg] {
   id : NodeId
   kind : WidgetKind
   style : Style
@@ -1106,81 +1118,81 @@
 }</pre>
             <p class="decl-doc">Declarative UI tree node carrying unified style and event listeners.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Node::listen(Self[Msg], EventKind, (EventCtx, UiEvent) -&gt; Msg?, phase? : Phase) -&gt; Self[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::listen(Self[Msg], EventKind, (EventCtx, UiEvent) -&gt; Msg?, phase? : Phase) -&gt; Self[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Node::new(NodeId, WidgetKind, style? : Style, disabled? : Bool, focusable? : Bool, tooltip? : String?, children? : Array[Self[Msg]]) -&gt; Self[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::new(NodeId, WidgetKind, style? : Style, disabled? : Bool, focusable? : Bool, tooltip? : String?, children? : Array[Self[Msg]]) -&gt; Self[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Node::on_blur(Self[Msg], Msg) -&gt; Self[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::on_blur(Self[Msg], Msg) -&gt; Self[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Node::on_capture(Self[Msg], EventKind, (EventCtx, UiEvent) -&gt; Msg?) -&gt; Self[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::on_capture(Self[Msg], EventKind, (EventCtx, UiEvent) -&gt; Msg?) -&gt; Self[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Node::on_change(Self[Msg], (String) -&gt; Msg) -&gt; Self[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::on_change(Self[Msg], (String) -&gt; Msg) -&gt; Self[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Node::on_click(Self[Msg], (EventCtx) -&gt; Msg) -&gt; Self[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::on_click(Self[Msg], (EventCtx) -&gt; Msg) -&gt; Self[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Node::on_click_msg(Self[Msg], Msg) -&gt; Self[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::on_click_msg(Self[Msg], Msg) -&gt; Self[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Node::on_focus(Self[Msg], Msg) -&gt; Self[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::on_focus(Self[Msg], Msg) -&gt; Self[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Node::on_key(Self[Msg], (EventCtx, @spec.Key, @spec.Modifiers) -&gt; Msg?) -&gt; Self[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::on_key(Self[Msg], (EventCtx, @spec.Key, @spec.Modifiers) -&gt; Msg?) -&gt; Self[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Node::on_pointer(Self[Msg], (EventCtx, @spec.PointerKind, Double, Double) -&gt; Msg?) -&gt; Self[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::on_pointer(Self[Msg], (EventCtx, @spec.PointerKind, Double, Double) -&gt; Msg?) -&gt; Self[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Node::on_scroll(Self[Msg], (EventCtx, Double, Double) -&gt; Msg?) -&gt; Self[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::on_scroll(Self[Msg], (EventCtx, Double, Double) -&gt; Msg?) -&gt; Self[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Node::on_select(Self[Msg], (Int32) -&gt; Msg) -&gt; Self[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::on_select(Self[Msg], (Int32) -&gt; Msg) -&gt; Self[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Node::on_slide(Self[Msg], (Double) -&gt; Msg) -&gt; Self[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::on_slide(Self[Msg], (Double) -&gt; Msg) -&gt; Self[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Node::on_submit(Self[Msg], (String) -&gt; Msg) -&gt; Self[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::on_submit(Self[Msg], (String) -&gt; Msg) -&gt; Self[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Node::on_toggle(Self[Msg], (Bool) -&gt; Msg) -&gt; Self[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::on_toggle(Self[Msg], (Bool) -&gt; Msg) -&gt; Self[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Node::to_render(Self[Msg]) -&gt; RenderNode</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::to_render(Self[Msg]) -&gt; RenderNode</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Node::with_disabled(Self[Msg], Bool) -&gt; Self[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::with_disabled(Self[Msg], Bool) -&gt; Self[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Node::with_focusable(Self[Msg], Bool) -&gt; Self[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::with_focusable(Self[Msg], Bool) -&gt; Self[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Node::with_style(Self[Msg], Style) -&gt; Self[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::with_style(Self[Msg], Style) -&gt; Self[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Node::with_tooltip(Self[Msg], String) -&gt; Self[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::with_tooltip(Self[Msg], String) -&gt; Self[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) struct NodeId(String)</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct NodeId(String)</pre>
             <p class="decl-doc">Stable semantic node identifier shared across GUI and TUI trees.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn NodeId::child(Self, String) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn NodeId::child(Self, String) -&gt; Self</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn NodeId::new(String) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn NodeId::new(String) -&gt; Self</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn NodeId::value(Self) -&gt; String</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn NodeId::value(Self) -&gt; String</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) struct Palette {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct Palette {
   bg : @moonrgba.Color
   surface : @moonrgba.Color
   surface_alt : @moonrgba.Color
@@ -1196,34 +1208,34 @@
 }</pre>
             <p class="decl-doc">Unified semantic color palette shared by pixel and cell-grid kernels.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn Palette::dark() -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn Palette::dark() -&gt; Self</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn Palette::light() -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn Palette::light() -&gt; Self</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) enum Phase {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) enum Phase {
   Capture
   Target
   Bubble
 }</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub struct PixelEngine {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub struct PixelEngine {
   line_height : Double
 }</pre>
             <p class="decl-doc">Reference pixel-space layout engine emitting `@spec.SemanticNode` + `@spec.DrawCmd` + `HitBox`es.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn PixelEngine::new(line_height? : Double) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn PixelEngine::new(line_height? : Double) -&gt; Self</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub impl LayoutEngine for PixelEngine</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub impl LayoutEngine for PixelEngine</pre>
             <p class="decl-doc">Layout and rendering kernel contract implemented by pixel (GUI) and cell-grid (TUI) engines.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) struct RenderNode {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct RenderNode {
   id : NodeId
   kind : WidgetKind
   style : Style
@@ -1234,8 +1246,8 @@
 }</pre>
             <p class="decl-doc">Msg-erased render tree passed to object-safe `LayoutEngine` implementations.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub struct Runtime[Model, Msg] {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub struct Runtime[Model, Msg] {
   mut model : Model
   update : (Model, Msg) -&gt; Model
   view : (Model) -&gt; Node[Msg]
@@ -1250,35 +1262,35 @@
 }</pre>
             <p class="decl-doc">Unified TEA runtime binding a `Model`, `update`, `view`, `KeyMap`, `Theme`, and any `LayoutEngine` to `@spec.App`.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Model, Msg] Runtime::focused(Self[Model, Msg]) -&gt; NodeId?</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Model, Msg] Runtime::focused(Self[Model, Msg]) -&gt; NodeId?</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Model, Msg] Runtime::model(Self[Model, Msg]) -&gt; Model</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Model, Msg] Runtime::model(Self[Model, Msg]) -&gt; Model</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Model, Msg] Runtime::new(Model, (Model, Msg) -&gt; Model, (Model) -&gt; Node[Msg], engine~ : &amp;LayoutEngine, keymap? : KeyMap[Msg], theme? : Theme) -&gt; Self[Model, Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Model, Msg] Runtime::new(Model, (Model, Msg) -&gt; Model, (Model) -&gt; Node[Msg], engine~ : &amp;LayoutEngine, keymap? : KeyMap[Msg], theme? : Theme) -&gt; Self[Model, Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Model, Msg] Runtime::set_clock_hour(Self[Model, Msg], Int32) -&gt; Unit</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Model, Msg] Runtime::set_clock_hour(Self[Model, Msg], Int32) -&gt; Unit</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Model, Msg] Runtime::set_theme_mode(Self[Model, Msg], @spec.ThemeMode) -&gt; Unit</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Model, Msg] Runtime::set_theme_mode(Self[Model, Msg], @spec.ThemeMode) -&gt; Unit</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub impl[Model, Msg] @spec.App for Runtime[Model, Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub impl[Model, Msg] @spec.App for Runtime[Model, Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) struct Shortcut {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct Shortcut {
   key : @spec.Key
   mods : @spec.Modifiers
 }</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn Shortcut::new(@spec.Key, mods? : @spec.Modifiers) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn Shortcut::new(@spec.Key, mods? : @spec.Modifiers) -&gt; Self</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) struct Style {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct Style {
   bg : @moonrgba.Color?
   fg : @moonrgba.Color?
   border_color : @moonrgba.Color?
@@ -1294,107 +1306,107 @@
 }</pre>
             <p class="decl-doc">Unified style token interpreted in `px` by pixel engines and in `cell` units by terminal cell-grid engines.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn Style::default() -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn Style::default() -&gt; Self</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn Style::with_align(Self, @spec.Align) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn Style::with_align(Self, @spec.Align) -&gt; Self</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn Style::with_bg(Self, @moonrgba.Color) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn Style::with_bg(Self, @moonrgba.Color) -&gt; Self</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn Style::with_bold(Self, Bool) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn Style::with_bold(Self, Bool) -&gt; Self</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn Style::with_border(Self, BorderStyle, color? : @moonrgba.Color?) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn Style::with_border(Self, BorderStyle, color? : @moonrgba.Color?) -&gt; Self</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn Style::with_fg(Self, @moonrgba.Color) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn Style::with_fg(Self, @moonrgba.Color) -&gt; Self</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn Style::with_gap(Self, Double) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn Style::with_gap(Self, Double) -&gt; Self</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn Style::with_padding(Self, EdgeInsets) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn Style::with_padding(Self, EdgeInsets) -&gt; Self</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn Style::with_radius(Self, Double) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn Style::with_radius(Self, Double) -&gt; Self</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn Style::with_size(Self, width? : Double?, height? : Double?) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn Style::with_size(Self, width? : Double?, height? : Double?) -&gt; Self</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) struct Theme {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct Theme {
   mode : @spec.ThemeMode
   light : Palette
   dark : Palette
 }</pre>
             <p class="decl-doc">Four-state theme configuration (`System` / `Light` / `Dark` / `Scheduled`).</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn Theme::default(mode? : @spec.ThemeMode) -&gt; Self</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn Theme::default(mode? : @spec.ThemeMode) -&gt; Self</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn Theme::resolve(Self, system_dark? : Bool, hour? : Int32) -&gt; Palette</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn Theme::resolve(Self, system_dark? : Bool, hour? : Int32) -&gt; Palette</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub struct Ui[Msg] {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub struct Ui[Msg] {
   id : String
   // private fields
 }</pre>
             <p class="decl-doc">Lightweight immediate-mode builder compiling directly into a unified `Node[Msg]` tree with identical event listeners and styling.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Ui::add(Self[Msg], Node[Msg]) -&gt; Unit</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Ui::add(Self[Msg], Node[Msg]) -&gt; Unit</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Ui::badge(Self[Msg], String, String) -&gt; Unit</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Ui::badge(Self[Msg], String, String) -&gt; Unit</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Ui::button(Self[Msg], String, String, Msg) -&gt; Unit</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Ui::button(Self[Msg], String, String, Msg) -&gt; Unit</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Ui::checkbox(Self[Msg], String, String, Bool, (Bool) -&gt; Msg) -&gt; Unit</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Ui::checkbox(Self[Msg], String, String, Bool, (Bool) -&gt; Msg) -&gt; Unit</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Ui::col(Self[Msg], String, (Self[Msg]) -&gt; Unit) -&gt; Unit</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Ui::col(Self[Msg], String, (Self[Msg]) -&gt; Unit) -&gt; Unit</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Ui::finish(Self[Msg]) -&gt; Node[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Ui::finish(Self[Msg]) -&gt; Node[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Ui::heading(Self[Msg], String, String) -&gt; Unit</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Ui::heading(Self[Msg], String, String) -&gt; Unit</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Ui::input(Self[Msg], String, String, (String) -&gt; Msg, placeholder? : String) -&gt; Unit</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Ui::input(Self[Msg], String, String, (String) -&gt; Msg, placeholder? : String) -&gt; Unit</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Ui::new(id? : String) -&gt; Self[Msg]</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Ui::new(id? : String) -&gt; Self[Msg]</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Ui::panel(Self[Msg], String, String, (Self[Msg]) -&gt; Unit) -&gt; Unit</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Ui::panel(Self[Msg], String, String, (Self[Msg]) -&gt; Unit) -&gt; Unit</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Ui::progress(Self[Msg], String, Double, label? : String) -&gt; Unit</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Ui::progress(Self[Msg], String, Double, label? : String) -&gt; Unit</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Ui::row(Self[Msg], String, (Self[Msg]) -&gt; Unit) -&gt; Unit</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Ui::row(Self[Msg], String, (Self[Msg]) -&gt; Unit) -&gt; Unit</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Ui::separator(Self[Msg], String) -&gt; Unit</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Ui::separator(Self[Msg], String) -&gt; Unit</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Ui::slider(Self[Msg], String, Double, (Double) -&gt; Msg, low? : Double, high? : Double) -&gt; Unit</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Ui::slider(Self[Msg], String, Double, (Double) -&gt; Msg, low? : Double, high? : Double) -&gt; Unit</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Ui::switch_(Self[Msg], String, Bool, (Bool) -&gt; Msg) -&gt; Unit</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Ui::switch_(Self[Msg], String, Bool, (Bool) -&gt; Msg) -&gt; Unit</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn[Msg] Ui::text(Self[Msg], String, String) -&gt; Unit</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Ui::text(Self[Msg], String, String) -&gt; Unit</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) enum UiEvent {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) enum UiEvent {
   Click(NodeId)
   Toggle(id~ : NodeId, checked~ : Bool)
   Change(id~ : NodeId, text~ : String)
@@ -1412,11 +1424,11 @@
 }</pre>
             <p class="decl-doc">Unified high-level + raw UI event payload.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub fn UiEvent::kind(Self) -&gt; EventKind</pre>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn UiEvent::kind(Self) -&gt; EventKind</pre>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(all) enum WidgetKind {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) enum WidgetKind {
   Empty
   Row
   Column
@@ -1451,8 +1463,8 @@
 }</pre>
             <p class="decl-doc">Unified widget/container discriminant shared by GUI and TUI layout engines.</p>
           </div>
-          <div class="decl-entry">
-            <pre class="decl-sig" data-nocheck>pub(open) trait LayoutEngine {
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(open) trait LayoutEngine {
   fn render(Self, RenderNode, @spec.Viewport, Palette, NodeId?, NodeId?) -&gt; (@spec.Frame, Array[HitBox])
 }</pre>
             <p class="decl-doc">Layout and rendering kernel contract implemented by pixel (GUI) and cell-grid (TUI) engines.</p>
@@ -1461,11 +1473,14 @@
       </div>
     </div>
 
-    <footer class="colophon">
-      <span>moonsurf · v0.0.2 · Apache-2.0</span>
-      <div class="colophon-links">
-        <a href="./" data-en="Sanctuary" data-zh="浮雕圣殿">Sanctuary</a>
-        <a href="./guide.html" data-en="Canon Guide" data-zh="规制指南">Canon Guide</a>
+    <footer class="base">
+      <span class="base__mark">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.4 9.9 6.1 14.6 8 9.9 9.9 8 14.6 6.1 9.9 1.4 8 6.1 6.1Z" fill="none" stroke="currentColor" stroke-width="1"/></svg>
+        moonsurf · v0.0.2 · Apache-2.0
+      </span>
+      <div class="base__links">
+        <a href="./" data-en="Apse" data-zh="圣殿">Apse</a>
+        <a href="./guide.html" data-en="Canon" data-zh="规制">Canon</a>
         <a href="https://mooncakes.io/docs/moonbitstack/moonsurf">mooncakes.io</a>
         <a href="https://github.com/moonbitstack/moonsurf">GitHub</a>
       </div>
