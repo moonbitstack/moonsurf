@@ -202,7 +202,7 @@ fn[Model, Msg] Runtime::synthesize_activation(
         return
       }
       match node.kind {
-        Button(_) | Link(_) =>
+        Button(_) | Link(_) | Custom(_) =>
           ignore(self.dispatch_to(tree, target, Click(target)))
         Checkbox(checked~, ..) | Switch(checked~) =>
           ignore(
@@ -456,6 +456,65 @@ pub impl[Model, Msg] @spec.App for Runtime[Model, Msg] with fn step(self, raw) {
                   }
                 None => ()
               }
+            }
+          }
+          None => ()
+        }
+      @spec.ImePreedit(text~, cursor_start~, cursor_end~) =>
+        match self.focus_ring.current() {
+          Some(fid) =>
+            ignore(
+              self.dispatch_to(
+                tree,
+                fid,
+                ImePreedit(text~, cursor_start~, cursor_end~),
+              ),
+            )
+          None => ()
+        }
+      @spec.ImeCommit(s) =>
+        match self.focus_ring.current() {
+          Some(fid) => {
+            let prevented = self.dispatch_to(tree, fid, ImeCommit(s))
+            if !prevented {
+              match find_node(tree, fid) {
+                Some(node) =>
+                  match node.kind {
+                    Input(value~, ..) | TextArea(value~, ..) =>
+                      ignore(
+                        self.dispatch_to(
+                          tree,
+                          fid,
+                          Change(id=fid, text=value + s),
+                        ),
+                      )
+                    _ => ()
+                  }
+                None => ()
+              }
+            }
+          }
+          None => ()
+        }
+      @spec.FileDrop(paths~, x~, y~) =>
+        match hit_test(self.last_boxes, x, y) {
+          Some(hit) =>
+            ignore(self.dispatch_to(tree, hit.id, FileDrop(paths~, x~, y~)))
+          None => ()
+        }
+      @spec.Touch(kind~, x~, y~, mods~, ..) =>
+        match hit_test(self.last_boxes, x, y) {
+          Some(hit) => {
+            let prevented = self.dispatch_to(
+              tree,
+              hit.id,
+              Pointer(kind~, x~, y~, button=Some(@spec.Primary), mods~),
+            )
+            if !prevented && kind == @spec.Down && !hit.disabled {
+              if hit.focusable {
+                self.set_focus(tree, hit.id)
+              }
+              self.synthesize_activation(tree, hit.id)
             }
           }
           None => ()

@@ -52,6 +52,7 @@ fn kind_to_role(kind : WidgetKind) -> @spec.Role {
     Spacer(..) => @spec.Container
     CanvasSlot(_) => @spec.CanvasSlot
     Pass3DSlot(..) => @spec.CanvasSlot
+    Custom(w) => @spec.Role::Custom(w.widget_name())
   }
 }
 
@@ -94,6 +95,7 @@ fn measure_px(node : RenderNode, line_h : Double) -> (Double, Double) {
   let (w, h) = match node.kind {
     Spacer(width~, height~) => (width, height)
     Separator => (120.0, 2.0)
+    Custom(widget) => widget.measure(line_h)
     _ =>
       if node.children.is_empty() {
         (160.0, line_h + pad_y)
@@ -136,6 +138,7 @@ fn layout_px(
   hovered : NodeId?,
   line_h : Double,
   boxes : Array[HitBox],
+  custom_draws : Array[@spec.DrawCmd],
 ) -> @spec.SemanticNode {
   let is_focused = focused == Some(node.id)
   let is_hovered = hovered == Some(node.id)
@@ -145,6 +148,15 @@ fn layout_px(
     focusable: node.focusable,
     disabled: node.disabled,
   })
+  match node.kind {
+    Custom(w) => {
+      for cmd in w.draw_pixel(bounds, palette, is_focused, is_hovered) {
+        custom_draws.push(cmd)
+      }
+      return w.semantic(node.id, bounds, is_focused, node.disabled)
+    }
+    _ => ()
+  }
   let bg = match node.style.bg {
     Some(c) => Some(c)
     None =>
@@ -223,7 +235,9 @@ fn layout_px(
       }
     }
     child_nodes.push(
-      layout_px(child, rect, palette, focused, hovered, line_h, boxes),
+      layout_px(
+        child, rect, palette, focused, hovered, line_h, boxes, custom_draws,
+      ),
     )
   }
   let (label, value, checked) = node_text(node.kind)
@@ -251,6 +265,7 @@ pub impl LayoutEngine for PixelEngine with fn render(
   hovered,
 ) {
   let boxes : Array[HitBox] = []
+  let custom_draws : Array[@spec.DrawCmd] = []
   let bounds = rect_xywh(0.0, 0.0, viewport.width, viewport.height)
   let sem = layout_px(
     root,
@@ -260,8 +275,12 @@ pub impl LayoutEngine for PixelEngine with fn render(
     hovered,
     self.line_height,
     boxes,
+    custom_draws,
   )
   let draw = @lower.semantic_to_draw([sem])
+  for cmd in custom_draws {
+    draw.push(cmd)
+  }
   let frame = @spec.Frame::new(
     viewport,
     background=palette.bg,
@@ -436,6 +455,8 @@ fn render_cells(
       for cx in ix..<(ix + iw) {
         grid.put_str(cx, iy, "─", style=border_style)
       }
+    Custom(w) =>
+      w.draw_cells(grid, ix, iy, iw, ih, palette, is_focused, is_hovered)
     _ => ()
   }
 

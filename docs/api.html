@@ -61,20 +61,20 @@
       </svg>
       <p class="eyebrow" data-en="Lexicon · every public name" data-zh="典籍 · 全量公开名称">Lexicon · every public name</p>
       <h1 class="poem" data-en="The whole interface, carved in one place." data-zh="全部接口，铭刻于一处。">The whole interface, carved in one place.</h1>
-      <p class="lede" data-en="Generated from pkg.generated.mbti and the doc comments in the source: 8 packages, 288 declarations, version 0.0.2." data-zh="由 pkg.generated.mbti 与源码文档注释生成：共 8 个子包、288 项声明，版本 0.0.2。">Generated from pkg.generated.mbti and the doc comments in the source: 8 packages, 288 declarations, version 0.0.2.</p>
+      <p class="lede" data-en="Generated from pkg.generated.mbti and the doc comments in the source: 8 packages, 302 declarations, version 0.0.3." data-zh="由 pkg.generated.mbti 与源码文档注释生成：共 8 个子包、302 项声明，版本 0.0.3。">Generated from pkg.generated.mbti and the doc comments in the source: 8 packages, 302 declarations, version 0.0.3.</p>
     </section>
 
     <div class="canon">
       <aside class="toc" aria-label="Packages">
         <h4 data-en="Packages" data-zh="子包">Packages</h4>
         <a href="#pkg-lower">moonsurf/lower<small>4</small></a>
-        <a href="#pkg-root">moonsurf<small>57</small></a>
+        <a href="#pkg-root">moonsurf<small>60</small></a>
         <a href="#pkg-record">moonsurf/record<small>7</small></a>
-        <a href="#pkg-spec">moonsurf/spec<small>54</small></a>
+        <a href="#pkg-spec">moonsurf/spec<small>58</small></a>
         <a href="#pkg-store">moonsurf/store<small>13</small></a>
         <a href="#pkg-svg">moonsurf/svg<small>4</small></a>
         <a href="#pkg-tty">moonsurf/tty<small>8</small></a>
-        <a href="#pkg-ui">moonsurf/ui<small>141</small></a>
+        <a href="#pkg-ui">moonsurf/ui<small>148</small></a>
         <button class="toc__all" id="expand-all" type="button" data-en="Expand all packages" data-zh="展开全部子包">Expand all packages</button>
       </aside>
       <div>
@@ -99,7 +99,7 @@
           </div>
         </details>
         <details class="ashlar" id="pkg-root">
-          <summary class="ashlar__cartouche"><h2>moonbitstack/moonsurf</h2><span class="ashlar__count">57 items</span></summary>
+          <summary class="ashlar__cartouche"><h2>moonbitstack/moonsurf</h2><span class="ashlar__count">60 items</span></summary>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub fn[A : @spec.App, B : @spec.Backend] run_once(A, B, events? : Array[@spec.Event], now? : Double, dt? : Double) -&gt; @spec.Frame raise @spec.Refused</pre>
             <p class="decl-doc">Drive one synchronous frame from `app` onto `backend`.</p>
@@ -154,6 +154,9 @@
           </div>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub using @ui {type HitBox}</pre>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type HostCmd}</pre>
           </div>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub using @spec {type Key}</pre>
@@ -231,6 +234,9 @@
             <pre class="decl__sig scroller" data-nocheck>pub using @ui {type Style}</pre>
           </div>
           <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type SurfaceHandle}</pre>
+          </div>
+          <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub using @svg {type SvgBackend}</pre>
           </div>
           <div class="decl">
@@ -272,6 +278,9 @@
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub using @store {trait Storage}</pre>
           </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @ui {trait Widget}</pre>
+          </div>
         </details>
         <details class="ashlar" id="pkg-record">
           <summary class="ashlar__cartouche"><h2>moonbitstack/moonsurf/record</h2><span class="ashlar__count">7 items</span></summary>
@@ -307,7 +316,7 @@
           </div>
         </details>
         <details class="ashlar" id="pkg-spec">
-          <summary class="ashlar__cartouche"><h2>moonbitstack/moonsurf/spec</h2><span class="ashlar__count">54 items</span></summary>
+          <summary class="ashlar__cartouche"><h2>moonbitstack/moonsurf/spec</h2><span class="ashlar__count">58 items</span></summary>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub(all) suberror Refused {
   Unsupported(String)
@@ -442,6 +451,10 @@
   KeyUp(key~ : Key, mods~ : Modifiers)
   Text(String)
   Pointer(kind~ : PointerKind, x~ : Double, y~ : Double, button~ : PointerButton?, mods~ : Modifiers)
+  Touch(id~ : Int32, kind~ : PointerKind, x~ : Double, y~ : Double, pressure~ : Double, mods~ : Modifiers)
+  ImePreedit(text~ : String, cursor_start~ : Int32, cursor_end~ : Int32)
+  ImeCommit(String)
+  FileDrop(paths~ : Array[String], x~ : Double, y~ : Double)
   Wheel(dx~ : Double, dy~ : Double, x~ : Double, y~ : Double, mods~ : Modifiers)
   Resize(Viewport)
   Focus(Bool)
@@ -472,12 +485,26 @@
   draw : Array[DrawCmd]
   cells : CellGrid?
   passes_3d : Array[Pass3D]
+  ime_cursor_rect : @moonmath.Rect?
+  host_cmds : Array[HostCmd]
 }</pre>
             <p class="decl-doc">Three-tier display frame produced by any moonsurf App.</p>
           </div>
           <div class="decl">
-            <pre class="decl__sig scroller" data-nocheck>pub fn Frame::new(Viewport, background? : @moonrgba.Color, cursor? : Cursor, title? : String?, semantic? : Array[SemanticNode], draw? : Array[DrawCmd], cells? : CellGrid?, passes_3d? : Array[Pass3D]) -&gt; Self</pre>
+            <pre class="decl__sig scroller" data-nocheck>pub fn Frame::new(Viewport, background? : @moonrgba.Color, cursor? : Cursor, title? : String?, semantic? : Array[SemanticNode], draw? : Array[DrawCmd], cells? : CellGrid?, passes_3d? : Array[Pass3D], ime_cursor_rect? : @moonmath.Rect?, host_cmds? : Array[HostCmd]) -&gt; Self</pre>
             <p class="decl-doc">Construct an empty Frame.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) enum HostCmd {
+  CopyText(String)
+  OpenUrl(String)
+  SetTitle(String)
+  SetCursor(Cursor)
+  Announce(String)
+  RequestRedraw
+  CloseWindow
+}</pre>
+            <p class="decl-doc">Declarative host side-effect commands emitted in a `Frame` for the window or browser host to execute after presenting.</p>
           </div>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub(all) enum Key {
@@ -670,6 +697,24 @@
             <pre class="decl__sig scroller" data-nocheck>pub impl Eq for Stroke</pre>
           </div>
           <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) enum SurfaceHandle {
+  Win32(hinstance~ : UInt64, hwnd~ : UInt64)
+  AppKit(ns_view~ : UInt64)
+  X11(display~ : UInt64, window~ : UInt64)
+  Wayland(display~ : UInt64, surface~ : UInt64)
+  WebCanvas(selector~ : String)
+  Headless
+}</pre>
+            <p class="decl-doc">Zero-FFI cross-platform window/canvas surface descriptor bridging native desktop hosts (`moonapp` Win32/AppKit/X11/Wayland) and browser canvases (`moonpane`) to `moonwgpu`/`moongfx` swapchains without introducing windowing dependencies into GPU packages or GPU dependencies into windowing.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn SurfaceHandle::is_native_desktop(Self) -&gt; Bool</pre>
+            <p class="decl-doc">Whether this surface handle targets a native desktop windowing backend.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub impl Show for SurfaceHandle</pre>
+          </div>
+          <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub(all) enum ThemeMode {
   System
   Light
@@ -857,7 +902,7 @@
           </div>
         </details>
         <details class="ashlar" id="pkg-ui">
-          <summary class="ashlar__cartouche"><h2>moonbitstack/moonsurf/ui</h2><span class="ashlar__count">141 items</span></summary>
+          <summary class="ashlar__cartouche"><h2>moonbitstack/moonsurf/ui</h2><span class="ashlar__count">148 items</span></summary>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] badge(String, String, style? : Style) -&gt; Node[Msg]</pre>
           </div>
@@ -875,6 +920,10 @@
           </div>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] color_picker(String, String, style? : Style) -&gt; Node[Msg]</pre>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] custom(String, &amp;Widget, style? : Style, focusable? : Bool) -&gt; Node[Msg]</pre>
+            <p class="decl-doc">Embed an open third-party `Widget` implementation into the unified UI tree.</p>
           </div>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] dispatch_path(Array[(NodeId, Array[Listener[Msg]])], UiEvent) -&gt; DispatchResult[Msg]</pre>
@@ -1040,6 +1089,9 @@
   Focus
   Blur
   Hover
+  ImePreedit
+  ImeCommit
+  FileDrop
 }</pre>
           </div>
           <div class="decl">
@@ -1141,7 +1193,16 @@
             <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::on_click_msg(Self[Msg], Msg) -&gt; Self[Msg]</pre>
           </div>
           <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::on_file_drop(Self[Msg], (EventCtx, Array[String], Double, Double) -&gt; Msg?) -&gt; Self[Msg]</pre>
+          </div>
+          <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::on_focus(Self[Msg], Msg) -&gt; Self[Msg]</pre>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::on_ime_commit(Self[Msg], (EventCtx, String) -&gt; Msg?) -&gt; Self[Msg]</pre>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::on_ime_preedit(Self[Msg], (EventCtx, String, Int32, Int32) -&gt; Msg?) -&gt; Self[Msg]</pre>
           </div>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::on_key(Self[Msg], (EventCtx, @spec.Key, @spec.Modifiers) -&gt; Msg?) -&gt; Self[Msg]</pre>
@@ -1374,6 +1435,9 @@
             <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Ui::col(Self[Msg], String, (Self[Msg]) -&gt; Unit) -&gt; Unit</pre>
           </div>
           <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Ui::custom(Self[Msg], String, &amp;Widget, style? : Style, focusable? : Bool) -&gt; Unit</pre>
+          </div>
+          <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Ui::finish(Self[Msg]) -&gt; Node[Msg]</pre>
           </div>
           <div class="decl">
@@ -1422,6 +1486,9 @@
   Focus(NodeId)
   Blur(NodeId)
   Hover(id~ : NodeId, entered~ : Bool)
+  ImePreedit(text~ : String, cursor_start~ : Int32, cursor_end~ : Int32)
+  ImeCommit(String)
+  FileDrop(paths~ : Array[String], x~ : Double, y~ : Double)
 }</pre>
             <p class="decl-doc">Unified high-level + raw UI event payload.</p>
           </div>
@@ -1461,14 +1528,28 @@
   Spacer(width~ : Double, height~ : Double)
   CanvasSlot(id~ : String)
   Pass3DSlot(id~ : String, scene_tag~ : String)
+  Custom(&amp;Widget)
 }</pre>
             <p class="decl-doc">Unified widget/container discriminant shared by GUI and TUI layout engines.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub impl Eq for WidgetKind</pre>
           </div>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub(open) trait LayoutEngine {
   fn render(Self, RenderNode, @spec.Viewport, Palette, NodeId?, NodeId?) -&gt; (@spec.Frame, Array[HitBox])
 }</pre>
             <p class="decl-doc">Layout and rendering kernel contract implemented by pixel (GUI) and cell-grid (TUI) engines.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(open) trait Widget {
+  fn widget_name(Self) -&gt; String
+  fn measure(Self, Double) -&gt; (Double, Double)
+  fn draw_pixel(Self, @moonmath.Rect, Palette, Bool, Bool) -&gt; Array[@spec.DrawCmd]
+  fn draw_cells(Self, @spec.CellGrid, Int32, Int32, Int32, Int32, Palette, Bool, Bool) -&gt; Unit
+  fn semantic(Self, NodeId, @moonmath.Rect, Bool, Bool) -&gt; @spec.SemanticNode
+}</pre>
+            <p class="decl-doc">Open third-party custom widget contract supporting dual-mode rendering across pixel/GPU backends (`draw_pixel`), terminal cell-grid backends (`draw_cells`), and semantic DOM/accessibility backends (`semantic`).</p>
           </div>
         </details>
       </div>
@@ -1477,7 +1558,7 @@
     <footer class="base">
       <span class="base__mark">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.4 9.9 6.1 14.6 8 9.9 9.9 8 14.6 6.1 9.9 1.4 8 6.1 6.1Z" fill="none" stroke="currentColor" stroke-width="1"/></svg>
-        moonsurf · v0.0.2 · Apache-2.0
+        moonsurf · v0.0.3 · Apache-2.0
       </span>
       <div class="base__links">
         <a href="./" data-en="Apse" data-zh="圣殿">Apse</a>

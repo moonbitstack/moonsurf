@@ -103,6 +103,10 @@ pub(all) enum Event {
   KeyUp(key~ : Key, mods~ : Modifiers)
   Text(String)
   Pointer(kind~ : PointerKind, x~ : Double, y~ : Double, button~ : PointerButton?, mods~ : Modifiers)
+  Touch(id~ : Int32, kind~ : PointerKind, x~ : Double, y~ : Double, pressure~ : Double, mods~ : Modifiers)
+  ImePreedit(text~ : String, cursor_start~ : Int32, cursor_end~ : Int32)
+  ImeCommit(String)
+  FileDrop(paths~ : Array[String], x~ : Double, y~ : Double)
   Wheel(dx~ : Double, dy~ : Double, x~ : Double, y~ : Double, mods~ : Modifiers)
   Resize(Viewport)
   Focus(Bool)
@@ -129,8 +133,21 @@ pub(all) struct Frame {
   draw : Array[DrawCmd]
   cells : CellGrid?
   passes_3d : Array[Pass3D]
+  ime_cursor_rect : @moonmath.Rect?
+  host_cmds : Array[HostCmd]
 }
-pub fn Frame::new(Viewport, background? : @moonrgba.Color, cursor? : Cursor, title? : String?, semantic? : Array[SemanticNode], draw? : Array[DrawCmd], cells? : CellGrid?, passes_3d? : Array[Pass3D]) -> Self
+pub fn Frame::new(Viewport, background? : @moonrgba.Color, cursor? : Cursor, title? : String?, semantic? : Array[SemanticNode], draw? : Array[DrawCmd], cells? : CellGrid?, passes_3d? : Array[Pass3D], ime_cursor_rect? : @moonmath.Rect?, host_cmds? : Array[HostCmd]) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum HostCmd {
+  CopyText(String)
+  OpenUrl(String)
+  SetTitle(String)
+  SetCursor(Cursor)
+  Announce(String)
+  RequestRedraw
+  CloseWindow
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Key {
@@ -282,6 +299,20 @@ pub(all) struct Stroke {
 }
 pub fn Stroke::new(@moonrgba.Color, width? : Double, cap? : String, join? : String) -> Self
 pub impl Eq for Stroke
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SurfaceHandle {
+  Win32(hinstance~ : UInt64, hwnd~ : UInt64)
+  AppKit(ns_view~ : UInt64)
+  X11(display~ : UInt64, window~ : UInt64)
+  Wayland(display~ : UInt64, surface~ : UInt64)
+  WebCanvas(selector~ : String)
+  Headless
+}
+pub fn SurfaceHandle::is_native_desktop(Self) -> Bool
+pub fn SurfaceHandle::output(Self, &Logger) -> Unit
+pub fn SurfaceHandle::to_string(Self) -> String
+pub impl Show for SurfaceHandle
 
 #derive(Eq, @debug.Debug)
 pub(all) enum ThemeMode {

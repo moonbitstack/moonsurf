@@ -19,6 +19,8 @@ pub(all) struct Frame {
   draw : Array[DrawCmd]
   cells : CellGrid?
   passes_3d : Array[Pass3D]
+  ime_cursor_rect : @moonmath.Rect?
+  host_cmds : Array[HostCmd]
 }
 
 ///|
@@ -32,8 +34,21 @@ pub fn Frame::new(
   draw~ : Array[DrawCmd] = [],
   cells~ : CellGrid? = None,
   passes_3d~ : Array[Pass3D] = [],
+  ime_cursor_rect~ : @moonmath.Rect? = None,
+  host_cmds~ : Array[HostCmd] = [],
 ) -> Frame {
-  { viewport, background, cursor, title, semantic, draw, cells, passes_3d, }
+  {
+    viewport,
+    background,
+    cursor,
+    title,
+    semantic,
+    draw,
+    cells,
+    passes_3d,
+    ime_cursor_rect,
+    host_cmds,
+  }
 }
 
 ///|

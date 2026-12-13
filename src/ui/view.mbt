@@ -1,6 +1,5 @@
 ///|
 /// Unified widget/container discriminant shared by GUI and TUI layout engines.
-#derive(Eq, Debug)
 pub(all) enum WidgetKind {
   Empty
   Row
@@ -37,6 +36,63 @@ pub(all) enum WidgetKind {
   Spacer(width~ : Double, height~ : Double)
   CanvasSlot(id~ : String)
   Pass3DSlot(id~ : String, scene_tag~ : String)
+  Custom(&Widget)
+}
+
+///|
+pub impl Eq for WidgetKind with fn equal(self, other) {
+  match (self, other) {
+    (Empty, Empty)
+    | (Row, Row)
+    | (Column, Column)
+    | (Scroll, Scroll)
+    | (Separator, Separator) => true
+    (Grid(columns=a), Grid(columns=b)) => a == b
+    (Panel(title=a), Panel(title=b)) => a == b
+    (Tabs(labels=la, active=aa), Tabs(labels=lb, active=ab)) =>
+      la == lb && aa == ab
+    (Modal(title=ta, open=oa), Modal(title=tb, open=ob)) => ta == tb && oa == ob
+    (Split(vertical=va, ratio=ra), Split(vertical=vb, ratio=rb)) =>
+      va == vb && ra == rb
+    (Text(a), Text(b)) => a == b
+    (Heading(level=la, text=ta), Heading(level=lb, text=tb)) =>
+      la == lb && ta == tb
+    (Button(a), Button(b)) => a == b
+    (Input(value=va, placeholder=pa), Input(value=vb, placeholder=pb)) =>
+      va == vb && pa == pb
+    (TextArea(value=va, rows=ra), TextArea(value=vb, rows=rb)) =>
+      va == vb && ra == rb
+    (Checkbox(label=la, checked=ca), Checkbox(label=lb, checked=cb)) =>
+      la == lb && ca == cb
+    (Radio(label=la, selected=sa), Radio(label=lb, selected=sb)) =>
+      la == lb && sa == sb
+    (Switch(checked=a), Switch(checked=b)) => a == b
+    (Slider(value=va, low=la, high=ha), Slider(value=vb, low=lb, high=hb)) =>
+      va == vb && la == lb && ha == hb
+    (Select(items=ia, selected=sa), Select(items=ib, selected=sb)) =>
+      ia == ib && sa == sb
+    (List(items=ia, selected=sa), List(items=ib, selected=sb)) =>
+      ia == ib && sa == sb
+    (
+      Table(headers=ha, rows=ra, selected=sa),
+      Table(headers=hb, rows=rb, selected=sb),
+    ) => ha == hb && ra == rb && sa == sb
+    (Progress(fraction=fa, label=la), Progress(fraction=fb, label=lb)) =>
+      fa == fb && la == lb
+    (Spinner(phase=pa, label=la), Spinner(phase=pb, label=lb)) =>
+      pa == pb && la == lb
+    (Badge(a), Badge(b)) => a == b
+    (Link(label=la, href=ha), Link(label=lb, href=hb)) => la == lb && ha == hb
+    (Image(id=a), Image(id=b)) => a == b
+    (ColorPicker(color=a), ColorPicker(color=b)) => a == b
+    (Spacer(width=wa, height=ha), Spacer(width=wb, height=hb)) =>
+      wa == wb && ha == hb
+    (CanvasSlot(id=a), CanvasSlot(id=b)) => a == b
+    (Pass3DSlot(id=ia, scene_tag=sa), Pass3DSlot(id=ib, scene_tag=sb)) =>
+      ia == ib && sa == sb
+    (Custom(a), Custom(b)) => a.widget_name() == b.widget_name()
+    _ => false
+  }
 }
 
 ///|
@@ -250,6 +306,46 @@ pub fn[Msg] Node::on_focus(self : Node[Msg], msg : Msg) -> Node[Msg] {
 ///|
 pub fn[Msg] Node::on_blur(self : Node[Msg], msg : Msg) -> Node[Msg] {
   self.listen(Blur, fn(_ctx, _ev) { Some(msg) })
+}
+
+///|
+pub fn[Msg] Node::on_ime_preedit(
+  self : Node[Msg],
+  handler : (EventCtx, String, Int32, Int32) -> Msg?,
+) -> Node[Msg] {
+  self.listen(ImePreedit, fn(ctx, ev) {
+    match ev {
+      ImePreedit(text~, cursor_start~, cursor_end~) =>
+        handler(ctx, text, cursor_start, cursor_end)
+      _ => None
+    }
+  })
+}
+
+///|
+pub fn[Msg] Node::on_ime_commit(
+  self : Node[Msg],
+  handler : (EventCtx, String) -> Msg?,
+) -> Node[Msg] {
+  self.listen(ImeCommit, fn(ctx, ev) {
+    match ev {
+      ImeCommit(text) => handler(ctx, text)
+      _ => None
+    }
+  })
+}
+
+///|
+pub fn[Msg] Node::on_file_drop(
+  self : Node[Msg],
+  handler : (EventCtx, Array[String], Double, Double) -> Msg?,
+) -> Node[Msg] {
+  self.listen(FileDrop, fn(ctx, ev) {
+    match ev {
+      FileDrop(paths~, x~, y~) => handler(ctx, paths, x, y)
+      _ => None
+    }
+  })
 }
 
 ///|
@@ -569,4 +665,15 @@ pub fn[Msg] slot3d(
   style~ : Style = Style::default(),
 ) -> Node[Msg] {
   Node::new(NodeId::new(id), Pass3DSlot(id~, scene_tag~), style~)
+}
+
+///|
+/// Embed an open third-party `Widget` implementation into the unified UI tree.
+pub fn[Msg] custom(
+  id : String,
+  widget : &Widget,
+  style~ : Style = Style::default(),
+  focusable~ : Bool = false,
+) -> Node[Msg] {
+  Node::new(NodeId::new(id), Custom(widget), style~, focusable~)
 }

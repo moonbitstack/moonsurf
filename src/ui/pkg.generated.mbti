@@ -21,6 +21,8 @@ pub fn[Msg] col(String, Array[Node[Msg]], style? : Style) -> Node[Msg]
 
 pub fn[Msg] color_picker(String, String, style? : Style) -> Node[Msg]
 
+pub fn[Msg] custom(String, &Widget, style? : Style, focusable? : Bool) -> Node[Msg]
+
 pub fn[Msg] dispatch_path(Array[(NodeId, Array[Listener[Msg]])], UiEvent) -> DispatchResult[Msg]
 
 pub fn[Msg] empty(String) -> Node[Msg]
@@ -135,6 +137,9 @@ pub(all) enum EventKind {
   Focus
   Blur
   Hover
+  ImePreedit
+  ImeCommit
+  FileDrop
 }
 
 pub struct FocusRing {
@@ -188,7 +193,10 @@ pub fn[Msg] Node::on_capture(Self[Msg], EventKind, (EventCtx, UiEvent) -> Msg?) 
 pub fn[Msg] Node::on_change(Self[Msg], (String) -> Msg) -> Self[Msg]
 pub fn[Msg] Node::on_click(Self[Msg], (EventCtx) -> Msg) -> Self[Msg]
 pub fn[Msg] Node::on_click_msg(Self[Msg], Msg) -> Self[Msg]
+pub fn[Msg] Node::on_file_drop(Self[Msg], (EventCtx, Array[String], Double, Double) -> Msg?) -> Self[Msg]
 pub fn[Msg] Node::on_focus(Self[Msg], Msg) -> Self[Msg]
+pub fn[Msg] Node::on_ime_commit(Self[Msg], (EventCtx, String) -> Msg?) -> Self[Msg]
+pub fn[Msg] Node::on_ime_preedit(Self[Msg], (EventCtx, String, Int32, Int32) -> Msg?) -> Self[Msg]
 pub fn[Msg] Node::on_key(Self[Msg], (EventCtx, @spec.Key, @spec.Modifiers) -> Msg?) -> Self[Msg]
 pub fn[Msg] Node::on_pointer(Self[Msg], (EventCtx, @spec.PointerKind, Double, Double) -> Msg?) -> Self[Msg]
 pub fn[Msg] Node::on_scroll(Self[Msg], (EventCtx, Double, Double) -> Msg?) -> Self[Msg]
@@ -317,6 +325,7 @@ pub fn[Msg] Ui::badge(Self[Msg], String, String) -> Unit
 pub fn[Msg] Ui::button(Self[Msg], String, String, Msg) -> Unit
 pub fn[Msg] Ui::checkbox(Self[Msg], String, String, Bool, (Bool) -> Msg) -> Unit
 pub fn[Msg] Ui::col(Self[Msg], String, (Self[Msg]) -> Unit) -> Unit
+pub fn[Msg] Ui::custom(Self[Msg], String, &Widget, style? : Style, focusable? : Bool) -> Unit
 pub fn[Msg] Ui::finish(Self[Msg]) -> Node[Msg]
 pub fn[Msg] Ui::heading(Self[Msg], String, String) -> Unit
 pub fn[Msg] Ui::input(Self[Msg], String, String, (String) -> Msg, placeholder? : String) -> Unit
@@ -345,10 +354,12 @@ pub(all) enum UiEvent {
   Focus(NodeId)
   Blur(NodeId)
   Hover(id~ : NodeId, entered~ : Bool)
+  ImePreedit(text~ : String, cursor_start~ : Int32, cursor_end~ : Int32)
+  ImeCommit(String)
+  FileDrop(paths~ : Array[String], x~ : Double, y~ : Double)
 }
 pub fn UiEvent::kind(Self) -> EventKind
 
-#derive(Eq, @debug.Debug)
 pub(all) enum WidgetKind {
   Empty
   Row
@@ -381,11 +392,21 @@ pub(all) enum WidgetKind {
   Spacer(width~ : Double, height~ : Double)
   CanvasSlot(id~ : String)
   Pass3DSlot(id~ : String, scene_tag~ : String)
+  Custom(&Widget)
 }
+pub impl Eq for WidgetKind
 
 // Type aliases
 
 // Traits
 pub(open) trait LayoutEngine {
   fn render(Self, RenderNode, @spec.Viewport, Palette, NodeId?, NodeId?) -> (@spec.Frame, Array[HitBox])
+}
+
+pub(open) trait Widget {
+  fn widget_name(Self) -> String
+  fn measure(Self, Double) -> (Double, Double)
+  fn draw_pixel(Self, @moonmath.Rect, Palette, Bool, Bool) -> Array[@spec.DrawCmd]
+  fn draw_cells(Self, @spec.CellGrid, Int32, Int32, Int32, Int32, Palette, Bool, Bool) -> Unit
+  fn semantic(Self, NodeId, @moonmath.Rect, Bool, Bool) -> @spec.SemanticNode
 }

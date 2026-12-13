@@ -52,6 +52,8 @@ pub using @spec {type Frame}
 
 pub using @ui {type HitBox}
 
+pub using @spec {type HostCmd}
+
 pub using @spec {type Key}
 
 pub using @ui {type KeyMap}
@@ -102,6 +104,8 @@ pub using @spec {type Stroke}
 
 pub using @ui {type Style}
 
+pub using @spec {type SurfaceHandle}
+
 pub using @svg {type SvgBackend}
 
 pub using @ui {type Theme}
@@ -129,5 +133,7 @@ pub using @spec {trait Backend}
 pub using @ui {trait LayoutEngine}
 
 pub using @store {trait Storage}
+
+pub using @ui {trait Widget}
 
 // Traits

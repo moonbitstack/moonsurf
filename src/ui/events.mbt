@@ -23,6 +23,9 @@ pub(all) enum EventKind {
   Focus
   Blur
   Hover
+  ImePreedit
+  ImeCommit
+  FileDrop
 }
 
 ///|
@@ -88,6 +91,9 @@ pub(all) enum UiEvent {
   Focus(NodeId)
   Blur(NodeId)
   Hover(id~ : NodeId, entered~ : Bool)
+  ImePreedit(text~ : String, cursor_start~ : Int32, cursor_end~ : Int32)
+  ImeCommit(String)
+  FileDrop(paths~ : Array[String], x~ : Double, y~ : Double)
 }
 
 ///|
@@ -107,6 +113,9 @@ pub fn UiEvent::kind(self : UiEvent) -> EventKind {
     Focus(_) => Focus
     Blur(_) => Blur
     Hover(..) => Hover
+    ImePreedit(..) => ImePreedit
+    ImeCommit(_) => ImeCommit
+    FileDrop(..) => FileDrop
   }
 }
 

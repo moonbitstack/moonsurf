@@ -96,7 +96,38 @@ pub fn snapshot(frame : @spec.Frame) -> String {
       "\n",
     )
   }
+  match frame.ime_cursor_rect {
+    Some(r) =>
+      buf.write_string(
+        "ime_rect " +
+        q64(r.origin.x.to_double()) +
+        "," +
+        q64(r.origin.y.to_double()) +
+        "," +
+        q64(r.size.x.to_double()) +
+        "," +
+        q64(r.size.y.to_double()) +
+        "\n",
+      )
+    None => ()
+  }
+  for cmd in frame.host_cmds {
+    buf.write_string("host_cmd " + host_cmd_str(cmd) + "\n")
+  }
   buf.to_string()
+}
+
+///|
+fn host_cmd_str(cmd : @spec.HostCmd) -> String {
+  match cmd {
+    CopyText(s) => "copy(\"" + s + "\")"
+    OpenUrl(u) => "open(\"" + u + "\")"
+    SetTitle(t) => "title(\"" + t + "\")"
+    SetCursor(_) => "cursor"
+    Announce(s) => "announce(\"" + s + "\")"
+    RequestRedraw => "redraw"
+    CloseWindow => "close"
+  }
 }
 
 ///|

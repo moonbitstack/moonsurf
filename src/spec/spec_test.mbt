@@ -19,4 +19,22 @@ test "frame and viewport defaults" {
   assert_eq(f.title, Some("demo"))
   assert_eq(f.semantic.length(), 0)
   assert_eq(f.draw.length(), 0)
+  assert_true(f.ime_cursor_rect is None)
+  assert_eq(f.host_cmds.length(), 0)
+}
+
+///|
+test "SurfaceHandle covers four native desktop platforms plus web and headless" {
+  let native_handles : Array[@spec.SurfaceHandle] = [
+    @spec.Win32(hinstance=1UL, hwnd=2UL),
+    @spec.AppKit(ns_view=3UL),
+    @spec.X11(display=4UL, window=5UL),
+    @spec.Wayland(display=6UL, surface=7UL),
+  ]
+  for h in native_handles {
+    assert_true(h.is_native_desktop())
+    assert_true(!h.to_string().is_empty())
+  }
+  assert_false(@spec.WebCanvas(selector="#app").is_native_desktop())
+  assert_false(@spec.Headless.is_native_desktop())
 }

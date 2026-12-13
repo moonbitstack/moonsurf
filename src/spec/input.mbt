@@ -83,6 +83,17 @@ pub(all) enum Event {
     button~ : PointerButton?,
     mods~ : Modifiers,
   )
+  Touch(
+    id~ : Int32,
+    kind~ : PointerKind,
+    x~ : Double,
+    y~ : Double,
+    pressure~ : Double,
+    mods~ : Modifiers,
+  )
+  ImePreedit(text~ : String, cursor_start~ : Int32, cursor_end~ : Int32)
+  ImeCommit(String)
+  FileDrop(paths~ : Array[String], x~ : Double, y~ : Double)
   Wheel(dx~ : Double, dy~ : Double, x~ : Double, y~ : Double, mods~ : Modifiers)
   Resize(Viewport)
   Focus(Bool)

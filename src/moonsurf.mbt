@@ -24,6 +24,8 @@ pub using @spec {
   type SemStyle,
   type SemanticNode,
   type Pass3D,
+  type SurfaceHandle,
+  type HostCmd,
   type Frame,
   type Refused,
   trait App,
@@ -70,6 +72,7 @@ pub using @ui {
   type PixelEngine,
   type CellEngine,
   type Ui,
+  trait Widget,
   trait LayoutEngine,
 }
 

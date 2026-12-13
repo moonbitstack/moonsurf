@@ -135,6 +135,17 @@ pub fn[Msg] Ui::panel(
 }
 
 ///|
+pub fn[Msg] Ui::custom(
+  self : Ui[Msg],
+  id : String,
+  widget : &Widget,
+  style~ : Style = Style::default(),
+  focusable~ : Bool = false,
+) -> Unit {
+  self.children.push(custom(id, widget, style~, focusable~))
+}
+
+///|
 pub fn[Msg] Ui::finish(self : Ui[Msg]) -> Node[Msg] {
   col(self.id, self.children)
 }

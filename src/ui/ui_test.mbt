@@ -188,3 +188,163 @@ test "immediate Ui builder compiles into unified Node tree" {
   assert_eq(tree.children.length(), 1)
   assert_eq(tree.children[0].children.length(), 2)
 }
+
+///|
+priv struct GaugeWidget {
+  value : Double
+}
+
+///|
+impl @ui.Widget for GaugeWidget with fn widget_name(_self) {
+  "gauge"
+}
+
+///|
+impl @ui.Widget for GaugeWidget with fn measure(_self, _line_height) {
+  (120.0, 24.0)
+}
+
+///|
+impl @ui.Widget for GaugeWidget with fn draw_pixel(
+  self,
+  bounds,
+  palette,
+  _focused,
+  _hovered,
+) {
+  [
+    @spec.DrawCmd::Rect(
+      rect=bounds,
+      radius=4.0,
+      fill=Some(@spec.Fill::Solid(palette.accent)),
+      stroke=None,
+    ),
+    @spec.DrawCmd::TextRun(
+      x=bounds.origin.x.to_double() + 4.0,
+      y=bounds.origin.y.to_double() + 16.0,
+      text="G:\{self.value}",
+      size=12.0,
+      font="sans",
+      color=palette.accent_fg,
+      align=@spec.Start,
+    ),
+  ]
+}
+
+///|
+impl @ui.Widget for GaugeWidget with fn draw_cells(
+  self,
+  grid,
+  x,
+  y,
+  w,
+  h,
+  palette,
+  _focused,
+  _hovered,
+) {
+  if w > 0 && h > 0 {
+    grid.put_str(
+      x,
+      y,
+      "[G:\{self.value}]",
+      style=@spec.CellStyle::new(fg=Some(palette.accent), bg=Some(palette.bg)),
+    )
+  }
+}
+
+///|
+impl @ui.Widget for GaugeWidget with fn semantic(
+  self,
+  id,
+  bounds,
+  focused,
+  disabled,
+) {
+  @spec.SemanticNode::new(
+    id.value(),
+    @spec.Role::Custom("gauge"),
+    bounds,
+    label="gauge",
+    value="\{self.value}",
+    focused~,
+    disabled~,
+  )
+}
+
+///|
+test "open Widget seam renders across PixelEngine and CellEngine" {
+  let w : GaugeWidget = { value: 0.75, }
+  let rt_px = @ui.Runtime::new(
+    0,
+    fn(m, _msg : Int32) { m + 1 },
+    fn(_) { @ui.custom("g1", w, focusable=true).on_click_msg(1) },
+    engine=@ui.PixelEngine::new(),
+  )
+  let rt_tty = @ui.Runtime::new(
+    0,
+    fn(m, _msg : Int32) { m + 1 },
+    fn(_) { @ui.custom("g1", w, focusable=true).on_click_msg(1) },
+    engine=@ui.CellEngine::new(),
+  )
+  let vp = @spec.Viewport::new(200.0, 60.0, cols=20, rows=4)
+  let f_px = @spec.App::step(rt_px, @spec.RawInput::new(vp))
+  let f_tty = @spec.App::step(rt_tty, @spec.RawInput::new(vp))
+  assert_eq(f_px.semantic[0].role, @spec.Role::Custom("gauge"))
+  assert_eq(f_px.draw.length(), 3)
+  let tty = @tty.TtyBackend::new(vp)
+  try! @spec.Backend::present(tty, f_tty)
+  assert_true(tty.last_output().contains("[G:0.75]"))
+
+  // Touch down on custom widget triggers activation.
+  ignore(
+    @spec.App::step(
+      rt_px,
+      @spec.RawInput::new(vp, events=[
+        @spec.Touch(
+          id=1,
+          kind=@spec.Down,
+          x=10.0,
+          y=10.0,
+          pressure=0.8,
+          mods=@spec.Modifiers::none(),
+        ),
+      ]),
+    ),
+  )
+  assert_eq(rt_px.model(), 1)
+}
+
+///|
+test "IME preedit/commit and FileDrop dispatch in Runtime" {
+  let init : CounterModel = { count: 0, done: false, name: "hi", events: [], }
+  let rt = @ui.Runtime::new(
+    init,
+    update_counter,
+    fn(m) {
+      @ui.col("root", [
+        @ui.input("inp", m.name)
+        .on_change(fn(s) { SetText(s) })
+        .on_ime_preedit(fn(_ctx, txt, _s, _e) { Some(Log("pre:" + txt)) })
+        .on_file_drop(fn(_ctx, paths, _x, _y) {
+          Some(Log("drop:" + paths.join(",")))
+        }),
+      ])
+    },
+    engine=@ui.PixelEngine::new(),
+  )
+  let vp = @spec.Viewport::new(300.0, 100.0)
+  ignore(
+    @spec.App::step(
+      rt,
+      @spec.RawInput::new(vp, events=[
+        @spec.KeyDown(key=@spec.Tab, mods=@spec.Modifiers::none(), repeat=false),
+        @spec.ImePreedit(text="ni", cursor_start=0, cursor_end=2),
+        @spec.ImeCommit("你好"),
+        @spec.FileDrop(paths=["a.png"], x=10.0, y=10.0),
+      ]),
+    ),
+  )
+  assert_eq(rt.model().name, "hi你好")
+  assert_eq(rt.model().events, ["pre:ni", "drop:a.png"])
+}
