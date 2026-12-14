@@ -2,11 +2,11 @@
 package "moonbitstack/moonsurf/laws"
 
 // Values
-pub fn cell_index(Int32, Int32, Int32, Int32) -> Int32
-
 pub fn clamp_offset(Int32, Int32) -> Int32
 
 pub fn focus_next_idx(Int32, Int32) -> Int32
+
+pub fn grid_offset(Int32, Int32, Int32) -> Int32
 
 pub fn selection_len(Int32, Int32) -> Int32
 

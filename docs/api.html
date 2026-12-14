@@ -61,7 +61,7 @@
       </svg>
       <p class="eyebrow" data-en="Lexicon · every public name" data-zh="典籍 · 全量公开名称">Lexicon · every public name</p>
       <h1 class="poem" data-en="The whole interface, carved in one place." data-zh="全部接口，铭刻于一处。">The whole interface, carved in one place.</h1>
-      <p class="lede" data-en="Generated from pkg.generated.mbti and the doc comments in the source: 9 packages, 342 declarations, version 0.1.0." data-zh="由 pkg.generated.mbti 与源码文档注释生成：共 9 个子包、342 项声明，版本 0.1.0。">Generated from pkg.generated.mbti and the doc comments in the source: 9 packages, 342 declarations, version 0.1.0.</p>
+      <p class="lede" data-en="Generated from pkg.generated.mbti and the doc comments in the source: 9 packages, 342 declarations, version 0.1.1." data-zh="由 pkg.generated.mbti 与源码文档注释生成：共 9 个子包、342 项声明，版本 0.1.1。">Generated from pkg.generated.mbti and the doc comments in the source: 9 packages, 342 declarations, version 0.1.1.</p>
     </section>
 
     <div class="canon">
@@ -83,16 +83,16 @@
                 <details class="ashlar" id="pkg-laws">
           <summary class="ashlar__cartouche"><h2>moonbitstack/moonsurf/laws</h2><span class="ashlar__count">4 items</span></summary>
           <div class="decl">
-            <pre class="decl__sig scroller" data-nocheck>pub fn cell_index(Int32, Int32, Int32, Int32) -&gt; Int32</pre>
-            <p class="decl-doc">Compute a linear cell-buffer index within `[0, cols * rows)`.</p>
-          </div>
-          <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub fn clamp_offset(Int32, Int32) -&gt; Int32</pre>
             <p class="decl-doc">Clamp a logical text caret offset into `[0, limit]`.</p>
           </div>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub fn focus_next_idx(Int32, Int32) -&gt; Int32</pre>
             <p class="decl-doc">Advance a focus-ring index forward by one slot with wrap-around.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn grid_offset(Int32, Int32, Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Compute a linear cell-buffer offset inside `[0, total]` given a row base offset.</p>
           </div>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub fn selection_len(Int32, Int32) -&gt; Int32</pre>
@@ -1764,7 +1764,7 @@
     <footer class="base">
       <span class="base__mark">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.4 9.9 6.1 14.6 8 9.9 9.9 8 14.6 6.1 9.9 1.4 8 6.1 6.1Z" fill="none" stroke="currentColor" stroke-width="1"/></svg>
-        moonsurf · v0.1.0 · Apache-2.0
+        moonsurf · v0.1.1 · Apache-2.0
       </span>
       <div class="base__links">
         <a href="./" data-en="Apse" data-zh="圣殿">Apse</a>

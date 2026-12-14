@@ -2,24 +2,20 @@
 // SPDX-License-Identifier: Apache-2.0
 
 ///|
-/// Compute a linear cell-buffer index within `[0, cols * rows)`.
-pub fn cell_index(
+/// Compute a linear cell-buffer offset inside `[0, total]` given a row base offset.
+pub fn grid_offset(
   col : Int32,
-  row : Int32,
-  cols : Int32,
-  rows : Int32,
+  row_base : Int32,
+  total : Int32,
 ) -> Int32 where {
-  proof_require: cols > 0 &&
-  rows > 0 &&
-  cols <= 1024 &&
-  rows <= 1024 &&
+  proof_require: total >= 0 &&
+  row_base >= 0 &&
   col >= 0 &&
-  col < cols &&
-  row >= 0 &&
-  row < rows,
-  proof_ensure: r => r >= 0 && r < cols * rows,
+  row_base <= total &&
+  col <= total - row_base,
+  proof_ensure: r => r >= 0 && r <= total,
 } {
-  row * cols + col
+  row_base + col
 }
 
 ///|
