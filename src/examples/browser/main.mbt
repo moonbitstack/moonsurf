@@ -169,14 +169,14 @@ fn specimen_view(name : String) -> @ui.Node[Msg] {
   let inset = @ui.EdgeInsets::xy(14.0, 4.0)
   let pal = stucco_palette(theme_dark_ref.val)
   let slotted = @ui.Style::default()
-    .with_size(width=Some(332.0), height=Some(40.0))
+    .with_size(width=332.0, height=40.0)
     .with_padding(inset)
     .with_bg(pal.surface_alt)
   let plate = @ui.Style::default()
-    .with_size(width=boxed, height=Some(40.0))
+    .with_size(width?=boxed, height=40.0)
     .with_padding(inset)
   let tabs_style : @ui.Style = @ui.Style::default()
-    .with_size(width=Some(332.0), height=Some(40.0))
+    .with_size(width=332.0, height=40.0)
     .with_padding(inset)
     .with_bg(pal.surface_alt)
   let children : Array[@ui.Node[Msg]] = match name {
@@ -236,7 +236,7 @@ fn specimen_view(name : String) -> @ui.Node[Msg] {
             "RAW STREAM"
           },
           style=@ui.Style::default()
-            .with_size(width=compact, height=Some(40.0))
+            .with_size(width?=compact, height=40.0)
             .with_padding(inset),
         ),
       ]

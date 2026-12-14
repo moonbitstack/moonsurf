@@ -8,6 +8,19 @@ import {
 }
 
 // Values
+pub fn a11y_role_name(Role) -> String
+
+pub fn bidi_spans(StringView, rtl_base? : Bool) -> Array[BidiSpan]
+
+pub fn hit_test_line(StringView, Double, cell_width? : Double, rtl_base? : Bool) -> Caret
+
+pub fn logical_to_visual_order(StringView, rtl_base? : Bool) -> Array[Int32]
+
+pub fn selection_rects(StringView, TextSelection, origin_x? : Double, origin_y? : Double, cell_width? : Double, line_height? : Double, rtl_base? : Bool) -> Array[SelectionRect]
+
+pub fn slice_selected_text(String, TextSelection) -> String
+
+pub fn visual_move(StringView, Int32, Int32, rtl_base? : Bool) -> Int32
 
 // Errors
 #derive(Eq, @debug.Debug)
@@ -19,11 +32,72 @@ pub(all) suberror Refused {
 
 // Types and methods
 #derive(Eq, @debug.Debug)
+pub(all) enum A11yAction {
+  Focus
+  Click
+  SetValue
+  Toggle
+  Increment
+  Decrement
+  ScrollIntoView
+  Expand
+  Collapse
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct A11yNode {
+  id : String
+  parent : String?
+  role : String
+  name : String
+  value : String
+  bounds : @moonmath.Rect
+  state : A11yState
+  actions : Array[A11yAction]
+  children : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct A11yState {
+  focused : Bool
+  disabled : Bool
+  checked : Bool?
+  expanded : Bool?
+  live_polite : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct A11yTree {
+  root_id : String
+  focus_id : String?
+  announcements : Array[String]
+  nodes : Array[A11yNode]
+}
+pub fn A11yTree::find(Self, String) -> A11yNode?
+pub fn A11yTree::from_frame(Frame) -> Self
+pub fn A11yTree::to_json_string(Self) -> String
+
+#derive(Eq, @debug.Debug)
 pub(all) enum Align {
   Start
   Center
   End
 }
+
+#derive(Eq, @debug.Debug)
+pub(all) struct BidiSpan {
+  start : Int32
+  stop : Int32
+  level : Int32
+  rtl : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Caret {
+  offset : Int32
+  affinity : TextAffinity
+}
+pub fn Caret::new(Int32, affinity? : TextAffinity) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Cell {
@@ -58,7 +132,7 @@ pub(all) struct CellStyle {
   inverse : Bool
 }
 pub fn CellStyle::default() -> Self
-pub fn CellStyle::new(fg? : @moonrgba.Color?, bg? : @moonrgba.Color?, bold? : Bool, dim? : Bool, italic? : Bool, underline? : Bool, inverse? : Bool) -> Self
+pub fn CellStyle::new(fg? : @moonrgba.Color, bg? : @moonrgba.Color, bold? : Bool, dim? : Bool, italic? : Bool, underline? : Bool, inverse? : Bool) -> Self
 pub impl Eq for CellStyle
 
 #derive(@debug.Debug)
@@ -136,7 +210,7 @@ pub(all) struct Frame {
   ime_cursor_rect : @moonmath.Rect?
   host_cmds : Array[HostCmd]
 }
-pub fn Frame::new(Viewport, background? : @moonrgba.Color, cursor? : Cursor, title? : String?, semantic? : Array[SemanticNode], draw? : Array[DrawCmd], cells? : CellGrid?, passes_3d? : Array[Pass3D], ime_cursor_rect? : @moonmath.Rect?, host_cmds? : Array[HostCmd]) -> Self
+pub fn Frame::new(Viewport, background? : @moonrgba.Color, cursor? : Cursor, title? : String, semantic? : Array[SemanticNode], draw? : Array[DrawCmd], cells? : CellGrid, passes_3d? : Array[Pass3D], ime_cursor_rect? : @moonmath.Rect, host_cmds? : Array[HostCmd]) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) enum HostCmd {
@@ -261,6 +335,15 @@ pub(all) enum Role {
   Custom(String)
 }
 
+#derive(Eq, @debug.Debug)
+pub(all) struct SelectionRect {
+  x : Double
+  y : Double
+  width : Double
+  height : Double
+  rtl : Bool
+}
+
 #derive(@debug.Debug)
 pub(all) struct SemStyle {
   bg : @moonrgba.Color?
@@ -272,7 +355,7 @@ pub(all) struct SemStyle {
   font_size : Double
 }
 pub fn SemStyle::default() -> Self
-pub fn SemStyle::new(bg? : @moonrgba.Color?, fg? : @moonrgba.Color?, border? : @moonrgba.Color?, border_width? : Double, radius? : Double, padding? : Double, font_size? : Double) -> Self
+pub fn SemStyle::new(bg? : @moonrgba.Color, fg? : @moonrgba.Color, border? : @moonrgba.Color, border_width? : Double, radius? : Double, padding? : Double, font_size? : Double) -> Self
 pub impl Eq for SemStyle
 
 #derive(Eq, @debug.Debug)
@@ -313,6 +396,25 @@ pub fn SurfaceHandle::is_native_desktop(Self) -> Bool
 pub fn SurfaceHandle::output(Self, &Logger) -> Unit
 pub fn SurfaceHandle::to_string(Self) -> String
 pub impl Show for SurfaceHandle
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TextAffinity {
+  Upstream
+  Downstream
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TextSelection {
+  anchor : Caret
+  focus : Caret
+}
+pub fn TextSelection::clamp(Self, Int32) -> Self
+pub fn TextSelection::collapsed(Int32, affinity? : TextAffinity) -> Self
+pub fn TextSelection::is_collapsed(Self) -> Bool
+pub fn TextSelection::max_offset(Self) -> Int32
+pub fn TextSelection::min_offset(Self) -> Int32
+pub fn TextSelection::ordered_range(Self) -> (Int32, Int32)
+pub fn TextSelection::range(Int32, Int32) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) enum ThemeMode {

@@ -248,7 +248,7 @@ impl @ui.Widget for GaugeWidget with fn draw_cells(
       x,
       y,
       "[G:\{self.value}]",
-      style=@spec.CellStyle::new(fg=Some(palette.accent), bg=Some(palette.bg)),
+      style=@spec.CellStyle::new(fg=palette.accent, bg=palette.bg),
     )
   }
 }

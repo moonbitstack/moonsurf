@@ -14,7 +14,7 @@ test "cell grid put_str and diff" {
 ///|
 test "frame and viewport defaults" {
   let vp = @spec.Viewport::new(800.0, 600.0, cols=80, rows=24)
-  let f = @spec.Frame::new(vp, title=Some("demo"))
+  let f = @spec.Frame::new(vp, title="demo")
   assert_eq(f.viewport.cols, 80)
   assert_eq(f.title, Some("demo"))
   assert_eq(f.semantic.length(), 0)

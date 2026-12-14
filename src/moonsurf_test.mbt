@@ -16,7 +16,7 @@ impl @spec.App for CounterApp with fn step(self, raw) {
   let draw = [
     @spec.DrawCmd::Circle(cx=200.0, cy=60.0, r=10.0, fill=None, stroke=None),
   ]
-  @spec.Frame::new(raw.viewport, draw~, cells=Some(grid))
+  @spec.Frame::new(raw.viewport, draw~, cells=grid)
 }
 
 ///|

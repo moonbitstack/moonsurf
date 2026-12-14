@@ -162,7 +162,7 @@ pub fn Style::with_fg(self : Style, c : @moonrgba.Color) -> Style {
 pub fn Style::with_border(
   self : Style,
   border : BorderStyle,
-  color~ : @moonrgba.Color? = None,
+  color? : @moonrgba.Color,
 ) -> Style {
   { ..self, border, border_color: color, }
 }
@@ -185,8 +185,8 @@ pub fn Style::with_radius(self : Style, radius : Double) -> Style {
 ///|
 pub fn Style::with_size(
   self : Style,
-  width~ : Double? = None,
-  height~ : Double? = None,
+  width? : Double,
+  height? : Double,
 ) -> Style {
   { ..self, width, height, }
 }

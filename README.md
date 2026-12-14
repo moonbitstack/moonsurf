@@ -42,13 +42,14 @@ replayed without a screen.
 
 | Package | Role |
 |:--:|:--|
-| `spec` | `Viewport`, four-state `ThemeMode`, `Event`, `RawInput`, `CellGrid`, `DrawCmd`, `SemanticNode`, `Pass3D`, `Frame`, `App`, `Backend`, `Refused` |
+| `spec` | `Viewport`, four-state `ThemeMode`, `Event`, `RawInput`, `CellGrid`, `DrawCmd`, `SemanticNode`, `Pass3D`, `Frame`, `A11yTree`, BiDi `TextSelection`/`selection_rects` (`moonfont/parley`), `App`, `Backend`, `Refused` |
 | `ui` | Unified GUI/TUI kernel: `NodeId`, `FocusRing`, `Palette`/`Theme`/`Style`, capture/target/bubble `UiEvent` + `EventCtx`, `KeyMap`, `Node[Msg]`, `Runtime[Model, Msg]`, `PixelEngine`, `CellEngine`, immediate `Ui[Msg]` |
 | `lower` | `semantic_to_draw`, `cells_to_draw`, `draw_to_cells`, `flatten` |
 | `svg` | Pure-text `<svg>` backend (`SvgBackend`, `render`) |
 | `tty` | Zero-I/O differential ANSI + DEC 2026 atomic-flush backend (`TtyBackend`, `diff_ansi`, `parse_ansi_events`) |
 | `record` | Deterministic 1/64-quantized snapshot and structural diff backend (`RecordBackend`, `snapshot`, `diff`) |
 | `store` | Synchronous unidirectional state store with undo, redo and a `Storage` hook |
+| `laws` | Formal proof-checked cell-grid, offset-clamp, selection, and focus-ring invariants (`moon prove`) |
 
 ## A first frame
 
@@ -103,6 +104,11 @@ test {
 | Above (`Frame`) | This package | Below (`Backend`) |
 |:--|:--|:--|
 | Terminal and desktop widget kits, plotting, forms, 2D games, 3D scenes | `spec` · `ui` · `lower` · `svg` · `tty` · `record` · `store` | HTML DOM, Canvas, native windows, GPU pipelines, SVG files, PDF, terminals |
+
+## Conformance
+
+- **Cross-target determinism**: `src/examples/a11y_bidi` runs in CI on both `native` and `js`, asserting byte-for-byte identical `A11yTree` JSON and `moonfont/parley` UAX #9 BiDi visual-order / selection-rect output.
+- **Formal invariants**: `src/laws` is verified with `moon prove` + `z3` in CI.
 
 ## Targets
 

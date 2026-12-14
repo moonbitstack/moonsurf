@@ -127,7 +127,7 @@ pub fn[Msg] Node::new(
   style~ : Style = Style::default(),
   disabled~ : Bool = false,
   focusable~ : Bool = false,
-  tooltip~ : String? = None,
+  tooltip? : String,
   children~ : Array[Node[Msg]] = [],
 ) -> Node[Msg] {
   { id, kind, style, disabled, focusable, tooltip, listeners: [], children, }

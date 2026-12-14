@@ -220,7 +220,7 @@ pub fn draw_to_cells(
   }
   let base_style = match frame.cells {
     Some(_) => @spec.CellStyle::default()
-    None => @spec.CellStyle::new(bg=Some(frame.background))
+    None => @spec.CellStyle::new(bg=frame.background)
   }
   let grid = @spec.CellGrid::new(w, h, style=base_style)
   let sx = if frame.viewport.width > 0.0 {
@@ -260,11 +260,11 @@ pub fn draw_to_cells(
           None => None
         }
         if bg is Some(_) {
-          grid.fill_rect(c0, r0, cw2, ch2, style=@spec.CellStyle::new(bg~))
+          grid.fill_rect(c0, r0, cw2, ch2, style=@spec.CellStyle::new(bg?))
         }
         match stroke {
           Some(st) => {
-            let bstyle = @spec.CellStyle::new(fg=Some(st.color))
+            let bstyle = @spec.CellStyle::new(fg=st.color)
             for c in c0..<(c0 + cw2) {
               grid.set(c, r0, { glyph: "-", style: bstyle, width: 1, })
               grid.set(c, r0 + ch2 - 1, { glyph: "-", style: bstyle, width: 1, })
@@ -300,14 +300,14 @@ pub fn draw_to_cells(
             ch
           },
           glyph="*",
-          style=@spec.CellStyle::new(fg=bg),
+          style=@spec.CellStyle::new(fg?=bg),
         )
       }
       TextRun(x~, y~, text~, color~, ..) => {
         let c = (x * sx).to_int()
         let r = ((y - 6.0) * sy).to_int()
         let rr = if r < 0 { 0 } else if r >= h { h - 1 } else { r }
-        grid.put_str(c, rr, text, style=@spec.CellStyle::new(fg=Some(color)))
+        grid.put_str(c, rr, text, style=@spec.CellStyle::new(fg=color))
       }
       _ => ()
     }

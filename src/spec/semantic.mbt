@@ -77,9 +77,9 @@ pub fn SemStyle::default() -> SemStyle {
 ///|
 /// Construct a SemStyle with optional overrides.
 pub fn SemStyle::new(
-  bg~ : @moonrgba.Color? = None,
-  fg~ : @moonrgba.Color? = None,
-  border~ : @moonrgba.Color? = None,
+  bg? : @moonrgba.Color,
+  fg? : @moonrgba.Color,
+  border? : @moonrgba.Color,
   border_width~ : Double = 0.0,
   radius~ : Double = 0.0,
   padding~ : Double = 4.0,

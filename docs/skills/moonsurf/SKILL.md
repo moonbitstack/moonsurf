@@ -40,6 +40,19 @@ test {
 }
 ```
 
+## A11y Tree & BiDi Selection
+
+`A11yTree::from_frame` exports a flat WAI-ARIA tree with deterministic canonical JSON, and `bidi_spans` / `selection_rects` resolve UAX #9 mixed LTR/RTL selection via `moonfont/parley`:
+
+```moonbit
+test {
+  let order = @spec.logical_to_visual_order("Hi שלום!")
+  assert_eq(order.length(), 8)
+  let rects = @spec.selection_rects("Hi שלום!", @spec.TextSelection::range(1, 5))
+  assert_eq(rects.length(), 2)
+}
+```
+
 ## Key Packages
 
 - `moonsurf/spec`: `Viewport`, `ThemeMode` (`System`/`Light`/`Dark`/`Scheduled`/`HighContrast`), `Event`, `Frame`, `Backend`.

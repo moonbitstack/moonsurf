@@ -173,7 +173,7 @@ pub fn[Msg] KeyMap::bind(
   self : KeyMap[Msg],
   shortcut : Shortcut,
   msg : Msg,
-  scope~ : NodeId? = None,
+  scope? : NodeId,
 ) -> KeyMap[Msg] {
   self.bindings.push({ shortcut, scope, handler: fn() { msg }, })
   self
@@ -184,7 +184,7 @@ pub fn[Msg] KeyMap::bind_fn(
   self : KeyMap[Msg],
   shortcut : Shortcut,
   handler : () -> Msg,
-  scope~ : NodeId? = None,
+  scope? : NodeId,
 ) -> KeyMap[Msg] {
   self.bindings.push({ shortcut, scope, handler, })
   self

@@ -4,7 +4,7 @@ test "store dispatch undo redo and storage" {
   let s : @store.Store[Int32, Int32] = @store.Store::new(
     0,
     fn(st, delta) { st + delta },
-    storage=Some((mem, "count", fn(v) { v.to_string() })),
+    storage=(mem, "count", fn(v) { v.to_string() }),
   )
   s.dispatch(5)
   s.dispatch(3)

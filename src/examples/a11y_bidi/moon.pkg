@@ -1,0 +1,6 @@
+import {
+  "moonbitstack/moonsurf/spec",
+  "moonbitstack/moonmath",
+}
+
+pkgtype(kind: "executable")

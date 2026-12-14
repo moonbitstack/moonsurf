@@ -11,9 +11,9 @@ impl @spec.App for Dashboard with fn step(self, raw) {
     @moonmath.Rect::from_xywh(16.0, 16.0, 360.0, 88.0),
     label=self.label,
     style=@spec.SemStyle::new(
-      bg=Some(@moonrgba.Color::rgb(28, 34, 48)),
-      fg=Some(@moonrgba.Color::rgb(236, 240, 248)),
-      border=Some(@moonrgba.Color::rgb(72, 132, 232)),
+      bg=@moonrgba.Color::rgb(28, 34, 48),
+      fg=@moonrgba.Color::rgb(236, 240, 248),
+      border=@moonrgba.Color::rgb(72, 132, 232),
       border_width=1.5,
       radius=8.0,
     ),

@@ -18,9 +18,21 @@ pub fn[A : @spec.App, B : @spec.Backend] run_once(A, B, events? : Array[@spec.Ev
 // Types and methods
 
 // Type aliases
+pub using @spec {type A11yAction}
+
+pub using @spec {type A11yNode}
+
+pub using @spec {type A11yState}
+
+pub using @spec {type A11yTree}
+
 pub using @spec {type Align}
 
+pub using @spec {type BidiSpan}
+
 pub using @ui {type BorderStyle}
+
+pub using @spec {type Caret}
 
 pub using @spec {type Cell}
 
@@ -92,6 +104,8 @@ pub using @spec {type Role}
 
 pub using @ui {type Runtime}
 
+pub using @spec {type SelectionRect}
+
 pub using @spec {type SemStyle}
 
 pub using @spec {type SemanticNode}
@@ -107,6 +121,10 @@ pub using @ui {type Style}
 pub using @spec {type SurfaceHandle}
 
 pub using @svg {type SvgBackend}
+
+pub using @spec {type TextAffinity}
+
+pub using @spec {type TextSelection}
 
 pub using @ui {type Theme}
 

@@ -45,7 +45,7 @@ pub fn[S, A] Store::new(
   initial : S,
   reducer : (S, A) -> S,
   max_history~ : Int32 = 64,
-  storage~ : (&Storage, String, (S) -> String)? = None,
+  storage? : (&Storage, String, (S) -> String),
 ) -> Store[S, A] {
   {
     state: initial,

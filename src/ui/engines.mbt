@@ -191,9 +191,9 @@ fn layout_px(
     }
   }
   let sem_style = @spec.SemStyle::new(
-    bg~,
-    fg~,
-    border~,
+    bg?,
+    fg?,
+    border?,
     border_width=if is_focused {
       2.0
     } else if border is Some(_) {
@@ -390,27 +390,23 @@ fn render_cells(
   let fg = node.style.fg.unwrap_or(palette.text)
   let bg = node.style.bg.unwrap_or(palette.bg)
   let cell_style = @spec.CellStyle::new(
-    fg=Some(if is_focused { palette.accent_fg } else { fg }),
-    bg=Some(
-      if is_focused {
-        palette.accent
-      } else if is_hovered {
-        palette.surface_alt
-      } else {
-        bg
-      },
-    ),
+    fg=if is_focused { palette.accent_fg } else { fg },
+    bg=if is_focused {
+      palette.accent
+    } else if is_hovered {
+      palette.surface_alt
+    } else {
+      bg
+    },
     bold=node.style.bold || is_focused,
   )
   let border_style = @spec.CellStyle::new(
-    fg=Some(
-      if is_focused {
-        palette.focus_ring
-      } else {
-        node.style.border_color.unwrap_or(palette.border)
-      },
-    ),
-    bg=Some(bg),
+    fg=if is_focused {
+      palette.focus_ring
+    } else {
+      node.style.border_color.unwrap_or(palette.border)
+    },
+    bg~,
   )
   let title = match node.kind {
     Panel(title~) | Modal(title~, ..) => title
@@ -496,17 +492,10 @@ pub impl LayoutEngine for CellEngine with fn render(
 ) {
   let cols = if viewport.cols > 0 { viewport.cols } else { 80 }
   let rows = if viewport.rows > 0 { viewport.rows } else { 24 }
-  let base_style = @spec.CellStyle::new(
-    fg=Some(palette.text),
-    bg=Some(palette.bg),
-  )
+  let base_style = @spec.CellStyle::new(fg=palette.text, bg=palette.bg)
   let grid = @spec.CellGrid::new(cols, rows, style=base_style)
   let boxes : Array[HitBox] = []
   render_cells(root, grid, 0, 0, cols, rows, palette, focused, hovered, boxes)
-  let frame = @spec.Frame::new(
-    viewport,
-    background=palette.bg,
-    cells=Some(grid),
-  )
+  let frame = @spec.Frame::new(viewport, background=palette.bg, cells=grid)
   (frame, boxes)
 }

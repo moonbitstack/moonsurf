@@ -164,8 +164,8 @@ pub(all) struct HitBox {
 pub struct KeyMap[Msg] {
   // private fields
 }
-pub fn[Msg] KeyMap::bind(Self[Msg], Shortcut, Msg, scope? : NodeId?) -> Self[Msg]
-pub fn[Msg] KeyMap::bind_fn(Self[Msg], Shortcut, () -> Msg, scope? : NodeId?) -> Self[Msg]
+pub fn[Msg] KeyMap::bind(Self[Msg], Shortcut, Msg, scope? : NodeId) -> Self[Msg]
+pub fn[Msg] KeyMap::bind_fn(Self[Msg], Shortcut, () -> Msg, scope? : NodeId) -> Self[Msg]
 pub fn[Msg] KeyMap::match_key(Self[Msg], @spec.Key, @spec.Modifiers, focused_path? : Array[NodeId]) -> Msg?
 pub fn[Msg] KeyMap::new() -> Self[Msg]
 
@@ -187,7 +187,7 @@ pub struct Node[Msg] {
   children : Array[Node[Msg]]
 }
 pub fn[Msg] Node::listen(Self[Msg], EventKind, (EventCtx, UiEvent) -> Msg?, phase? : Phase) -> Self[Msg]
-pub fn[Msg] Node::new(NodeId, WidgetKind, style? : Style, disabled? : Bool, focusable? : Bool, tooltip? : String?, children? : Array[Self[Msg]]) -> Self[Msg]
+pub fn[Msg] Node::new(NodeId, WidgetKind, style? : Style, disabled? : Bool, focusable? : Bool, tooltip? : String, children? : Array[Self[Msg]]) -> Self[Msg]
 pub fn[Msg] Node::on_blur(Self[Msg], Msg) -> Self[Msg]
 pub fn[Msg] Node::on_capture(Self[Msg], EventKind, (EventCtx, UiEvent) -> Msg?) -> Self[Msg]
 pub fn[Msg] Node::on_change(Self[Msg], (String) -> Msg) -> Self[Msg]
@@ -301,12 +301,12 @@ pub fn Style::default() -> Self
 pub fn Style::with_align(Self, @spec.Align) -> Self
 pub fn Style::with_bg(Self, @moonrgba.Color) -> Self
 pub fn Style::with_bold(Self, Bool) -> Self
-pub fn Style::with_border(Self, BorderStyle, color? : @moonrgba.Color?) -> Self
+pub fn Style::with_border(Self, BorderStyle, color? : @moonrgba.Color) -> Self
 pub fn Style::with_fg(Self, @moonrgba.Color) -> Self
 pub fn Style::with_gap(Self, Double) -> Self
 pub fn Style::with_padding(Self, EdgeInsets) -> Self
 pub fn Style::with_radius(Self, Double) -> Self
-pub fn Style::with_size(Self, width? : Double?, height? : Double?) -> Self
+pub fn Style::with_size(Self, width? : Double, height? : Double) -> Self
 
 pub(all) struct Theme {
   mode : @spec.ThemeMode

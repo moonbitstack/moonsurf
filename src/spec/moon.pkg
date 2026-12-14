@@ -1,4 +1,6 @@
 import {
   "moonbitstack/moonrgba",
   "moonbitstack/moonmath",
+  "moonbitstack/moonfont/parley",
+  "moonbitstack/moonfont/shape",
 }

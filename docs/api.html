@@ -61,16 +61,17 @@
       </svg>
       <p class="eyebrow" data-en="Lexicon · every public name" data-zh="典籍 · 全量公开名称">Lexicon · every public name</p>
       <h1 class="poem" data-en="The whole interface, carved in one place." data-zh="全部接口，铭刻于一处。">The whole interface, carved in one place.</h1>
-      <p class="lede" data-en="Generated from pkg.generated.mbti and the doc comments in the source: 8 packages, 302 declarations, version 0.0.3." data-zh="由 pkg.generated.mbti 与源码文档注释生成：共 8 个子包、302 项声明，版本 0.0.3。">Generated from pkg.generated.mbti and the doc comments in the source: 8 packages, 302 declarations, version 0.0.3.</p>
+      <p class="lede" data-en="Generated from pkg.generated.mbti and the doc comments in the source: 9 packages, 342 declarations, version 0.1.0." data-zh="由 pkg.generated.mbti 与源码文档注释生成：共 9 个子包、342 项声明，版本 0.1.0。">Generated from pkg.generated.mbti and the doc comments in the source: 9 packages, 342 declarations, version 0.1.0.</p>
     </section>
 
     <div class="canon">
       <aside class="toc" aria-label="Packages">
         <h4 data-en="Packages" data-zh="子包">Packages</h4>
+        <a href="#pkg-laws">moonsurf/laws<small>4</small></a>
         <a href="#pkg-lower">moonsurf/lower<small>4</small></a>
-        <a href="#pkg-root">moonsurf<small>60</small></a>
+        <a href="#pkg-root">moonsurf<small>69</small></a>
         <a href="#pkg-record">moonsurf/record<small>7</small></a>
-        <a href="#pkg-spec">moonsurf/spec<small>58</small></a>
+        <a href="#pkg-spec">moonsurf/spec<small>85</small></a>
         <a href="#pkg-store">moonsurf/store<small>13</small></a>
         <a href="#pkg-svg">moonsurf/svg<small>4</small></a>
         <a href="#pkg-tty">moonsurf/tty<small>8</small></a>
@@ -79,7 +80,26 @@
       </aside>
       <div>
         <input class="filter scroller" id="lexicon-filter" type="search" placeholder="Filter types, traits, functions and values" data-placeholder-en="Filter types, traits, functions and values" data-placeholder-zh="筛选类型、特征、函数与常数" aria-label="Filter declarations" />
-                <details class="ashlar" id="pkg-lower">
+                <details class="ashlar" id="pkg-laws">
+          <summary class="ashlar__cartouche"><h2>moonbitstack/moonsurf/laws</h2><span class="ashlar__count">4 items</span></summary>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn cell_index(Int32, Int32, Int32, Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Compute a linear cell-buffer index within `[0, cols * rows)`.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn clamp_offset(Int32, Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Clamp a logical text caret offset into `[0, limit]`.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn focus_next_idx(Int32, Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Advance a focus-ring index forward by one slot with wrap-around.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn selection_len(Int32, Int32) -&gt; Int32</pre>
+            <p class="decl-doc">Compute the non-negative character span length between `anchor` and `focus`.</p>
+          </div>
+        </details>
+        <details class="ashlar" id="pkg-lower">
           <summary class="ashlar__cartouche"><h2>moonbitstack/moonsurf/lower</h2><span class="ashlar__count">4 items</span></summary>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub fn cells_to_draw(@spec.CellGrid, origin? : @moonmath.Vec2, cell_w? : Double, cell_h? : Double) -&gt; Array[@spec.DrawCmd]</pre>
@@ -99,16 +119,34 @@
           </div>
         </details>
         <details class="ashlar" id="pkg-root">
-          <summary class="ashlar__cartouche"><h2>moonbitstack/moonsurf</h2><span class="ashlar__count">60 items</span></summary>
+          <summary class="ashlar__cartouche"><h2>moonbitstack/moonsurf</h2><span class="ashlar__count">69 items</span></summary>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub fn[A : @spec.App, B : @spec.Backend] run_once(A, B, events? : Array[@spec.Event], now? : Double, dt? : Double) -&gt; @spec.Frame raise @spec.Refused</pre>
             <p class="decl-doc">Drive one synchronous frame from `app` onto `backend`.</p>
           </div>
           <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type A11yAction}</pre>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type A11yNode}</pre>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type A11yState}</pre>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type A11yTree}</pre>
+          </div>
+          <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub using @spec {type Align}</pre>
           </div>
           <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type BidiSpan}</pre>
+          </div>
+          <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub using @ui {type BorderStyle}</pre>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type Caret}</pre>
           </div>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub using @spec {type Cell}</pre>
@@ -216,6 +254,9 @@
             <pre class="decl__sig scroller" data-nocheck>pub using @ui {type Runtime}</pre>
           </div>
           <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type SelectionRect}</pre>
+          </div>
+          <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub using @spec {type SemStyle}</pre>
           </div>
           <div class="decl">
@@ -238,6 +279,12 @@
           </div>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub using @svg {type SvgBackend}</pre>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type TextAffinity}</pre>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub using @spec {type TextSelection}</pre>
           </div>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub using @ui {type Theme}</pre>
@@ -316,7 +363,35 @@
           </div>
         </details>
         <details class="ashlar" id="pkg-spec">
-          <summary class="ashlar__cartouche"><h2>moonbitstack/moonsurf/spec</h2><span class="ashlar__count">58 items</span></summary>
+          <summary class="ashlar__cartouche"><h2>moonbitstack/moonsurf/spec</h2><span class="ashlar__count">85 items</span></summary>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn a11y_role_name(Role) -&gt; String</pre>
+            <p class="decl-doc">Map a semantic `Role` to a WAI-ARIA role string.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn bidi_spans(StringView, rtl_base? : Bool) -&gt; Array[BidiSpan]</pre>
+            <p class="decl-doc">Resolve bidirectional runs using `moonfont/parley` UAX #9.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn hit_test_line(StringView, Double, cell_width? : Double, rtl_base? : Bool) -&gt; Caret</pre>
+            <p class="decl-doc">Hit-test a visual `x` coordinate against a single line of text.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn logical_to_visual_order(StringView, rtl_base? : Bool) -&gt; Array[Int32]</pre>
+            <p class="decl-doc">Map visual display slots to logical character indices (`0..&lt;len`).</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn selection_rects(StringView, TextSelection, origin_x? : Double, origin_y? : Double, cell_width? : Double, line_height? : Double, rtl_base? : Bool) -&gt; Array[SelectionRect]</pre>
+            <p class="decl-doc">Compute merged visual highlight rectangles for a logical `TextSelection`.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn slice_selected_text(String, TextSelection) -&gt; String</pre>
+            <p class="decl-doc">Extract the selected substring in logical character order.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn visual_move(StringView, Int32, Int32, rtl_base? : Bool) -&gt; Int32</pre>
+            <p class="decl-doc">Move a logical caret offset visually by `delta` columns (`-1` left, `+1` right).</p>
+          </div>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub(all) suberror Refused {
   Unsupported(String)
@@ -326,12 +401,91 @@
             <p class="decl-doc">Error raised when a frame or backend operation cannot be fulfilled.</p>
           </div>
           <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) enum A11yAction {
+  Focus
+  Click
+  SetValue
+  Toggle
+  Increment
+  Decrement
+  ScrollIntoView
+  Expand
+  Collapse
+}</pre>
+            <p class="decl-doc">Standard accessibility action supported by a node.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct A11yNode {
+  id : String
+  parent : String?
+  role : String
+  name : String
+  value : String
+  bounds : @moonmath.Rect
+  state : A11yState
+  actions : Array[A11yAction]
+  children : Array[String]
+}</pre>
+            <p class="decl-doc">Flattened accessibility tree node with explicit parent and child links.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct A11yState {
+  focused : Bool
+  disabled : Bool
+  checked : Bool?
+  expanded : Bool?
+  live_polite : Bool
+}</pre>
+            <p class="decl-doc">Accessibility state flags of a node.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct A11yTree {
+  root_id : String
+  focus_id : String?
+  announcements : Array[String]
+  nodes : Array[A11yNode]
+}</pre>
+            <p class="decl-doc">Accessibility tree snapshot extracted from a `Frame`.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn A11yTree::find(Self, String) -&gt; A11yNode?</pre>
+            <p class="decl-doc">Look up an accessibility node by `id`.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn A11yTree::from_frame(Frame) -&gt; Self</pre>
+            <p class="decl-doc">Build an `A11yTree` snapshot from a rendered `Frame`.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn A11yTree::to_json_string(Self) -&gt; String</pre>
+            <p class="decl-doc">Serialize the accessibility tree to deterministic canonical JSON.</p>
+          </div>
+          <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub(all) enum Align {
   Start
   Center
   End
 }</pre>
             <p class="decl-doc">Horizontal text alignment.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct BidiSpan {
+  start : Int32
+  stop : Int32
+  level : Int32
+  rtl : Bool
+}</pre>
+            <p class="decl-doc">Bidirectional run in logical character index units `[start, stop)`.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct Caret {
+  offset : Int32
+  affinity : TextAffinity
+}</pre>
+            <p class="decl-doc">Logical character offset and directional affinity inside a text string.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn Caret::new(Int32, affinity? : TextAffinity) -&gt; Self</pre>
+            <p class="decl-doc">Construct a `Caret` at logical `offset`.</p>
           </div>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub(all) struct Cell {
@@ -398,7 +552,7 @@
             <p class="decl-doc">Default unstyled cell attributes.</p>
           </div>
           <div class="decl">
-            <pre class="decl__sig scroller" data-nocheck>pub fn CellStyle::new(fg? : @moonrgba.Color?, bg? : @moonrgba.Color?, bold? : Bool, dim? : Bool, italic? : Bool, underline? : Bool, inverse? : Bool) -&gt; Self</pre>
+            <pre class="decl__sig scroller" data-nocheck>pub fn CellStyle::new(fg? : @moonrgba.Color, bg? : @moonrgba.Color, bold? : Bool, dim? : Bool, italic? : Bool, underline? : Bool, inverse? : Bool) -&gt; Self</pre>
             <p class="decl-doc">Construct a CellStyle with optional fields.</p>
           </div>
           <div class="decl">
@@ -491,7 +645,7 @@
             <p class="decl-doc">Three-tier display frame produced by any moonsurf App.</p>
           </div>
           <div class="decl">
-            <pre class="decl__sig scroller" data-nocheck>pub fn Frame::new(Viewport, background? : @moonrgba.Color, cursor? : Cursor, title? : String?, semantic? : Array[SemanticNode], draw? : Array[DrawCmd], cells? : CellGrid?, passes_3d? : Array[Pass3D], ime_cursor_rect? : @moonmath.Rect?, host_cmds? : Array[HostCmd]) -&gt; Self</pre>
+            <pre class="decl__sig scroller" data-nocheck>pub fn Frame::new(Viewport, background? : @moonrgba.Color, cursor? : Cursor, title? : String, semantic? : Array[SemanticNode], draw? : Array[DrawCmd], cells? : CellGrid, passes_3d? : Array[Pass3D], ime_cursor_rect? : @moonmath.Rect, host_cmds? : Array[HostCmd]) -&gt; Self</pre>
             <p class="decl-doc">Construct an empty Frame.</p>
           </div>
           <div class="decl">
@@ -639,6 +793,16 @@
             <p class="decl-doc">Semantic widget role for DOM, accessibility, and lowering.</p>
           </div>
           <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct SelectionRect {
+  x : Double
+  y : Double
+  width : Double
+  height : Double
+  rtl : Bool
+}</pre>
+            <p class="decl-doc">Visual highlight rectangle for a contiguous selected run.</p>
+          </div>
+          <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub(all) struct SemStyle {
   bg : @moonrgba.Color?
   fg : @moonrgba.Color?
@@ -655,7 +819,7 @@
             <p class="decl-doc">Default semantic node style.</p>
           </div>
           <div class="decl">
-            <pre class="decl__sig scroller" data-nocheck>pub fn SemStyle::new(bg? : @moonrgba.Color?, fg? : @moonrgba.Color?, border? : @moonrgba.Color?, border_width? : Double, radius? : Double, padding? : Double, font_size? : Double) -&gt; Self</pre>
+            <pre class="decl__sig scroller" data-nocheck>pub fn SemStyle::new(bg? : @moonrgba.Color, fg? : @moonrgba.Color, border? : @moonrgba.Color, border_width? : Double, radius? : Double, padding? : Double, font_size? : Double) -&gt; Self</pre>
             <p class="decl-doc">Construct a SemStyle with optional overrides.</p>
           </div>
           <div class="decl">
@@ -713,6 +877,48 @@
           </div>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub impl Show for SurfaceHandle</pre>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) enum TextAffinity {
+  Upstream
+  Downstream
+}</pre>
+            <p class="decl-doc">Whether a caret attaches to the preceding (`Upstream`) or following (`Downstream`) character.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub(all) struct TextSelection {
+  anchor : Caret
+  focus : Caret
+}</pre>
+            <p class="decl-doc">Directional selection from `anchor` to `focus` in logical character offsets.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn TextSelection::clamp(Self, Int32) -&gt; Self</pre>
+            <p class="decl-doc">Clamp both endpoints into `[0, max_len]`.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn TextSelection::collapsed(Int32, affinity? : TextAffinity) -&gt; Self</pre>
+            <p class="decl-doc">Construct a collapsed `TextSelection` at `offset`.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn TextSelection::is_collapsed(Self) -&gt; Bool</pre>
+            <p class="decl-doc">Whether `anchor` and `focus` point to the same logical offset.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn TextSelection::max_offset(Self) -&gt; Int32</pre>
+            <p class="decl-doc">Larger logical offset of the selection.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn TextSelection::min_offset(Self) -&gt; Int32</pre>
+            <p class="decl-doc">Smaller logical offset of the selection.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn TextSelection::ordered_range(Self) -&gt; (Int32, Int32)</pre>
+            <p class="decl-doc">Return `(min_offset, max_offset)`.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn TextSelection::range(Int32, Int32) -&gt; Self</pre>
+            <p class="decl-doc">Construct a `TextSelection` spanning `[anchor, focus]`.</p>
           </div>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub(all) enum ThemeMode {
@@ -815,7 +1021,7 @@
             <p class="decl-doc">Jump directly to a recorded history index.</p>
           </div>
           <div class="decl">
-            <pre class="decl__sig scroller" data-nocheck>pub fn[S, A] Store::new(S, (S, A) -&gt; S, max_history? : Int32, storage? : (&amp;Storage, String, (S) -&gt; String)?) -&gt; Self[S, A]</pre>
+            <pre class="decl__sig scroller" data-nocheck>pub fn[S, A] Store::new(S, (S, A) -&gt; S, max_history? : Int32, storage? : (&amp;Storage, String, (S) -&gt; String)) -&gt; Self[S, A]</pre>
             <p class="decl-doc">Create a Store with initial state and reducer.</p>
           </div>
           <div class="decl">
@@ -1137,10 +1343,10 @@
             <p class="decl-doc">Global or subtree-scoped keyboard shortcut registry.</p>
           </div>
           <div class="decl">
-            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] KeyMap::bind(Self[Msg], Shortcut, Msg, scope? : NodeId?) -&gt; Self[Msg]</pre>
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] KeyMap::bind(Self[Msg], Shortcut, Msg, scope? : NodeId) -&gt; Self[Msg]</pre>
           </div>
           <div class="decl">
-            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] KeyMap::bind_fn(Self[Msg], Shortcut, () -&gt; Msg, scope? : NodeId?) -&gt; Self[Msg]</pre>
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] KeyMap::bind_fn(Self[Msg], Shortcut, () -&gt; Msg, scope? : NodeId) -&gt; Self[Msg]</pre>
           </div>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] KeyMap::match_key(Self[Msg], @spec.Key, @spec.Modifiers, focused_path? : Array[NodeId]) -&gt; Msg?</pre>
@@ -1175,7 +1381,7 @@
             <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::listen(Self[Msg], EventKind, (EventCtx, UiEvent) -&gt; Msg?, phase? : Phase) -&gt; Self[Msg]</pre>
           </div>
           <div class="decl">
-            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::new(NodeId, WidgetKind, style? : Style, disabled? : Bool, focusable? : Bool, tooltip? : String?, children? : Array[Self[Msg]]) -&gt; Self[Msg]</pre>
+            <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::new(NodeId, WidgetKind, style? : Style, disabled? : Bool, focusable? : Bool, tooltip? : String, children? : Array[Self[Msg]]) -&gt; Self[Msg]</pre>
           </div>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub fn[Msg] Node::on_blur(Self[Msg], Msg) -&gt; Self[Msg]</pre>
@@ -1381,7 +1587,7 @@
             <pre class="decl__sig scroller" data-nocheck>pub fn Style::with_bold(Self, Bool) -&gt; Self</pre>
           </div>
           <div class="decl">
-            <pre class="decl__sig scroller" data-nocheck>pub fn Style::with_border(Self, BorderStyle, color? : @moonrgba.Color?) -&gt; Self</pre>
+            <pre class="decl__sig scroller" data-nocheck>pub fn Style::with_border(Self, BorderStyle, color? : @moonrgba.Color) -&gt; Self</pre>
           </div>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub fn Style::with_fg(Self, @moonrgba.Color) -&gt; Self</pre>
@@ -1396,7 +1602,7 @@
             <pre class="decl__sig scroller" data-nocheck>pub fn Style::with_radius(Self, Double) -&gt; Self</pre>
           </div>
           <div class="decl">
-            <pre class="decl__sig scroller" data-nocheck>pub fn Style::with_size(Self, width? : Double?, height? : Double?) -&gt; Self</pre>
+            <pre class="decl__sig scroller" data-nocheck>pub fn Style::with_size(Self, width? : Double, height? : Double) -&gt; Self</pre>
           </div>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub(all) struct Theme {
@@ -1558,7 +1764,7 @@
     <footer class="base">
       <span class="base__mark">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.4 9.9 6.1 14.6 8 9.9 9.9 8 14.6 6.1 9.9 1.4 8 6.1 6.1Z" fill="none" stroke="currentColor" stroke-width="1"/></svg>
-        moonsurf · v0.0.3 · Apache-2.0
+        moonsurf · v0.1.0 · Apache-2.0
       </span>
       <div class="base__links">
         <a href="./" data-en="Apse" data-zh="圣殿">Apse</a>

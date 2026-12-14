@@ -29,12 +29,12 @@ pub fn Frame::new(
   viewport : Viewport,
   background~ : @moonrgba.Color = @moonrgba.Color::black(),
   cursor~ : Cursor = Default,
-  title~ : String? = None,
+  title? : String,
   semantic~ : Array[SemanticNode] = [],
   draw~ : Array[DrawCmd] = [],
-  cells~ : CellGrid? = None,
+  cells? : CellGrid,
   passes_3d~ : Array[Pass3D] = [],
-  ime_cursor_rect~ : @moonmath.Rect? = None,
+  ime_cursor_rect? : @moonmath.Rect,
   host_cmds~ : Array[HostCmd] = [],
 ) -> Frame {
   {

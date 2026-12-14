@@ -1,6 +1,6 @@
 name = "moonbitstack/moonsurf"
 
-version = "0.0.3"
+version = "0.1.0"
 
 readme = "README.md"
 
@@ -29,6 +29,7 @@ description = "Unified input events, three-tier display frames, and zero-I/O bac
 source = "src"
 
 import {
-  "moonbitstack/moonrgba@0.2.2",
-  "moonbitstack/moonmath@0.3.0",
+  "moonbitstack/moonrgba@0.2.3",
+  "moonbitstack/moonmath@0.4.0",
+  "moonbitstack/moonfont@0.2.0",
 }

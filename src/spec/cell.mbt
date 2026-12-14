@@ -58,8 +58,8 @@ pub fn CellStyle::default() -> CellStyle {
 ///|
 /// Construct a CellStyle with optional fields.
 pub fn CellStyle::new(
-  fg~ : @moonrgba.Color? = None,
-  bg~ : @moonrgba.Color? = None,
+  fg? : @moonrgba.Color,
+  bg? : @moonrgba.Color,
   bold~ : Bool = false,
   dim~ : Bool = false,
   italic~ : Bool = false,
