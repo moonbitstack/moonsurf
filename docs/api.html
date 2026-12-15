@@ -61,7 +61,7 @@
       </svg>
       <p class="eyebrow" data-en="Lexicon · every public name" data-zh="典籍 · 全量公开名称">Lexicon · every public name</p>
       <h1 class="poem" data-en="The whole interface, carved in one place." data-zh="全部接口，铭刻于一处。">The whole interface, carved in one place.</h1>
-      <p class="lede" data-en="Generated from pkg.generated.mbti and the doc comments in the source: 9 packages, 342 declarations, version 0.1.1." data-zh="由 pkg.generated.mbti 与源码文档注释生成：共 9 个子包、342 项声明，版本 0.1.1。">Generated from pkg.generated.mbti and the doc comments in the source: 9 packages, 342 declarations, version 0.1.1.</p>
+      <p class="lede" data-en="Generated from pkg.generated.mbti and the doc comments in the source: 9 packages, 359 declarations, version 0.1.2." data-zh="由 pkg.generated.mbti 与源码文档注释生成：共 9 个子包、359 项声明，版本 0.1.2。">Generated from pkg.generated.mbti and the doc comments in the source: 9 packages, 359 declarations, version 0.1.2.</p>
     </section>
 
     <div class="canon">
@@ -72,7 +72,7 @@
         <a href="#pkg-root">moonsurf<small>69</small></a>
         <a href="#pkg-record">moonsurf/record<small>7</small></a>
         <a href="#pkg-spec">moonsurf/spec<small>85</small></a>
-        <a href="#pkg-store">moonsurf/store<small>13</small></a>
+        <a href="#pkg-store">moonsurf/store<small>30</small></a>
         <a href="#pkg-svg">moonsurf/svg<small>4</small></a>
         <a href="#pkg-tty">moonsurf/tty<small>8</small></a>
         <a href="#pkg-ui">moonsurf/ui<small>148</small></a>
@@ -977,7 +977,82 @@
           </div>
         </details>
         <details class="ashlar" id="pkg-store">
-          <summary class="ashlar__cartouche"><h2>moonbitstack/moonsurf/store</h2><span class="ashlar__count">13 items</span></summary>
+          <summary class="ashlar__cartouche"><h2>moonbitstack/moonsurf/store</h2><span class="ashlar__count">30 items</span></summary>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub struct CrdtStore {
+  doc : @doc.DocCrdt
+  history : Array[Map[String, @doc.DocValue]]
+  mut cursor : Int32
+  max_history : Int32
+  listeners : Array[(Map[String, @doc.DocValue]) -&gt; Unit]
+  storage : (&amp;Storage, String, (Map[String, @doc.DocValue]) -&gt; String)?
+}</pre>
+            <p class="decl-doc">Local-first collaborative state store backed by `@doc.DocCrdt` with snapshot time-travel (`undo` / `redo` / `jump`), subscriber notifications, and optional `Storage` persistence.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CrdtStore::apply_delta(Self, Array[@doc.DocOp]) -&gt; Unit</pre>
+            <p class="decl-doc">Applies decoded CRDT operations from another replica.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CrdtStore::apply_encoded_delta(Self, BytesView) -&gt; Unit raise @doc.DocDecodeError</pre>
+            <p class="decl-doc">Decodes binary wire delta bytes and applies them to this store.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CrdtStore::delete(Self, String, now_ms? : UInt64) -&gt; Unit</pre>
+            <p class="decl-doc">Deletes `key` via CRDT tombstone.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CrdtStore::delta_since(Self, @spec.VersionVector) -&gt; Array[@doc.DocOp]</pre>
+            <p class="decl-doc">Returns operations generated after `since`.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CrdtStore::encode_delta_since(Self, @spec.VersionVector) -&gt; Bytes</pre>
+            <p class="decl-doc">Encodes operations generated after `since` into binary wire bytes.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CrdtStore::get(Self, String) -&gt; @doc.DocValue?</pre>
+            <p class="decl-doc">Reads `key` from the active time-travel cursor snapshot.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CrdtStore::history_len(Self) -&gt; Int32</pre>
+            <p class="decl-doc">Number of snapshots recorded in local history.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CrdtStore::jump(Self, Int32) -&gt; Bool</pre>
+            <p class="decl-doc">Jumps to snapshot `index` in local history.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CrdtStore::merge(Self, Self) -&gt; Unit</pre>
+            <p class="decl-doc">Merges another `CrdtStore` replica state into this store.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CrdtStore::new(String, max_history? : Int32, storage? : (&amp;Storage, String, (Map[String, @doc.DocValue]) -&gt; String)) -&gt; Self</pre>
+            <p class="decl-doc">Creates a new `CrdtStore` for `replica_id`.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CrdtStore::put(Self, String, @doc.DocValue, now_ms? : UInt64) -&gt; Unit</pre>
+            <p class="decl-doc">Inserts or updates `key` with `value`.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CrdtStore::redo(Self) -&gt; Bool</pre>
+            <p class="decl-doc">Steps forward one snapshot in local history.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CrdtStore::snapshot(Self) -&gt; Map[String, @doc.DocValue]</pre>
+            <p class="decl-doc">Returns a copy of the active snapshot at `cursor`.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CrdtStore::state_vector(Self) -&gt; @spec.VersionVector</pre>
+            <p class="decl-doc">Returns the CRDT version vector of the underlying replica.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CrdtStore::subscribe(Self, (Map[String, @doc.DocValue]) -&gt; Unit) -&gt; Unit</pre>
+            <p class="decl-doc">Subscribes a listener invoked on state changes and time-travel jumps.</p>
+          </div>
+          <div class="decl">
+            <pre class="decl__sig scroller" data-nocheck>pub fn CrdtStore::undo(Self) -&gt; Bool</pre>
+            <p class="decl-doc">Steps backward one snapshot in local history.</p>
+          </div>
           <div class="decl">
             <pre class="decl__sig scroller" data-nocheck>pub struct MemStorage {
   entries : Map[String, String]
@@ -1764,7 +1839,7 @@
     <footer class="base">
       <span class="base__mark">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.4 9.9 6.1 14.6 8 9.9 9.9 8 14.6 6.1 9.9 1.4 8 6.1 6.1Z" fill="none" stroke="currentColor" stroke-width="1"/></svg>
-        moonsurf · v0.1.1 · Apache-2.0
+        moonsurf · v0.1.2 · Apache-2.0
       </span>
       <div class="base__links">
         <a href="./" data-en="Apse" data-zh="圣殿">Apse</a>
