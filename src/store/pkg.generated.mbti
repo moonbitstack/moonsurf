@@ -1,11 +1,41 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "moonbitstack/moonsurf/store"
 
+import {
+  "moonbitstack/mooncrdt/doc",
+  "moonbitstack/mooncrdt/spec",
+}
+
 // Values
 
 // Errors
 
 // Types and methods
+pub struct CrdtStore {
+  doc : @doc.DocCrdt
+  history : Array[Map[String, @doc.DocValue]]
+  mut cursor : Int32
+  max_history : Int32
+  listeners : Array[(Map[String, @doc.DocValue]) -> Unit]
+  storage : (&Storage, String, (Map[String, @doc.DocValue]) -> String)?
+}
+pub fn CrdtStore::apply_delta(Self, Array[@doc.DocOp]) -> Unit
+pub fn CrdtStore::apply_encoded_delta(Self, BytesView) -> Unit raise @doc.DocDecodeError
+pub fn CrdtStore::delete(Self, String, now_ms? : UInt64) -> Unit
+pub fn CrdtStore::delta_since(Self, @spec.VersionVector) -> Array[@doc.DocOp]
+pub fn CrdtStore::encode_delta_since(Self, @spec.VersionVector) -> Bytes
+pub fn CrdtStore::get(Self, String) -> @doc.DocValue?
+pub fn CrdtStore::history_len(Self) -> Int32
+pub fn CrdtStore::jump(Self, Int32) -> Bool
+pub fn CrdtStore::merge(Self, Self) -> Unit
+pub fn CrdtStore::new(String, max_history? : Int32, storage? : (&Storage, String, (Map[String, @doc.DocValue]) -> String)) -> Self
+pub fn CrdtStore::put(Self, String, @doc.DocValue, now_ms? : UInt64) -> Unit
+pub fn CrdtStore::redo(Self) -> Bool
+pub fn CrdtStore::snapshot(Self) -> Map[String, @doc.DocValue]
+pub fn CrdtStore::state_vector(Self) -> @spec.VersionVector
+pub fn CrdtStore::subscribe(Self, (Map[String, @doc.DocValue]) -> Unit) -> Unit
+pub fn CrdtStore::undo(Self) -> Bool
+
 pub struct MemStorage {
   entries : Map[String, String]
 }

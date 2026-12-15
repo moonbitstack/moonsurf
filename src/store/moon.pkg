@@ -1,1 +1,4 @@
-
+import {
+  "moonbitstack/mooncrdt/doc",
+  "moonbitstack/mooncrdt/spec" @crdt_spec,
+}
