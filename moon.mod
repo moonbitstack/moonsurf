@@ -1,6 +1,6 @@
 name = "moonbitstack/moonsurf"
 
-version = "0.1.4"
+version = "0.1.5"
 
 readme = "README.md"
 
@@ -30,7 +30,7 @@ source = "src"
 
 import {
   "moonbitstack/moonrgba@0.2.3",
-  "moonbitstack/moonmath@0.4.1",
-  "moonbitstack/moonfont@0.2.1",
-  "moonbitstack/mooncrdt@0.1.1",
+  "moonbitstack/moonmath@0.4.2",
+  "moonbitstack/moonfont@0.2.2",
+  "moonbitstack/mooncrdt@0.1.2",
 }
