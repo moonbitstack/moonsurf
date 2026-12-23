@@ -159,8 +159,8 @@ priv struct KeyBinding[Msg] {
 
 ///|
 /// Global or subtree-scoped keyboard shortcut registry.
-pub struct KeyMap[Msg] {
-  priv bindings : Array[KeyBinding[Msg]]
+struct KeyMap[Msg] {
+  bindings : Array[KeyBinding[Msg]]
 }
 
 ///|

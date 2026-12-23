@@ -22,9 +22,9 @@ pub fn NodeId::child(self : NodeId, suffix : String) -> NodeId {
 
 ///|
 /// Unified focus-ring manager for keyboard (`Tab`/`Shift+Tab`) and pointer focus.
-pub struct FocusRing {
-  priv mut order : Array[NodeId]
-  priv mut current_id : NodeId?
+struct FocusRing {
+  mut order : Array[NodeId]
+  mut current_id : NodeId?
 }
 
 ///|

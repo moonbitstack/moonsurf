@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonsurf/ui"
 
 import {
@@ -142,9 +142,7 @@ pub(all) enum EventKind {
   FileDrop
 }
 
-pub struct FocusRing {
-  // private fields
-}
+type FocusRing
 pub fn FocusRing::blur(Self) -> NodeId?
 pub fn FocusRing::current(Self) -> NodeId?
 pub fn FocusRing::focus(Self, NodeId) -> (NodeId?, NodeId?)
@@ -161,9 +159,7 @@ pub(all) struct HitBox {
   disabled : Bool
 }
 
-pub struct KeyMap[Msg] {
-  // private fields
-}
+type KeyMap[Msg]
 pub fn[Msg] KeyMap::bind(Self[Msg], Shortcut, Msg, scope? : NodeId) -> Self[Msg]
 pub fn[Msg] KeyMap::bind_fn(Self[Msg], Shortcut, () -> Msg, scope? : NodeId) -> Self[Msg]
 pub fn[Msg] KeyMap::match_key(Self[Msg], @spec.Key, @spec.Modifiers, focused_path? : Array[NodeId]) -> Msg?

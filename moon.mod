@@ -1,6 +1,6 @@
 name = "moonbitstack/moonsurf"
 
-version = "0.1.5"
+version = "0.2.0"
 
 readme = "README.md"
 
@@ -21,7 +21,9 @@ keywords = [
   "canvas",
   "event",
   "store",
-  "moonbit",
+  "skia",
+  "vello",
+  "cairo",
 ]
 
 description = "Unified input events, three-tier display frames, and zero-I/O backend contracts for MoonBit UI, TUI, plots, and 2D/3D scenes."
@@ -29,8 +31,8 @@ description = "Unified input events, three-tier display frames, and zero-I/O bac
 source = "src"
 
 import {
-  "moonbitstack/moonrgba@0.2.3",
-  "moonbitstack/moonmath@0.4.2",
-  "moonbitstack/moonfont@0.2.2",
-  "moonbitstack/mooncrdt@0.1.2",
+  "moonbitstack/moonrgba@0.3.0",
+  "moonbitstack/moonmath@0.5.0",
+  "moonbitstack/moonfont@0.3.0",
+  "moonbitstack/mooncrdt@0.2.0",
 }
