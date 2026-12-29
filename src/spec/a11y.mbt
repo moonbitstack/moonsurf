@@ -17,6 +17,15 @@ pub(all) enum A11yAction {
 }
 
 ///|
+/// WAI-ARIA live region politeness level.
+#derive(Eq, Debug)
+pub(all) enum LiveMode {
+  Off
+  Polite
+  Assertive
+}
+
+///|
 /// Accessibility state flags of a node.
 #derive(Eq, Debug)
 pub(all) struct A11yState {
@@ -25,10 +34,14 @@ pub(all) struct A11yState {
   checked : Bool?
   expanded : Bool?
   live_polite : Bool
+  live : LiveMode
+  value_num : Double?
+  min_value : Double?
+  max_value : Double?
 }
 
 ///|
-/// Flattened accessibility tree node with explicit parent and child links.
+/// Accessibility tree node with explicit parent and child links.
 #derive(Eq, Debug)
 pub(all) struct A11yNode {
   id : String
@@ -57,19 +70,15 @@ pub(all) struct A11yTree {
 pub fn a11y_role_name(role : Role) -> String {
   match role {
     Container => "generic"
-    Row => "group"
-    Column => "group"
+    Row | Column | Split => "group"
     Grid => "grid"
-    Panel => "region"
-    Scroll => "region"
+    Panel | Scroll => "region"
     Tabs => "tablist"
     Modal => "dialog"
-    Split => "group"
     Heading(_) => "heading"
     Text => "text"
     Button => "button"
-    TextInput => "textbox"
-    TextArea => "textbox"
+    TextInput | TextArea | ColorPicker => "textbox"
     Checkbox => "checkbox"
     Radio => "radio"
     Switch => "switch"
@@ -79,13 +88,10 @@ pub fn a11y_role_name(role : Role) -> String {
     ListItem => "listitem"
     Table => "table"
     Progress => "progressbar"
-    Spinner => "status"
-    Badge => "status"
+    Spinner | Badge => "status"
     Separator => "separator"
     Link => "link"
-    Image => "img"
-    ColorPicker => "textbox"
-    CanvasSlot => "img"
+    Image | CanvasSlot => "img"
     Custom(name) => "custom:" + name
   }
 }
@@ -96,14 +102,13 @@ fn infer_a11y_actions(role : Role, disabled : Bool) -> Array[A11yAction] {
     return []
   }
   match role {
-    Button | Link => [Focus, Click]
+    Button | Link | Custom(_) => [Focus, Click]
     TextInput | TextArea | ColorPicker => [Focus, SetValue]
     Checkbox | Radio | Switch => [Focus, Toggle]
     Slider => [Focus, Increment, Decrement]
     Select | Tabs => [Focus, Expand, Collapse]
     Scroll => [ScrollIntoView]
     ListItem => [Focus, Click, ScrollIntoView]
-    Custom(_) => [Focus, Click]
     _ => []
   }
 }
@@ -117,6 +122,21 @@ fn role_checked_state(role : Role, checked : Bool) -> Bool? {
 }
 
 ///|
+fn default_a11y_state(focused : Bool, disabled : Bool) -> A11yState {
+  {
+    focused,
+    disabled,
+    checked: None,
+    expanded: None,
+    live_polite: false,
+    live: Off,
+    value_num: None,
+    min_value: None,
+    max_value: None,
+  }
+}
+
+///|
 fn collect_a11y_node(
   sem : SemanticNode,
   parent : String?,
@@ -126,10 +146,10 @@ fn collect_a11y_node(
   if sem.focused && focus_id.val is None {
     focus_id.val = Some(sem.id)
   }
-  let child_ids = sem.children.map(fn(c) { c.id })
-  let live_polite = match sem.role {
-    Spinner | Badge => true
-    _ => false
+  let live : LiveMode = match sem.role {
+    Spinner | Badge => Polite
+    Modal => Assertive
+    _ => Off
   }
   nodes.push({
     id: sem.id,
@@ -139,14 +159,13 @@ fn collect_a11y_node(
     value: sem.value,
     bounds: sem.bounds,
     state: {
-      focused: sem.focused,
-      disabled: sem.disabled,
+      ..default_a11y_state(sem.focused, sem.disabled),
       checked: role_checked_state(sem.role, sem.checked),
-      expanded: None,
-      live_polite,
+      live_polite: live == Polite,
+      live,
     },
     actions: infer_a11y_actions(sem.role, sem.disabled),
-    children: child_ids,
+    children: sem.children.map(fn(c) { c.id }),
   })
   for child in sem.children {
     collect_a11y_node(child, Some(sem.id), nodes, focus_id)
@@ -159,7 +178,6 @@ pub fn A11yTree::from_frame(frame : Frame) -> A11yTree {
   let root_id = "__root__"
   let nodes : Array[A11yNode] = []
   let focus_id : Ref[String?] = { val: None, }
-  let top_children = frame.semantic.map(fn(n) { n.id })
   let root_bounds = @moonmath.Rect::new(
     @moonmath.Vec2::new(0.0, 0.0),
     @moonmath.Vec2::new(
@@ -174,15 +192,9 @@ pub fn A11yTree::from_frame(frame : Frame) -> A11yTree {
     name: frame.title.unwrap_or(""),
     value: "",
     bounds: root_bounds,
-    state: {
-      focused: frame.viewport.focused,
-      disabled: false,
-      checked: None,
-      expanded: None,
-      live_polite: false,
-    },
+    state: default_a11y_state(frame.viewport.focused, false),
     actions: [],
-    children: top_children,
+    children: frame.semantic.map(fn(n) { n.id }),
   })
   for node in frame.semantic {
     collect_a11y_node(node, Some(root_id), nodes, focus_id)
@@ -287,25 +299,13 @@ pub fn A11yTree::to_json_string(self : A11yTree) -> String {
     json_escape_into(buf, n.name)
     buf.write_string(",\"value\":")
     json_escape_into(buf, n.value)
-    buf.write_string(",\"bounds\":{\"x\":")
-    buf.write_string(n.bounds.origin.x.to_string())
-    buf.write_string(",\"y\":")
-    buf.write_string(n.bounds.origin.y.to_string())
-    buf.write_string(",\"w\":")
-    buf.write_string(n.bounds.size.x.to_string())
-    buf.write_string(",\"h\":")
-    buf.write_string(n.bounds.size.y.to_string())
-    buf.write_string("},\"state\":{\"focused\":")
-    buf.write_string(n.state.focused.to_string())
-    buf.write_string(",\"disabled\":")
-    buf.write_string(n.state.disabled.to_string())
-    buf.write_string(",\"checked\":")
+    buf.write_string(
+      ",\"bounds\":{\"x\":\{n.bounds.origin.x},\"y\":\{n.bounds.origin.y},\"w\":\{n.bounds.size.x},\"h\":\{n.bounds.size.y}},\"state\":{\"focused\":\{n.state.focused},\"disabled\":\{n.state.disabled},\"checked\":",
+    )
     write_opt_bool(buf, n.state.checked)
     buf.write_string(",\"expanded\":")
     write_opt_bool(buf, n.state.expanded)
-    buf.write_string(",\"live_polite\":")
-    buf.write_string(n.state.live_polite.to_string())
-    buf.write_string("},\"actions\":[")
+    buf.write_string(",\"live_polite\":\{n.state.live_polite}},\"actions\":[")
     for j = 0; j < n.actions.length(); j = j + 1 {
       if j > 0 {
         buf.write_char(',')

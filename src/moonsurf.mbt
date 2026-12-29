@@ -5,15 +5,20 @@ pub using @spec {
   type Cursor,
   type Viewport,
   type Modifiers,
+  type PhysicalKey,
   type Key,
   type PointerButton,
+  type PointerDevice,
   type PointerKind,
+  type GestureKind,
   type Event,
   type RawInput,
+  type UnderlineStyle,
   type CellStyle,
   type Cell,
   type CellGrid,
   type Stroke,
+  type BoxShadow,
   type ColorStop,
   type Fill,
   type PathOp,
@@ -24,14 +29,17 @@ pub using @spec {
   type SemStyle,
   type SemanticNode,
   type Pass3D,
+  type TextureSlot,
   type SurfaceHandle,
   type HostCmd,
   type Frame,
   type Refused,
   type A11yAction,
+  type LiveMode,
   type A11yState,
   type A11yNode,
   type A11yTree,
+  type A11yUpdate,
   type TextAffinity,
   type Caret,
   type TextSelection,
@@ -39,28 +47,37 @@ pub using @spec {
   type SelectionRect,
   trait App,
   trait Backend,
+  trait Pass3DHook,
 }
 
 ///|
 /// Re-export built-in zero-I/O backends and state container.
-pub using @svg {type SvgBackend}
+pub using @svg {type SvgBackend, type SvgConfig}
 
 ///|
 /// Re-export TTY backend and config.
-pub using @tty {type TtyBackend, type TtyConfig}
+pub using @tty {type TtyBackend, type TtyConfig, type InputDecoder}
 
 ///|
 /// Re-export Record backend.
-pub using @record {type RecordBackend}
+pub using @record {type RecordBackend, type Cassette, type CassetteStep}
 
 ///|
 /// Re-export synchronous store.
-pub using @store {type Store, type MemStorage, trait Storage}
+pub using @store {
+  type Store,
+  type MemStorage,
+  type HmrEnvelope,
+  type HmrError,
+  type Selector,
+  trait Storage,
+}
 
 ///|
 /// Re-export unified GUI/TUI interaction, theme, layout, and program contracts.
 pub using @ui {
   type NodeId,
+  type NavDir,
   type FocusRing,
   type Palette,
   type Theme,
@@ -72,12 +89,16 @@ pub using @ui {
   type EventCtx,
   type UiEvent,
   type Shortcut,
+  type KeyChord,
   type KeyMap,
   type WidgetKind,
   type RenderNode,
   type Node,
   type HitBox,
   type Runtime,
+  type Cmd,
+  type Sub,
+  type Program,
   type PixelEngine,
   type CellEngine,
   type Ui,

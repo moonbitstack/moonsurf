@@ -177,6 +177,10 @@ pub fn flatten(
         for sub in cells_to_draw(grid, origin~, cell_w=cw, cell_h=ch) {
           out.push(sub)
         }
+      Retained(cmds=inner, ..) =>
+        for sub in inner {
+          out.push(sub)
+        }
       _ => out.push(cmd)
     }
   }
@@ -251,7 +255,8 @@ pub fn draw_to_cells(
         let ch2 = if ch < 1 { 1 } else { ch }
         let bg = match fill {
           Some(@spec.Fill::Solid(c)) => Some(c)
-          Some(@spec.Fill::LinearGradient(stops~, ..)) =>
+          Some(@spec.Fill::LinearGradient(stops~, ..))
+          | Some(@spec.Fill::RadialGradient(stops~, ..)) =>
             if stops.length() > 0 {
               Some(stops[0].color)
             } else {

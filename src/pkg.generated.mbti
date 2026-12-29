@@ -26,13 +26,21 @@ pub using @spec {type A11yState}
 
 pub using @spec {type A11yTree}
 
+pub using @spec {type A11yUpdate}
+
 pub using @spec {type Align}
 
 pub using @spec {type BidiSpan}
 
 pub using @ui {type BorderStyle}
 
+pub using @spec {type BoxShadow}
+
 pub using @spec {type Caret}
+
+pub using @record {type Cassette}
+
+pub using @record {type CassetteStep}
 
 pub using @spec {type Cell}
 
@@ -41,6 +49,8 @@ pub using @ui {type CellEngine}
 pub using @spec {type CellGrid}
 
 pub using @spec {type CellStyle}
+
+pub using @ui {type Cmd}
 
 pub using @spec {type ColorStop}
 
@@ -62,17 +72,31 @@ pub using @ui {type FocusRing}
 
 pub using @spec {type Frame}
 
+pub using @spec {type GestureKind}
+
 pub using @ui {type HitBox}
+
+pub using @store {type HmrEnvelope}
+
+pub using @store {type HmrError}
 
 pub using @spec {type HostCmd}
 
+pub using @tty {type InputDecoder}
+
 pub using @spec {type Key}
 
+pub using @ui {type KeyChord}
+
 pub using @ui {type KeyMap}
+
+pub using @spec {type LiveMode}
 
 pub using @store {type MemStorage}
 
 pub using @spec {type Modifiers}
+
+pub using @ui {type NavDir}
 
 pub using @ui {type Node}
 
@@ -86,11 +110,17 @@ pub using @spec {type PathOp}
 
 pub using @ui {type Phase}
 
+pub using @spec {type PhysicalKey}
+
 pub using @ui {type PixelEngine}
 
 pub using @spec {type PointerButton}
 
+pub using @spec {type PointerDevice}
+
 pub using @spec {type PointerKind}
+
+pub using @ui {type Program}
 
 pub using @spec {type RawInput}
 
@@ -106,6 +136,8 @@ pub using @ui {type Runtime}
 
 pub using @spec {type SelectionRect}
 
+pub using @store {type Selector}
+
 pub using @spec {type SemStyle}
 
 pub using @spec {type SemanticNode}
@@ -118,13 +150,19 @@ pub using @spec {type Stroke}
 
 pub using @ui {type Style}
 
+pub using @ui {type Sub}
+
 pub using @spec {type SurfaceHandle}
 
 pub using @svg {type SvgBackend}
 
+pub using @svg {type SvgConfig}
+
 pub using @spec {type TextAffinity}
 
 pub using @spec {type TextSelection}
+
+pub using @spec {type TextureSlot}
 
 pub using @ui {type Theme}
 
@@ -138,6 +176,8 @@ pub using @ui {type Ui}
 
 pub using @ui {type UiEvent}
 
+pub using @spec {type UnderlineStyle}
+
 pub using @spec {type Vertex2D}
 
 pub using @spec {type Viewport}
@@ -149,6 +189,8 @@ pub using @spec {trait App}
 pub using @spec {trait Backend}
 
 pub using @ui {trait LayoutEngine}
+
+pub using @spec {trait Pass3DHook}
 
 pub using @store {trait Storage}
 

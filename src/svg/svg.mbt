@@ -1,4 +1,18 @@
 ///|
+/// Accessible SVG export options.
+#derive(Eq, Debug)
+pub(all) struct SvgConfig {
+  emit_aria : Bool
+  title : String?
+  desc : String?
+}
+
+///|
+pub fn SvgConfig::default() -> SvgConfig {
+  { emit_aria: true, title: None, desc: None, }
+}
+
+///|
 fn esc(s : String) -> String {
   let buf = StringBuilder()
   for ch in s {
@@ -18,23 +32,41 @@ fn esc(s : String) -> String {
 fn css_color(c : @moonrgba.Color) -> String {
   let (r, g, b) = c.rgb8()
   if c.alpha >= 0.999 {
-    "rgb(" + r.to_string() + "," + g.to_string() + "," + b.to_string() + ")"
+    "rgb(\{r},\{g},\{b})"
   } else {
-    "rgba(" +
-    r.to_string() +
-    "," +
-    g.to_string() +
-    "," +
-    b.to_string() +
-    "," +
-    c.alpha.to_string() +
-    ")"
+    "rgba(\{r},\{g},\{b},\{c.alpha})"
   }
 }
 
 ///|
-/// Render any moonsurf Frame (flattening Semantic, Draw2D, and Cells) into a standalone SVG string.
-pub fn render(frame : @spec.Frame) -> String {
+fn write_aria_group(node : @spec.SemanticNode, buf : StringBuilder) -> Unit {
+  let role = @spec.a11y_role_name(node.role)
+  buf.write_string("<g id=\"" + esc(node.id) + "\" role=\"" + esc(role) + "\"")
+  if node.label.length() > 0 {
+    buf.write_string(" aria-label=\"" + esc(node.label) + "\"")
+  }
+  if node.disabled {
+    buf.write_string(" aria-disabled=\"true\"")
+  }
+  if node.focused {
+    buf.write_string(" tabindex=\"0\"")
+  }
+  buf.write_char('>')
+  if node.label.length() > 0 {
+    buf.write_string("<title>" + esc(node.label) + "</title>")
+  }
+  for child in node.children {
+    write_aria_group(child, buf)
+  }
+  buf.write_string("</g>")
+}
+
+///|
+/// Render any moonsurf Frame into a standalone accessible SVG string.
+pub fn render(
+  frame : @spec.Frame,
+  cfg~ : SvgConfig = SvgConfig::default(),
+) -> String {
   let w = frame.viewport.width
   let h = frame.viewport.height
   let defs = StringBuilder()
@@ -54,25 +86,12 @@ pub fn render(frame : @spec.Frame) -> String {
           }
           None => ()
         }
-        let s_attr = paint_stroke(stroke)
-        let rx_attr = if radius > 0.0 {
-          " rx=\"" + radius.to_string() + "\""
-        } else {
-          ""
-        }
+        let rx = if radius > 0.0 { " rx=\"\{radius}\"" } else { "" }
         body.write_string(
-          "<rect x=\"" +
-          rect.origin.x.to_string() +
-          "\" y=\"" +
-          rect.origin.y.to_string() +
-          "\" width=\"" +
-          rect.size.x.to_string() +
-          "\" height=\"" +
-          rect.size.y.to_string() +
-          "\"" +
-          rx_attr +
+          "<rect x=\"\{rect.origin.x}\" y=\"\{rect.origin.y}\" width=\"\{rect.size.x}\" height=\"\{rect.size.y}\"" +
+          rx +
           f_attr +
-          s_attr +
+          paint_stroke(stroke) +
           "/>",
         )
       }
@@ -85,17 +104,10 @@ pub fn render(frame : @spec.Frame) -> String {
           }
           None => ()
         }
-        let s_attr = paint_stroke(stroke)
         body.write_string(
-          "<circle cx=\"" +
-          cx.to_string() +
-          "\" cy=\"" +
-          cy.to_string() +
-          "\" r=\"" +
-          r.to_string() +
-          "\"" +
+          "<circle cx=\"\{cx}\" cy=\"\{cy}\" r=\"\{r}\"" +
           f_attr +
-          s_attr +
+          paint_stroke(stroke) +
           "/>",
         )
       }
@@ -108,42 +120,14 @@ pub fn render(frame : @spec.Frame) -> String {
           }
           None => ()
         }
-        let s_attr = paint_stroke(stroke)
         let d = StringBuilder()
         for op in ops {
           match op {
-            MoveTo(x, y) =>
-              d.write_string("M" + x.to_string() + " " + y.to_string() + " ")
-            LineTo(x, y) =>
-              d.write_string("L" + x.to_string() + " " + y.to_string() + " ")
-            QuadTo(cx, cy, x, y) =>
-              d.write_string(
-                "Q" +
-                cx.to_string() +
-                " " +
-                cy.to_string() +
-                " " +
-                x.to_string() +
-                " " +
-                y.to_string() +
-                " ",
-              )
+            MoveTo(x, y) => d.write_string("M\{x} \{y} ")
+            LineTo(x, y) => d.write_string("L\{x} \{y} ")
+            QuadTo(cx, cy, x, y) => d.write_string("Q\{cx} \{cy} \{x} \{y} ")
             CubicTo(c1x, c1y, c2x, c2y, x, y) =>
-              d.write_string(
-                "C" +
-                c1x.to_string() +
-                " " +
-                c1y.to_string() +
-                " " +
-                c2x.to_string() +
-                " " +
-                c2y.to_string() +
-                " " +
-                x.to_string() +
-                " " +
-                y.to_string() +
-                " ",
-              )
+              d.write_string("C\{c1x} \{c1y} \{c2x} \{c2y} \{x} \{y} ")
             Close => d.write_string("Z ")
           }
         }
@@ -152,7 +136,7 @@ pub fn render(frame : @spec.Frame) -> String {
           d.to_string().trim().to_owned() +
           "\"" +
           f_attr +
-          s_attr +
+          paint_stroke(stroke) +
           "/>",
         )
       }
@@ -163,17 +147,9 @@ pub fn render(frame : @spec.Frame) -> String {
           End => "end"
         }
         body.write_string(
-          "<text x=\"" +
-          x.to_string() +
-          "\" y=\"" +
-          y.to_string() +
-          "\" font-family=\"" +
+          "<text x=\"\{x}\" y=\"\{y}\" font-family=\"" +
           esc(font) +
-          "\" font-size=\"" +
-          size.to_string() +
-          "\" text-anchor=\"" +
-          anchor +
-          "\" fill=\"" +
+          "\" font-size=\"\{size}\" text-anchor=\"\{anchor}\" fill=\"" +
           css_color(color) +
           "\">" +
           esc(text) +
@@ -181,25 +157,19 @@ pub fn render(frame : @spec.Frame) -> String {
         )
       }
       PushClip(r) => {
-        let cid = "clip-" + clip_id.to_string()
+        let cid = "clip-\{clip_id}"
         clip_id += 1
         defs.write_string(
-          "<clipPath id=\"" +
-          cid +
-          "\"><rect x=\"" +
-          r.origin.x.to_string() +
-          "\" y=\"" +
-          r.origin.y.to_string() +
-          "\" width=\"" +
-          r.size.x.to_string() +
-          "\" height=\"" +
-          r.size.y.to_string() +
-          "\"/></clipPath>",
+          "<clipPath id=\"\{cid}\"><rect x=\"\{r.origin.x}\" y=\"\{r.origin.y}\" width=\"\{r.size.x}\" height=\"\{r.size.y}\"/></clipPath>",
         )
-        body.write_string("<g clip-path=\"url(#" + cid + ")\">")
+        body.write_string("<g clip-path=\"url(#\{cid})\">")
         open_groups += 1
       }
-      PopClip | PopTransform =>
+      PushOpacity(alpha) => {
+        body.write_string("<g opacity=\"\{alpha}\">")
+        open_groups += 1
+      }
+      PopClip | PopTransform | PopOpacity =>
         if open_groups > 0 {
           body.write_string("</g>")
           open_groups -= 1
@@ -212,19 +182,7 @@ pub fn render(frame : @spec.Frame) -> String {
         let e = t.translation.x.to_double()
         let f = t.translation.y.to_double()
         body.write_string(
-          "<g transform=\"matrix(" +
-          a.to_string() +
-          " " +
-          b.to_string() +
-          " " +
-          c.to_string() +
-          " " +
-          d.to_string() +
-          " " +
-          e.to_string() +
-          " " +
-          f.to_string() +
-          ")\">",
+          "<g transform=\"matrix(\{a} \{b} \{c} \{d} \{e} \{f})\">",
         )
         open_groups += 1
       }
@@ -237,16 +195,20 @@ pub fn render(frame : @spec.Frame) -> String {
   }
   let out = StringBuilder()
   out.write_string(
-    "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 " +
-    w.to_string() +
-    " " +
-    h.to_string() +
-    "\" width=\"" +
-    w.to_string() +
-    "\" height=\"" +
-    h.to_string() +
-    "\">",
+    "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 \{w} \{h}\" width=\"\{w}\" height=\"\{h}\">",
   )
+  match cfg.title {
+    Some(t) => out.write_string("<title>" + esc(t) + "</title>")
+    None =>
+      match frame.title {
+        Some(t) => out.write_string("<title>" + esc(t) + "</title>")
+        None => ()
+      }
+  }
+  match cfg.desc {
+    Some(d) => out.write_string("<desc>" + esc(d) + "</desc>")
+    None => ()
+  }
   let ds = defs.to_string()
   if ds.length() > 0 {
     out.write_string("<defs>" + ds + "</defs>")
@@ -256,6 +218,13 @@ pub fn render(frame : @spec.Frame) -> String {
     css_color(frame.background) +
     "\"/>",
   )
+  if cfg.emit_aria && !frame.semantic.is_empty() {
+    out.write_string("<g role=\"region\" aria-label=\"semantic-tree\">")
+    for sem in frame.semantic {
+      write_aria_group(sem, out)
+    }
+    out.write_string("</g>")
+  }
   out.write_string(body.to_string())
   out.write_string("</svg>")
   out.to_string()
@@ -267,32 +236,36 @@ fn paint_fill(fill : @spec.Fill?, gid : Int32) -> (String, String?) {
     None => (" fill=\"none\"", None)
     Some(Solid(c)) => (" fill=\"" + css_color(c) + "\"", None)
     Some(LinearGradient(x0~, y0~, x1~, y1~, stops~)) => {
-      let id = "grad-" + gid.to_string()
+      let id = "grad-\{gid}"
       let def = StringBuilder()
       def.write_string(
-        "<linearGradient id=\"" +
-        id +
-        "\" gradientUnits=\"userSpaceOnUse\" x1=\"" +
-        x0.to_string() +
-        "\" y1=\"" +
-        y0.to_string() +
-        "\" x2=\"" +
-        x1.to_string() +
-        "\" y2=\"" +
-        y1.to_string() +
-        "\">",
+        "<linearGradient id=\"\{id}\" gradientUnits=\"userSpaceOnUse\" x1=\"\{x0}\" y1=\"\{y0}\" x2=\"\{x1}\" y2=\"\{y1}\">",
       )
       for st in stops {
         def.write_string(
-          "<stop offset=\"" +
-          st.offset.to_string() +
-          "\" stop-color=\"" +
+          "<stop offset=\"\{st.offset}\" stop-color=\"" +
           css_color(st.color) +
           "\"/>",
         )
       }
       def.write_string("</linearGradient>")
-      (" fill=\"url(#" + id + ")\"", Some(def.to_string()))
+      (" fill=\"url(#\{id})\"", Some(def.to_string()))
+    }
+    Some(RadialGradient(cx~, cy~, r~, stops~)) => {
+      let id = "rgrad-\{gid}"
+      let def = StringBuilder()
+      def.write_string(
+        "<radialGradient id=\"\{id}\" gradientUnits=\"userSpaceOnUse\" cx=\"\{cx}\" cy=\"\{cy}\" r=\"\{r}\">",
+      )
+      for st in stops {
+        def.write_string(
+          "<stop offset=\"\{st.offset}\" stop-color=\"" +
+          css_color(st.color) +
+          "\"/>",
+        )
+      }
+      def.write_string("</radialGradient>")
+      (" fill=\"url(#\{id})\"", Some(def.to_string()))
     }
   }
 }
@@ -304,9 +277,7 @@ fn paint_stroke(stroke : @spec.Stroke?) -> String {
     Some(s) =>
       " stroke=\"" +
       css_color(s.color) +
-      "\" stroke-width=\"" +
-      s.width.to_string() +
-      "\" stroke-linecap=\"" +
+      "\" stroke-width=\"\{s.width}\" stroke-linecap=\"" +
       esc(s.cap) +
       "\" stroke-linejoin=\"" +
       esc(s.join) +
@@ -318,17 +289,19 @@ fn paint_stroke(stroke : @spec.Stroke?) -> String {
 /// SVG backend storing the latest rendered SVG document.
 pub struct SvgBackend {
   vp : @spec.Viewport
+  cfg : SvgConfig
   mut last_svg : String
 }
 
 ///|
-/// Create an SvgBackend.
-pub fn SvgBackend::new(vp : @spec.Viewport) -> SvgBackend {
-  { vp, last_svg: "", }
+pub fn SvgBackend::new(
+  vp : @spec.Viewport,
+  cfg~ : SvgConfig = SvgConfig::default(),
+) -> SvgBackend {
+  { vp, cfg, last_svg: "", }
 }
 
 ///|
-/// Return the last rendered SVG string.
 pub fn SvgBackend::output(self : SvgBackend) -> String {
   self.last_svg
 }
@@ -345,5 +318,5 @@ pub impl @spec.Backend for SvgBackend with fn viewport(self) {
 
 ///|
 pub impl @spec.Backend for SvgBackend with fn present(self, frame) {
-  self.last_svg = render(frame)
+  self.last_svg = render(frame, cfg=self.cfg)
 }

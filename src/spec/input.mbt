@@ -26,6 +26,73 @@ pub fn Modifiers::new(
 }
 
 ///|
+/// Hardware physical key code independent of OS keyboard layout.
+#derive(Eq, Debug, Hash)
+pub(all) enum PhysicalKey {
+  KeyA
+  KeyB
+  KeyC
+  KeyD
+  KeyE
+  KeyF
+  KeyG
+  KeyH
+  KeyI
+  KeyJ
+  KeyK
+  KeyL
+  KeyM
+  KeyN
+  KeyO
+  KeyP
+  KeyQ
+  KeyR
+  KeyS
+  KeyT
+  KeyU
+  KeyV
+  KeyW
+  KeyX
+  KeyY
+  KeyZ
+  Digit0
+  Digit1
+  Digit2
+  Digit3
+  Digit4
+  Digit5
+  Digit6
+  Digit7
+  Digit8
+  Digit9
+  Enter
+  Escape
+  Tab
+  Backspace
+  Delete
+  Insert
+  Home
+  End
+  PageUp
+  PageDown
+  ArrowUp
+  ArrowDown
+  ArrowLeft
+  ArrowRight
+  F(Int32)
+  Space
+  ShiftLeft
+  ShiftRight
+  ControlLeft
+  ControlRight
+  AltLeft
+  AltRight
+  MetaLeft
+  MetaRight
+  Unknown(String)
+}
+
+///|
 /// Logical keyboard key across browser, native window, and TTY backends.
 #derive(Eq, Debug)
 pub(all) enum Key {
@@ -60,6 +127,15 @@ pub(all) enum PointerButton {
 }
 
 ///|
+/// Pointer hardware device kind.
+#derive(Eq, Debug)
+pub(all) enum PointerDevice {
+  Mouse
+  Pen
+  Touch
+}
+
+///|
 /// Pointer phase.
 #derive(Eq, Debug)
 pub(all) enum PointerKind {
@@ -70,16 +146,44 @@ pub(all) enum PointerKind {
 }
 
 ///|
+/// Multi-touch or trackpad gesture event kind.
+#derive(Eq, Debug)
+pub(all) enum GestureKind {
+  Pinch(scale~ : Double)
+  Pan(dx~ : Double, dy~ : Double)
+  Rotate(angle~ : Double)
+}
+
+///|
 /// Unified input event delivered by any moonsurf host.
 #derive(Eq, Debug)
 pub(all) enum Event {
   KeyDown(key~ : Key, mods~ : Modifiers, repeat~ : Bool)
   KeyUp(key~ : Key, mods~ : Modifiers)
+  KeyPhysical(
+    code~ : PhysicalKey,
+    key~ : Key,
+    mods~ : Modifiers,
+    down~ : Bool,
+    repeat~ : Bool,
+  )
   Text(String)
   Pointer(
     kind~ : PointerKind,
     x~ : Double,
     y~ : Double,
+    button~ : PointerButton?,
+    mods~ : Modifiers,
+  )
+  PointerInput(
+    pointer_id~ : Int32,
+    device~ : PointerDevice,
+    kind~ : PointerKind,
+    x~ : Double,
+    y~ : Double,
+    pressure~ : Double,
+    tilt_x~ : Double,
+    tilt_y~ : Double,
     button~ : PointerButton?,
     mods~ : Modifiers,
   )
@@ -91,9 +195,14 @@ pub(all) enum Event {
     pressure~ : Double,
     mods~ : Modifiers,
   )
+  Gesture(kind~ : GestureKind, x~ : Double, y~ : Double, mods~ : Modifiers)
   ImePreedit(text~ : String, cursor_start~ : Int32, cursor_end~ : Int32)
   ImeCommit(String)
+  ImeEnabled
+  ImeDisabled
   FileDrop(paths~ : Array[String], x~ : Double, y~ : Double)
+  DragHover(paths~ : Array[String], x~ : Double, y~ : Double)
+  DragLeave
   Wheel(dx~ : Double, dy~ : Double, x~ : Double, y~ : Double, mods~ : Modifiers)
   Resize(Viewport)
   Focus(Bool)

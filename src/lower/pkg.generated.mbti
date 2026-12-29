@@ -3,6 +3,7 @@ package "moonbitstack/moonsurf/lower"
 
 import {
   "moonbitstack/moonmath",
+  "moonbitstack/moonrgba",
   "moonbitstack/moonsurf/spec",
 }
 
@@ -13,11 +14,25 @@ pub fn draw_to_cells(@spec.Frame, cols? : Int32, rows? : Int32) -> @spec.CellGri
 
 pub fn flatten(@spec.Frame, cell_w? : Double, cell_h? : Double) -> Array[@spec.DrawCmd]
 
+pub fn half_block_cells(Int32, Int32, (Int32, Int32) -> @moonrgba.Color) -> @spec.CellGrid
+
 pub fn semantic_to_draw(Array[@spec.SemanticNode]) -> Array[@spec.DrawCmd]
 
 // Errors
 
 // Types and methods
+pub struct BrailleCanvas {
+  cols : Int32
+  rows : Int32
+  bits : Array[Int32]
+}
+pub fn BrailleCanvas::dot_height(Self) -> Int32
+pub fn BrailleCanvas::dot_width(Self) -> Int32
+pub fn BrailleCanvas::draw_circle(Self, Int32, Int32, Int32) -> Unit
+pub fn BrailleCanvas::draw_line(Self, Int32, Int32, Int32, Int32) -> Unit
+pub fn BrailleCanvas::new(Int32, Int32) -> Self
+pub fn BrailleCanvas::set_dot(Self, Int32, Int32) -> Unit
+pub fn BrailleCanvas::to_cells(Self, fg? : @moonrgba.Color, bg? : @moonrgba.Color) -> @spec.CellGrid
 
 // Type aliases
 

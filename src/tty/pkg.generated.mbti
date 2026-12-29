@@ -9,11 +9,24 @@ import {
 // Values
 pub fn diff_ansi(@spec.CellGrid?, @spec.CellGrid, cfg? : TtyConfig) -> String
 
+pub fn encode_half_block(Bytes, Int32, Int32) -> String
+
+pub fn encode_kitty_graphics(Bytes, Int32, Int32, image_id? : Int32, placement_id? : Int32) -> Array[String]
+
+pub fn encode_sixel(Bytes, Int32, Int32, max_colors? : Int32) -> String
+
 pub fn parse_ansi_events(Bytes) -> Array[@spec.Event]
 
 // Errors
 
 // Types and methods
+pub struct InputDecoder {
+  mut pending : Array[Byte]
+}
+pub fn InputDecoder::feed(Self, Bytes) -> Array[@spec.Event]
+pub fn InputDecoder::flush(Self) -> Array[@spec.Event]
+pub fn InputDecoder::new() -> Self
+
 pub struct TtyBackend {
   vp : @spec.Viewport
   cfg : TtyConfig

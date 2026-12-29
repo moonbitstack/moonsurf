@@ -29,6 +29,39 @@ pub fn Stroke::new(
 }
 
 ///|
+/// Box shadow parameters for 2D surfaces.
+#derive(Debug)
+pub(all) struct BoxShadow {
+  dx : Double
+  dy : Double
+  blur : Double
+  spread : Double
+  color : @moonrgba.Color
+}
+
+///|
+/// Equality for BoxShadow.
+pub impl Eq for BoxShadow with fn equal(self, other) {
+  self.dx == other.dx &&
+  self.dy == other.dy &&
+  self.blur == other.blur &&
+  self.spread == other.spread &&
+  color_eq(self.color, other.color)
+}
+
+///|
+/// Construct a BoxShadow.
+pub fn BoxShadow::new(
+  color : @moonrgba.Color,
+  dx~ : Double = 0.0,
+  dy~ : Double = 2.0,
+  blur~ : Double = 8.0,
+  spread~ : Double = 0.0,
+) -> BoxShadow {
+  { dx, dy, blur, spread, color, }
+}
+
+///|
 /// Gradient stop.
 #derive(Debug)
 pub(all) struct ColorStop {
@@ -54,6 +87,12 @@ pub(all) enum Fill {
     y1~ : Double,
     stops~ : Array[ColorStop],
   )
+  RadialGradient(
+    cx~ : Double,
+    cy~ : Double,
+    r~ : Double,
+    stops~ : Array[ColorStop],
+  )
 }
 
 ///|
@@ -65,6 +104,10 @@ pub impl Eq for Fill with fn equal(self, other) {
       LinearGradient(x0=ax0, y0=ay0, x1=ax1, y1=ay1, stops=as_),
       LinearGradient(x0=bx0, y0=by0, x1=bx1, y1=by1, stops=bs_),
     ) => ax0 == bx0 && ay0 == by0 && ax1 == bx1 && ay1 == by1 && as_ == bs_
+    (
+      RadialGradient(cx=acx, cy=acy, r=ar, stops=as_),
+      RadialGradient(cx=bcx, cy=bcy, r=br, stops=bs_),
+    ) => acx == bcx && acy == bcy && ar == br && as_ == bs_
     _ => false
   }
 }
@@ -116,6 +159,7 @@ pub(all) enum DrawCmd {
     fill~ : Fill?,
     stroke~ : Stroke?,
   )
+  Shadow(rect~ : @moonmath.Rect, radius~ : Double, shadow~ : BoxShadow)
   Circle(
     cx~ : Double,
     cy~ : Double,
@@ -141,8 +185,11 @@ pub(all) enum DrawCmd {
     cell_w~ : Double,
     cell_h~ : Double,
   )
+  Retained(id~ : String, digest~ : UInt64, cmds~ : Array[DrawCmd])
   PushClip(@moonmath.Rect)
   PopClip
   PushTransform(@moonmath.Affine2)
   PopTransform
+  PushOpacity(Double)
+  PopOpacity
 }

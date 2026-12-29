@@ -121,9 +121,15 @@ pub fn snapshot(frame : @spec.Frame) -> String {
 fn host_cmd_str(cmd : @spec.HostCmd) -> String {
   match cmd {
     CopyText(s) => "copy(\"" + s + "\")"
+    ReadClipboard => "read_clipboard"
+    WriteClipboardImage(mime~, ..) => "copy_image(\"" + mime + "\")"
     OpenUrl(u) => "open(\"" + u + "\")"
     SetTitle(t) => "title(\"" + t + "\")"
     SetCursor(_) => "cursor"
+    SetImeAllowed(ok) => "ime_allowed(" + ok.to_string() + ")"
+    SetImeRect(_) => "ime_rect"
+    SetFullscreen(ok) => "fullscreen(" + ok.to_string() + ")"
+    SetMaximized(ok) => "maximized(" + ok.to_string() + ")"
     Announce(s) => "announce(\"" + s + "\")"
     RequestRedraw => "redraw"
     CloseWindow => "close"
@@ -236,6 +242,26 @@ fn dump_cmd(cmd : @spec.DrawCmd, buf : StringBuilder) -> Unit {
         grid.rows.to_string() +
         "\n",
       )
+    Retained(id~, digest~, cmds~) =>
+      buf.write_string(
+        "retained " +
+        id +
+        " digest=" +
+        digest.to_string() +
+        " cmds=" +
+        cmds.length().to_string() +
+        "\n",
+      )
+    Shadow(rect~, radius~, ..) =>
+      buf.write_string(
+        "shadow " +
+        q64(rect.origin.x.to_double()) +
+        "," +
+        q64(rect.origin.y.to_double()) +
+        " r=" +
+        q64(radius) +
+        "\n",
+      )
     PushClip(r) =>
       buf.write_string(
         "push_clip " +
@@ -247,6 +273,8 @@ fn dump_cmd(cmd : @spec.DrawCmd, buf : StringBuilder) -> Unit {
     PopClip => buf.write_string("pop_clip\n")
     PushTransform(_) => buf.write_string("push_transform\n")
     PopTransform => buf.write_string("pop_transform\n")
+    PushOpacity(a) => buf.write_string("push_opacity " + q64(a) + "\n")
+    PopOpacity => buf.write_string("pop_opacity\n")
   }
 }
 
@@ -257,6 +285,8 @@ fn fill_str(f : @spec.Fill?) -> String {
     Some(Solid(c)) => col_str(c)
     Some(LinearGradient(stops~, ..)) =>
       "grad(" + stops.length().to_string() + ")"
+    Some(RadialGradient(stops~, ..)) =>
+      "rgrad(" + stops.length().to_string() + ")"
   }
 }
 

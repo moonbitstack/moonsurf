@@ -1,4 +1,15 @@
 ///|
+/// Terminal underline decoration style.
+#derive(Eq, Debug)
+pub(all) enum UnderlineStyle {
+  None
+  Single
+  Double
+  Wavy
+  Dotted
+}
+
+///|
 /// Text cell styling attributes for terminal and grid displays.
 #derive(Debug)
 pub(all) struct CellStyle {
@@ -8,7 +19,9 @@ pub(all) struct CellStyle {
   dim : Bool
   italic : Bool
   underline : Bool
+  underline_style : UnderlineStyle
   inverse : Bool
+  link : String?
 }
 
 ///|
@@ -20,7 +33,9 @@ pub impl Eq for CellStyle with fn equal(self, other) {
   self.dim == other.dim &&
   self.italic == other.italic &&
   self.underline == other.underline &&
-  self.inverse == other.inverse
+  self.underline_style == other.underline_style &&
+  self.inverse == other.inverse &&
+  self.link == other.link
 }
 
 ///|
@@ -51,7 +66,9 @@ pub fn CellStyle::default() -> CellStyle {
     dim: false,
     italic: false,
     underline: false,
+    underline_style: None,
     inverse: false,
+    link: None,
   }
 }
 
@@ -64,9 +81,47 @@ pub fn CellStyle::new(
   dim~ : Bool = false,
   italic~ : Bool = false,
   underline~ : Bool = false,
+  underline_style~ : UnderlineStyle = None,
   inverse~ : Bool = false,
+  link? : String,
 ) -> CellStyle {
-  { fg, bg, bold, dim, italic, underline, inverse, }
+  let eff_style = if underline && underline_style == None {
+    UnderlineStyle::Single
+  } else {
+    underline_style
+  }
+  {
+    fg,
+    bg,
+    bold,
+    dim,
+    italic,
+    underline: underline || eff_style != None,
+    underline_style: eff_style,
+    inverse,
+    link,
+  }
+}
+
+///|
+/// Display column width of a Unicode scalar value (0 combining, 2 East Asian wide, 1 narrow).
+pub fn char_cell_width(ch : Char) -> Int32 {
+  let cp = ch.to_int()
+  if cp == 0 || (cp >= 0x0300 && cp <= 0x036f) || (cp >= 0xfe00 && cp <= 0xfe0f) {
+    0
+  } else if (cp >= 0x1100 && cp <= 0x115f) ||
+    (cp >= 0x2e80 && cp <= 0xa4cf) ||
+    (cp >= 0xac00 && cp <= 0xd7a3) ||
+    (cp >= 0xf900 && cp <= 0xfaff) ||
+    (cp >= 0xfe10 && cp <= 0xfe6f) ||
+    (cp >= 0xff01 && cp <= 0xff60) ||
+    (cp >= 0xffe0 && cp <= 0xffe6) ||
+    (cp >= 0x1f300 && cp <= 0x1faff) ||
+    (cp >= 0x20000 && cp <= 0x3fffd) {
+    2
+  } else {
+    1
+  }
 }
 
 ///|
@@ -129,20 +184,59 @@ pub fn CellGrid::get(self : CellGrid, col : Int32, row : Int32) -> Cell? {
 }
 
 ///|
-/// Write a cell at `(col, row)` if in bounds.
+/// Index operator supporting `grid[(col, row)]`.
+#alias("_[_]")
+pub fn CellGrid::at(self : CellGrid, pos : (Int32, Int32)) -> Cell? {
+  self.get(pos.0, pos.1)
+}
+
+///|
+/// Clear orphaned halves when overwriting a wide character or continuation cell.
+fn CellGrid::clear_wide_partner(
+  self : CellGrid,
+  col : Int32,
+  row : Int32,
+) -> Unit {
+  let idx = row * self.cols + col
+  let cur = self.cells[idx]
+  if cur.width == 0 && col > 0 {
+    self.cells[idx - 1] = Cell::blank(style=self.cells[idx - 1].style)
+  } else if cur.width == 2 && col + 1 < self.cols {
+    let nxt = self.cells[idx + 1]
+    if nxt.width == 0 {
+      self.cells[idx + 1] = Cell::blank(style=nxt.style)
+    }
+  }
+}
+
+///|
+/// Write a cell at `(col, row)` if in bounds, preserving wide-char invariants.
 pub fn CellGrid::set(
   self : CellGrid,
   col : Int32,
   row : Int32,
   cell : Cell,
 ) -> Unit {
-  if col >= 0 && row >= 0 && col < self.cols && row < self.rows {
-    self.cells[row * self.cols + col] = cell
+  if col < 0 || row < 0 || col >= self.cols || row >= self.rows {
+    return
+  }
+  self.clear_wide_partner(col, row)
+  let idx = row * self.cols + col
+  if cell.width == 2 {
+    if col + 1 >= self.cols {
+      self.cells[idx] = Cell::blank(style=cell.style)
+      return
+    }
+    self.clear_wide_partner(col + 1, row)
+    self.cells[idx] = cell
+    self.cells[idx + 1] = { glyph: "", style: cell.style, width: 0, }
+  } else {
+    self.cells[idx] = cell
   }
 }
 
 ///|
-/// Draw a UTF-8 string starting at `(col, row)`, clipping at the right edge.
+/// Draw a UTF-8 string starting at `(col, row)`, handling CJK double-width cells.
 pub fn CellGrid::put_str(
   self : CellGrid,
   col : Int32,
@@ -155,13 +249,17 @@ pub fn CellGrid::put_str(
   }
   let mut x = col
   for ch in text {
+    let cw = char_cell_width(ch)
+    if cw == 0 {
+      continue
+    }
     if x >= self.cols {
       break
     }
     if x >= 0 {
-      self.set(x, row, { glyph: ch.to_string(), style, width: 1, })
+      self.set(x, row, { glyph: ch.to_string(), style, width: cw, })
     }
-    x += 1
+    x += cw
   }
 }
 
@@ -183,7 +281,7 @@ pub fn CellGrid::fill_rect(
   let cell : Cell = { glyph, style, width: 1, }
   for r in r0..<r1 {
     for c in c0..<c1 {
-      self.cells[r * self.cols + c] = cell
+      self.set(c, r, cell)
     }
   }
 }

@@ -2,22 +2,32 @@
 package "moonbitstack/moonsurf/svg"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moonsurf/spec",
 }
 
 // Values
-pub fn render(@spec.Frame) -> String
+pub fn render(@spec.Frame, cfg? : SvgConfig) -> String
 
 // Errors
 
 // Types and methods
 pub struct SvgBackend {
   vp : @spec.Viewport
+  cfg : SvgConfig
   mut last_svg : String
 }
-pub fn SvgBackend::new(@spec.Viewport) -> Self
+pub fn SvgBackend::new(@spec.Viewport, cfg? : SvgConfig) -> Self
 pub fn SvgBackend::output(Self) -> String
 pub impl @spec.Backend for SvgBackend
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SvgConfig {
+  emit_aria : Bool
+  title : String?
+  desc : String?
+}
+pub fn SvgConfig::default() -> Self
 
 // Type aliases
 

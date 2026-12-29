@@ -27,6 +27,8 @@ pub fn[Msg] dispatch_path(Array[(NodeId, Array[Listener[Msg]])], UiEvent) -> Dis
 
 pub fn[Msg] empty(String) -> Node[Msg]
 
+pub fn[Msg] fire_sub(Sub[Msg], @spec.Event, Double, Array[Msg]) -> Unit
+
 pub fn[Msg] grid(String, Int32, Array[Node[Msg]], style? : Style) -> Node[Msg]
 
 pub fn[Msg] heading(String, String, level? : Int32, style? : Style) -> Node[Msg]
@@ -61,6 +63,8 @@ pub fn[Msg] slot3d(String, scene_tag? : String, style? : Style) -> Node[Msg]
 
 pub fn[Msg] spacer(String, width? : Double, height? : Double) -> Node[Msg]
 
+pub fn spatial_next(NodeId, NavDir, ArrayView[HitBox], Array[NodeId]?) -> NodeId?
+
 pub fn[Msg] spinner(String, phase? : Double, label? : String, style? : Style) -> Node[Msg]
 
 pub fn[Msg] split(String, Node[Msg], Node[Msg], vertical? : Bool, ratio? : Double, style? : Style) -> Node[Msg]
@@ -92,6 +96,20 @@ pub struct CellEngine {
 }
 pub fn CellEngine::new() -> Self
 pub impl LayoutEngine for CellEngine
+
+pub enum Cmd[Msg] {
+  None
+  One(Msg)
+  Batch(Array[Cmd[Msg]])
+  Host(@spec.HostCmd)
+}
+pub fn[Msg] Cmd::batch(Array[Self[Msg]]) -> Self[Msg]
+pub fn[Msg] Cmd::host(@spec.HostCmd) -> Self[Msg]
+pub fn[A, B] Cmd::map(Self[A], (A) -> B) -> Self[B]
+pub fn[Msg] Cmd::none() -> Self[Msg]
+pub fn[Msg] Cmd::of_msg(Msg) -> Self[Msg]
+pub fn[Msg] Cmd::to_host_cmds(Self[Msg]) -> Array[@spec.HostCmd]
+pub fn[Msg] Cmd::to_messages(Self[Msg]) -> Array[Msg]
 
 pub struct DispatchResult[Msg] {
   messages : Array[Msg]
@@ -146,9 +164,13 @@ type FocusRing
 pub fn FocusRing::blur(Self) -> NodeId?
 pub fn FocusRing::current(Self) -> NodeId?
 pub fn FocusRing::focus(Self, NodeId) -> (NodeId?, NodeId?)
+pub fn FocusRing::is_trapped(Self) -> Bool
+pub fn FocusRing::move_spatial(Self, NavDir, ArrayView[HitBox]) -> (NodeId?, NodeId?)
 pub fn FocusRing::new() -> Self
 pub fn FocusRing::next(Self) -> (NodeId?, NodeId?)
+pub fn FocusRing::pop_trap(Self) -> NodeId?
 pub fn FocusRing::prev(Self) -> (NodeId?, NodeId?)
+pub fn FocusRing::push_trap(Self, Array[NodeId]) -> Unit
 pub fn FocusRing::set_order(Self, Array[NodeId]) -> Unit
 
 #derive(Eq, @debug.Debug)
@@ -159,11 +181,20 @@ pub(all) struct HitBox {
   disabled : Bool
 }
 
+#derive(Eq, @debug.Debug)
+pub(all) struct KeyChord {
+  steps : Array[Shortcut]
+  timeout_ms : Double
+}
+pub fn KeyChord::new(Array[Shortcut], timeout_ms? : Double) -> Self
+
 type KeyMap[Msg]
 pub fn[Msg] KeyMap::bind(Self[Msg], Shortcut, Msg, scope? : NodeId) -> Self[Msg]
+pub fn[Msg] KeyMap::bind_chord(Self[Msg], KeyChord, Msg, scope? : NodeId) -> Self[Msg]
 pub fn[Msg] KeyMap::bind_fn(Self[Msg], Shortcut, () -> Msg, scope? : NodeId) -> Self[Msg]
-pub fn[Msg] KeyMap::match_key(Self[Msg], @spec.Key, @spec.Modifiers, focused_path? : Array[NodeId]) -> Msg?
+pub fn[Msg] KeyMap::match_key(Self[Msg], @spec.Key, @spec.Modifiers, focused_path? : Array[NodeId], now_ms? : Double, chord_timeout_ms? : Double) -> Msg?
 pub fn[Msg] KeyMap::new() -> Self[Msg]
+pub fn[Msg] KeyMap::reset_chord(Self[Msg]) -> Unit
 
 pub struct Listener[Msg] {
   kind : EventKind
@@ -171,6 +202,14 @@ pub struct Listener[Msg] {
   handler : (EventCtx, UiEvent) -> Msg?
 }
 pub fn[Msg] Listener::new(EventKind, (EventCtx, UiEvent) -> Msg?, phase? : Phase) -> Self[Msg]
+
+#derive(Eq, @debug.Debug)
+pub(all) enum NavDir {
+  Up
+  Down
+  Left
+  Right
+}
 
 pub struct Node[Msg] {
   id : NodeId
@@ -238,9 +277,28 @@ pub(all) enum Phase {
 
 pub struct PixelEngine {
   line_height : Double
+  measure_text : ((String, Double) -> Double)?
 }
-pub fn PixelEngine::new(line_height? : Double) -> Self
+pub fn PixelEngine::new(line_height? : Double, measure_text? : (String, Double) -> Double) -> Self
 pub impl LayoutEngine for PixelEngine
+
+pub struct Program[Model, Msg] {
+  mut model : Model
+  update : (Model, Msg) -> (Model, Cmd[Msg])
+  view : (Model) -> Node[Msg]
+  subscriptions : (Model) -> Sub[Msg]
+  engine : &LayoutEngine
+  theme : Theme
+  keymap : KeyMap[Msg]
+  mut pending_host_cmds : Array[@spec.HostCmd]
+  mut last_boxes : Array[HitBox]
+  focus_ring : FocusRing
+}
+pub fn[Model, Msg] Program::active_subs(Self[Model, Msg]) -> Sub[Msg]
+pub fn[Model, Msg] Program::drain_host_cmds(Self[Model, Msg]) -> Array[@spec.HostCmd]
+pub fn[Model, Msg] Program::model(Self[Model, Msg]) -> Model
+pub fn[Model, Msg] Program::new((Model, Cmd[Msg]), (Model, Msg) -> (Model, Cmd[Msg]), (Model) -> Node[Msg], subscriptions? : (Model) -> Sub[Msg], engine~ : &LayoutEngine, keymap? : KeyMap[Msg], theme? : Theme) -> Self[Model, Msg]
+pub impl[Model, Msg] @spec.App for Program[Model, Msg]
 
 pub(all) struct RenderNode {
   id : NodeId
@@ -303,6 +361,25 @@ pub fn Style::with_gap(Self, Double) -> Self
 pub fn Style::with_padding(Self, EdgeInsets) -> Self
 pub fn Style::with_radius(Self, Double) -> Self
 pub fn Style::with_size(Self, width? : Double, height? : Double) -> Self
+
+pub enum Sub[Msg] {
+  None
+  Batch(Array[Sub[Msg]])
+  EveryMs(interval_ms~ : Double, on_tick~ : (Double) -> Msg)
+  OnAnimationFrame((Double) -> Msg)
+  OnKey((@spec.Key, @spec.Modifiers) -> Msg?)
+  OnResize((@spec.Viewport) -> Msg)
+  OnTheme((@spec.ThemeMode) -> Msg)
+}
+pub fn[Msg] Sub::batch(Array[Self[Msg]]) -> Self[Msg]
+pub fn[Msg] Sub::every_ms(Double, (Double) -> Msg) -> Self[Msg]
+pub fn[Msg] Sub::leaf_count(Self[Msg]) -> Int32
+pub fn[A, B] Sub::map(Self[A], (A) -> B) -> Self[B]
+pub fn[Msg] Sub::none() -> Self[Msg]
+pub fn[Msg] Sub::on_animation_frame((Double) -> Msg) -> Self[Msg]
+pub fn[Msg] Sub::on_key((@spec.Key, @spec.Modifiers) -> Msg?) -> Self[Msg]
+pub fn[Msg] Sub::on_resize((@spec.Viewport) -> Msg) -> Self[Msg]
+pub fn[Msg] Sub::on_theme((@spec.ThemeMode) -> Msg) -> Self[Msg]
 
 pub(all) struct Theme {
   mode : @spec.ThemeMode

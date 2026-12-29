@@ -12,6 +12,8 @@ pub fn a11y_role_name(Role) -> String
 
 pub fn bidi_spans(StringView, rtl_base? : Bool) -> Array[BidiSpan]
 
+pub fn char_cell_width(Char) -> Int32
+
 pub fn hit_test_line(StringView, Double, cell_width? : Double, rtl_base? : Bool) -> Caret
 
 pub fn logical_to_visual_order(StringView, rtl_base? : Bool) -> Array[Int32]
@@ -64,6 +66,10 @@ pub(all) struct A11yState {
   checked : Bool?
   expanded : Bool?
   live_polite : Bool
+  live : LiveMode
+  value_num : Double?
+  min_value : Double?
+  max_value : Double?
 }
 
 #derive(Eq, @debug.Debug)
@@ -73,9 +79,21 @@ pub(all) struct A11yTree {
   announcements : Array[String]
   nodes : Array[A11yNode]
 }
+pub fn A11yTree::apply(Self, A11yUpdate) -> Self
+pub fn A11yTree::diff(Self, Self) -> A11yUpdate
 pub fn A11yTree::find(Self, String) -> A11yNode?
 pub fn A11yTree::from_frame(Frame) -> Self
 pub fn A11yTree::to_json_string(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct A11yUpdate {
+  root_id : String
+  focus_id : String?
+  upserted : Array[A11yNode]
+  removed : Array[String]
+  announcements : Array[String]
+}
+pub fn A11yUpdate::is_empty(Self) -> Bool
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Align {
@@ -91,6 +109,17 @@ pub(all) struct BidiSpan {
   level : Int32
   rtl : Bool
 }
+
+#derive(@debug.Debug)
+pub(all) struct BoxShadow {
+  dx : Double
+  dy : Double
+  blur : Double
+  spread : Double
+  color : @moonrgba.Color
+}
+pub fn BoxShadow::new(@moonrgba.Color, dx? : Double, dy? : Double, blur? : Double, spread? : Double) -> Self
+pub impl Eq for BoxShadow
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Caret {
@@ -113,6 +142,8 @@ pub struct CellGrid {
   rows : Int32
   cells : Array[Cell]
 }
+#alias("_[_]")
+pub fn CellGrid::at(Self, (Int32, Int32)) -> Cell?
 pub fn CellGrid::clear(Self, style? : CellStyle) -> Unit
 pub fn CellGrid::diff(Self, Self) -> Array[(Int32, Int32, Cell)]
 pub fn CellGrid::fill_rect(Self, Int32, Int32, Int32, Int32, glyph? : String, style? : CellStyle) -> Unit
@@ -129,10 +160,12 @@ pub(all) struct CellStyle {
   dim : Bool
   italic : Bool
   underline : Bool
+  underline_style : UnderlineStyle
   inverse : Bool
+  link : String?
 }
 pub fn CellStyle::default() -> Self
-pub fn CellStyle::new(fg? : @moonrgba.Color, bg? : @moonrgba.Color, bold? : Bool, dim? : Bool, italic? : Bool, underline? : Bool, inverse? : Bool) -> Self
+pub fn CellStyle::new(fg? : @moonrgba.Color, bg? : @moonrgba.Color, bold? : Bool, dim? : Bool, italic? : Bool, underline? : Bool, underline_style? : UnderlineStyle, inverse? : Bool, link? : String) -> Self
 pub impl Eq for CellStyle
 
 #derive(@debug.Debug)
@@ -159,28 +192,39 @@ pub(all) enum Cursor {
 #derive(@debug.Debug)
 pub(all) enum DrawCmd {
   Rect(rect~ : @moonmath.Rect, radius~ : Double, fill~ : Fill?, stroke~ : Stroke?)
+  Shadow(rect~ : @moonmath.Rect, radius~ : Double, shadow~ : BoxShadow)
   Circle(cx~ : Double, cy~ : Double, r~ : Double, fill~ : Fill?, stroke~ : Stroke?)
   Path(ops~ : Array[PathOp], fill~ : Fill?, stroke~ : Stroke?)
   TextRun(x~ : Double, y~ : Double, text~ : String, size~ : Double, font~ : String, color~ : @moonrgba.Color, align~ : Align)
   Image(id~ : String, dst~ : @moonmath.Rect, opacity~ : Double)
   Mesh2D(vertices~ : Array[Vertex2D], indices~ : Array[Int32])
   Cells(grid~ : CellGrid, origin~ : @moonmath.Vec2, cell_w~ : Double, cell_h~ : Double)
+  Retained(id~ : String, digest~ : UInt64, cmds~ : Array[DrawCmd])
   PushClip(@moonmath.Rect)
   PopClip
   PushTransform(@moonmath.Affine2)
   PopTransform
+  PushOpacity(Double)
+  PopOpacity
 }
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Event {
   KeyDown(key~ : Key, mods~ : Modifiers, repeat~ : Bool)
   KeyUp(key~ : Key, mods~ : Modifiers)
+  KeyPhysical(code~ : PhysicalKey, key~ : Key, mods~ : Modifiers, down~ : Bool, repeat~ : Bool)
   Text(String)
   Pointer(kind~ : PointerKind, x~ : Double, y~ : Double, button~ : PointerButton?, mods~ : Modifiers)
+  PointerInput(pointer_id~ : Int32, device~ : PointerDevice, kind~ : PointerKind, x~ : Double, y~ : Double, pressure~ : Double, tilt_x~ : Double, tilt_y~ : Double, button~ : PointerButton?, mods~ : Modifiers)
   Touch(id~ : Int32, kind~ : PointerKind, x~ : Double, y~ : Double, pressure~ : Double, mods~ : Modifiers)
+  Gesture(kind~ : GestureKind, x~ : Double, y~ : Double, mods~ : Modifiers)
   ImePreedit(text~ : String, cursor_start~ : Int32, cursor_end~ : Int32)
   ImeCommit(String)
+  ImeEnabled
+  ImeDisabled
   FileDrop(paths~ : Array[String], x~ : Double, y~ : Double)
+  DragHover(paths~ : Array[String], x~ : Double, y~ : Double)
+  DragLeave
   Wheel(dx~ : Double, dy~ : Double, x~ : Double, y~ : Double, mods~ : Modifiers)
   Resize(Viewport)
   Focus(Bool)
@@ -194,6 +238,7 @@ pub(all) enum Event {
 pub(all) enum Fill {
   Solid(@moonrgba.Color)
   LinearGradient(x0~ : Double, y0~ : Double, x1~ : Double, y1~ : Double, stops~ : Array[ColorStop])
+  RadialGradient(cx~ : Double, cy~ : Double, r~ : Double, stops~ : Array[ColorStop])
 }
 pub impl Eq for Fill
 
@@ -213,11 +258,24 @@ pub(all) struct Frame {
 pub fn Frame::new(Viewport, background? : @moonrgba.Color, cursor? : Cursor, title? : String, semantic? : Array[SemanticNode], draw? : Array[DrawCmd], cells? : CellGrid, passes_3d? : Array[Pass3D], ime_cursor_rect? : @moonmath.Rect, host_cmds? : Array[HostCmd]) -> Self
 
 #derive(Eq, @debug.Debug)
+pub(all) enum GestureKind {
+  Pinch(scale~ : Double)
+  Pan(dx~ : Double, dy~ : Double)
+  Rotate(angle~ : Double)
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) enum HostCmd {
   CopyText(String)
+  ReadClipboard
+  WriteClipboardImage(bytes~ : Bytes, mime~ : String)
   OpenUrl(String)
   SetTitle(String)
   SetCursor(Cursor)
+  SetImeAllowed(Bool)
+  SetImeRect(@moonmath.Rect)
+  SetFullscreen(Bool)
+  SetMaximized(Bool)
   Announce(String)
   RequestRedraw
   CloseWindow
@@ -246,6 +304,13 @@ pub(all) enum Key {
 }
 
 #derive(Eq, @debug.Debug)
+pub(all) enum LiveMode {
+  Off
+  Polite
+  Assertive
+}
+
+#derive(Eq, @debug.Debug)
 pub(all) struct Modifiers {
   shift : Bool
   ctrl : Bool
@@ -264,6 +329,7 @@ pub(all) struct Pass3D {
   proj : @moonmath.Mat4
   scene_tag : String
 }
+pub fn Pass3D::ndc_ray(Self, Double, Double) -> (@moonmath.Vec3, @moonmath.Vec3)
 pub fn Pass3D::new(String, @moonmath.Rect, clear_color? : @moonrgba.Color, view? : @moonmath.Mat4, proj? : @moonmath.Mat4, scene_tag? : String) -> Self
 
 #derive(Eq, @debug.Debug)
@@ -275,12 +341,84 @@ pub(all) enum PathOp {
   Close
 }
 
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum PhysicalKey {
+  KeyA
+  KeyB
+  KeyC
+  KeyD
+  KeyE
+  KeyF
+  KeyG
+  KeyH
+  KeyI
+  KeyJ
+  KeyK
+  KeyL
+  KeyM
+  KeyN
+  KeyO
+  KeyP
+  KeyQ
+  KeyR
+  KeyS
+  KeyT
+  KeyU
+  KeyV
+  KeyW
+  KeyX
+  KeyY
+  KeyZ
+  Digit0
+  Digit1
+  Digit2
+  Digit3
+  Digit4
+  Digit5
+  Digit6
+  Digit7
+  Digit8
+  Digit9
+  Enter
+  Escape
+  Tab
+  Backspace
+  Delete
+  Insert
+  Home
+  End
+  PageUp
+  PageDown
+  ArrowUp
+  ArrowDown
+  ArrowLeft
+  ArrowRight
+  F(Int32)
+  Space
+  ShiftLeft
+  ShiftRight
+  ControlLeft
+  ControlRight
+  AltLeft
+  AltRight
+  MetaLeft
+  MetaRight
+  Unknown(String)
+}
+
 #derive(Eq, @debug.Debug)
 pub(all) enum PointerButton {
   Primary
   Secondary
   Middle
   Aux(Int32)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum PointerDevice {
+  Mouse
+  Pen
+  Touch
 }
 
 #derive(Eq, @debug.Debug)
@@ -417,6 +555,17 @@ pub fn TextSelection::ordered_range(Self) -> (Int32, Int32)
 pub fn TextSelection::range(Int32, Int32) -> Self
 
 #derive(Eq, @debug.Debug)
+pub(all) struct TextureSlot {
+  id : String
+  width : Int32
+  height : Int32
+  sample_count : Int32
+  has_depth : Bool
+  srgb : Bool
+}
+pub fn TextureSlot::new(String, Int32, Int32, sample_count? : Int32, has_depth? : Bool, srgb? : Bool) -> Self
+
+#derive(Eq, @debug.Debug)
 pub(all) enum ThemeMode {
   System
   Light
@@ -425,6 +574,15 @@ pub(all) enum ThemeMode {
   HighContrast
 }
 pub fn ThemeMode::is_dark(Self, system_dark? : Bool, hour? : Int32) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) enum UnderlineStyle {
+  None
+  Single
+  Double
+  Wavy
+  Dotted
+}
 
 #derive(@debug.Debug)
 pub(all) struct Vertex2D {
@@ -457,4 +615,8 @@ pub(open) trait Backend {
   fn name(Self) -> String
   fn viewport(Self) -> Viewport
   fn present(Self, Frame) -> Unit raise Refused
+}
+
+pub(open) trait Pass3DHook {
+  fn render_pass(Self, Pass3D, TextureSlot) -> Unit raise Refused
 }

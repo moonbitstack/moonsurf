@@ -2,6 +2,7 @@
 package "moonbitstack/moonsurf/store"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/mooncrdt/doc",
   "moonbitstack/mooncrdt/spec",
 }
@@ -9,6 +10,11 @@ import {
 // Values
 
 // Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror HmrError {
+  SchemaMismatch(expected~ : UInt64, actual~ : UInt64)
+  DecodeFailed(String)
+}
 
 // Types and methods
 pub struct CrdtStore {
@@ -24,6 +30,7 @@ pub fn CrdtStore::apply_encoded_delta(Self, BytesView) -> Unit raise @doc.DocDec
 pub fn CrdtStore::delete(Self, String, now_ms? : UInt64) -> Unit
 pub fn CrdtStore::delta_since(Self, @spec.VersionVector) -> Array[@doc.DocOp]
 pub fn CrdtStore::encode_delta_since(Self, @spec.VersionVector) -> Bytes
+pub fn CrdtStore::export_hmr(Self, schema_hash~ : UInt64) -> HmrEnvelope
 pub fn CrdtStore::get(Self, String) -> @doc.DocValue?
 pub fn CrdtStore::history_len(Self) -> Int32
 pub fn CrdtStore::jump(Self, Int32) -> Bool
@@ -31,16 +38,36 @@ pub fn CrdtStore::merge(Self, Self) -> Unit
 pub fn CrdtStore::new(String, max_history? : Int32, storage? : (&Storage, String, (Map[String, @doc.DocValue]) -> String)) -> Self
 pub fn CrdtStore::put(Self, String, @doc.DocValue, now_ms? : UInt64) -> Unit
 pub fn CrdtStore::redo(Self) -> Bool
+pub fn CrdtStore::restore_hmr(Self, HmrEnvelope, schema_hash~ : UInt64) -> Unit raise HmrError
 pub fn CrdtStore::snapshot(Self) -> Map[String, @doc.DocValue]
 pub fn CrdtStore::state_vector(Self) -> @spec.VersionVector
 pub fn CrdtStore::subscribe(Self, (Map[String, @doc.DocValue]) -> Unit) -> Unit
 pub fn CrdtStore::undo(Self) -> Bool
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HmrEnvelope {
+  schema_hash : UInt64
+  cursor : Int32
+  payload : String
+  is_crdt : Bool
+}
 
 pub struct MemStorage {
   entries : Map[String, String]
 }
 pub fn MemStorage::new() -> Self
 pub impl Storage for MemStorage
+
+pub struct Selector[S, V] {
+  project : (S) -> V
+  mut cached : V?
+  mut hit_count : Int32
+  mut compute_count : Int32
+}
+pub fn[S, V] Selector::computes(Self[S, V]) -> Int32
+pub fn[S, V] Selector::hits(Self[S, V]) -> Int32
+pub fn[S, V] Selector::new((S) -> V) -> Self[S, V]
+pub fn[S, V : Eq] Selector::select(Self[S, V], S) -> (V, Bool)
 
 pub struct Store[S, A] {
   mut state : S
@@ -52,11 +79,13 @@ pub struct Store[S, A] {
   storage : (&Storage, String, (S) -> String)?
 }
 pub fn[S, A] Store::dispatch(Self[S, A], A) -> Unit
+pub fn[S, A] Store::export_hmr(Self[S, A], schema_hash~ : UInt64, encode~ : (S) -> String) -> HmrEnvelope
 pub fn[S, A] Store::get(Self[S, A]) -> S
 pub fn[S, A] Store::history_len(Self[S, A]) -> Int32
 pub fn[S, A] Store::jump(Self[S, A], Int32) -> Bool
 pub fn[S, A] Store::new(S, (S, A) -> S, max_history? : Int32, storage? : (&Storage, String, (S) -> String)) -> Self[S, A]
 pub fn[S, A] Store::redo(Self[S, A]) -> Bool
+pub fn[S, A] Store::restore_hmr(Self[S, A], HmrEnvelope, schema_hash~ : UInt64, decode~ : (String) -> S?) -> Unit raise HmrError
 pub fn[S, A] Store::subscribe(Self[S, A], (S) -> Unit) -> Unit
 pub fn[S, A] Store::undo(Self[S, A]) -> Bool
 

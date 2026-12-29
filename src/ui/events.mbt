@@ -136,100 +136,13 @@ pub fn[Msg] Listener::new(
 }
 
 ///|
-#derive(Eq, Debug)
-pub(all) struct Shortcut {
-  key : @spec.Key
-  mods : @spec.Modifiers
-}
-
-///|
-pub fn Shortcut::new(
-  key : @spec.Key,
-  mods~ : @spec.Modifiers = @spec.Modifiers::none(),
-) -> Shortcut {
-  { key, mods, }
-}
-
-///|
-priv struct KeyBinding[Msg] {
-  shortcut : Shortcut
-  scope : NodeId?
-  handler : () -> Msg
-}
-
-///|
-/// Global or subtree-scoped keyboard shortcut registry.
-struct KeyMap[Msg] {
-  bindings : Array[KeyBinding[Msg]]
-}
-
-///|
-pub fn[Msg] KeyMap::new() -> KeyMap[Msg] {
-  { bindings: [], }
-}
-
-///|
-pub fn[Msg] KeyMap::bind(
-  self : KeyMap[Msg],
-  shortcut : Shortcut,
-  msg : Msg,
-  scope? : NodeId,
-) -> KeyMap[Msg] {
-  self.bindings.push({ shortcut, scope, handler: fn() { msg }, })
-  self
-}
-
-///|
-pub fn[Msg] KeyMap::bind_fn(
-  self : KeyMap[Msg],
-  shortcut : Shortcut,
-  handler : () -> Msg,
-  scope? : NodeId,
-) -> KeyMap[Msg] {
-  self.bindings.push({ shortcut, scope, handler, })
-  self
-}
-
-///|
-pub fn[Msg] KeyMap::match_key(
-  self : KeyMap[Msg],
-  key : @spec.Key,
-  mods : @spec.Modifiers,
-  focused_path~ : Array[NodeId] = [],
-) -> Msg? {
-  // Prefer subtree-scoped bindings over global bindings.
-  for b in self.bindings {
-    if b.shortcut.key == key && b.shortcut.mods == mods {
-      match b.scope {
-        Some(target_scope) =>
-          for id in focused_path {
-            if id == target_scope {
-              return Some((b.handler)())
-            }
-          }
-        None => ()
-      }
-    }
-  }
-  for b in self.bindings {
-    if b.shortcut.key == key && b.shortcut.mods == mods && b.scope is None {
-      return Some((b.handler)())
-    }
-  }
-  None
-}
-
-///|
 pub struct DispatchResult[Msg] {
   messages : Array[Msg]
   default_prevented : Bool
 }
 
 ///|
-/// Dispatch `event` along `path` (root .. target):
-/// 1) Capture phase (root -> parent)
-/// 2) Target phase (target)
-/// 3) Bubble phase (parent -> root)
+/// Dispatch `event` along `path` (root .. target): Capture -> Target -> Bubble.
 pub fn[Msg] dispatch_path(
   path : Array[(NodeId, Array[Listener[Msg]])],
   event : UiEvent,
@@ -244,7 +157,6 @@ pub fn[Msg] dispatch_path(
   let mut stopped = false
   let mut prevented = false
 
-  // 1. Capture: root -> parent
   for i in 0..<target_idx {
     if stopped {
       break
@@ -267,8 +179,6 @@ pub fn[Msg] dispatch_path(
       }
     }
   }
-
-  // 2. Target: both Capture and Bubble listeners on the target node
   if !stopped {
     let (node_id, listeners) = path[target_idx]
     for l in listeners {
@@ -288,8 +198,6 @@ pub fn[Msg] dispatch_path(
       }
     }
   }
-
-  // 3. Bubble: parent -> root
   if !stopped {
     let mut i = target_idx - 1
     while i >= 0 {
@@ -316,6 +224,5 @@ pub fn[Msg] dispatch_path(
       i = i - 1
     }
   }
-
   { messages, default_prevented: prevented, }
 }

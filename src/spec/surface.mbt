@@ -41,17 +41,3 @@ pub fn SurfaceHandle::is_native_desktop(self : SurfaceHandle) -> Bool {
     WebCanvas(..) | Headless => false
   }
 }
-
-///|
-/// Declarative host side-effect commands emitted in a `Frame` for the window
-/// or browser host to execute after presenting.
-#derive(Eq, Debug)
-pub(all) enum HostCmd {
-  CopyText(String)
-  OpenUrl(String)
-  SetTitle(String)
-  SetCursor(Cursor)
-  Announce(String)
-  RequestRedraw
-  CloseWindow
-}

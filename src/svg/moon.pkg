@@ -3,3 +3,7 @@ import {
   "moonbitstack/moonsurf/lower",
   "moonbitstack/moonrgba",
 }
+
+import {
+  "moonbitstack/moonmath",
+} for "test"

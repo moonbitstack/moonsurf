@@ -2,17 +2,37 @@
 package "moonbitstack/moonsurf/record"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moonsurf/spec",
 }
 
 // Values
 pub fn diff(String, String) -> Array[String]
 
+pub fn frame_digest(String) -> UInt64
+
+pub fn[A : @spec.App] record_cassette(A, @spec.Viewport, Array[@spec.RawInput]) -> Cassette
+
+pub fn[A : @spec.App] replay_cassette(A, Cassette) -> Array[String]
+
 pub fn snapshot(@spec.Frame) -> String
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Cassette {
+  initial_viewport : @spec.Viewport
+  steps : Array[CassetteStep]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct CassetteStep {
+  input : @spec.RawInput
+  snapshot : String
+  digest : UInt64
+}
+
 pub struct RecordBackend {
   vp : @spec.Viewport
   snapshots : Array[String]
